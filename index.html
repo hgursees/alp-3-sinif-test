@@ -3,1772 +3,1584 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alp - 3. Sınıf 50 Soruluk Konu Değerlendirme Testi</title>
+  <title>Alp 3. Sınıf BİLSEM Hazırlık Testi (50 Soru)</title>
   <style>
     :root {
-      --primary: #0f3d91;
-      --primary-light: #e8f0fe;
-      --accent: #f59e0b;
-      --accent-dark: #d97706;
-      --success: #16a34a;
-      --success-bg: #dcfce7;
-      --danger: #dc2626;
-      --danger-bg: #fee2e2;
-      --hint-bg: #fef3c7;
-      --hint-border: #f59e0b;
+      --navy: #0f2557;
+      --navy-light: #1e3a8a;
+      --gold: #facc15;
+      --gold-dark: #ca8a04;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
-      --border: #cbd5e1;
+      --ok-bg: #dcfce7;
+      --ok-border: #16a34a;
+      --ok-text: #166534;
+      --warn-bg: #fef9c3;
+      --warn-border: #eab308;
+      --warn-text: #854d0e;
+      --bad-bg: #fee2e2;
+      --bad-border: #dc2626;
+      --bad-text: #991b1b;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: linear-gradient(135deg, #e0ecff 0%, #fef9c3 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(160deg, #e2e8f0 0%, #f8fafc 100%);
       color: var(--text);
       min-height: 100vh;
       padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
     }
 
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
+    .app {
+      width: 100%;
+      max-width: 780px;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 12px 35px rgba(15, 37, 87, 0.12);
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
     }
 
     .header {
-      background: linear-gradient(135deg, #0b2e6e 0%, #1d4ed8 100%);
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
       color: #fff;
       padding: 20px 24px;
-      border-radius: 18px;
-      box-shadow: 0 10px 25px rgba(15, 61, 145, 0.2);
-      margin-bottom: 18px;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 12px;
+      border-bottom: 4px solid var(--gold);
     }
 
     .header h1 {
-      font-size: 1.4rem;
-      margin-bottom: 4px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
     }
 
-    .header p {
-      font-size: 0.92rem;
-      color: #dbeafe;
+    .header .sub {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-top: 3px;
     }
 
-    .badge-row {
+    .header-actions {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
+      align-items: center;
     }
 
-    .badge {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+    .badge-top {
+      background: rgba(250, 204, 21, 0.2);
+      color: var(--gold);
+      border: 1px solid rgba(250, 204, 21, 0.5);
       padding: 6px 12px;
       border-radius: 999px;
+      font-weight: 700;
       font-size: 0.85rem;
-      font-weight: 600;
     }
+
+    .btn-reset-small {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .btn-reset-small:hover { background: rgba(255, 255, 255, 0.25); }
 
     .progress-wrap {
-      background: var(--card);
-      padding: 14px 18px;
-      border-radius: 14px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-      margin-bottom: 18px;
-    }
-
-    .progress-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: var(--primary);
+      background: #e2e8f0;
+      height: 10px;
+      width: 100%;
     }
 
     .progress-bar {
-      width: 100%;
-      height: 12px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #1d4ed8, #f59e0b);
+      background: linear-gradient(90deg, var(--gold) 0%, #f59e0b 100%);
       width: 0%;
       transition: width 0.35s ease;
     }
 
-    .card {
-      background: var(--card);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-      margin-bottom: 18px;
+    .content { padding: 24px; }
+
+    .intro-card {
+      text-align: center;
+      padding: 16px 8px;
     }
 
-    .meta-tags {
+    .intro-card h2 {
+      color: var(--navy);
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .intro-card p {
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 18px;
+      font-size: 1rem;
+    }
+
+    .rules-box {
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--navy);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 18px 0 24px;
+    }
+
+    .rules-box li {
+      margin: 8px 0 8px 18px;
+      line-height: 1.5;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .meta-row {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 14px;
     }
 
-    .tag-subject {
-      background: var(--primary);
-      color: #fff;
-      padding: 5px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
+    .cat-pill {
+      background: #e0e7ff;
+      color: var(--navy);
       font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
     }
 
-    .tag-topic {
-      background: var(--primary-light);
-      color: var(--primary);
-      padding: 5px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    .tag-retry {
-      background: #fef3c7;
-      color: #92400e;
-      padding: 5px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
+    .q-counter {
+      font-size: 0.9rem;
       font-weight: 700;
+      color: var(--muted);
     }
 
     .question-text {
-      font-size: 1.2rem;
-      line-height: 1.6;
-      font-weight: 600;
-      margin-bottom: 20px;
-      color: #0f172a;
-      white-space: pre-line;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--navy);
+      margin-bottom: 16px;
     }
 
-    .options {
+    .visual-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+    }
+
+    .options-grid {
       display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       margin-bottom: 18px;
     }
 
-    .option-btn {
+    @media (max-width: 560px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .content { padding: 18px; }
+    }
+
+    .opt-btn {
       display: flex;
       align-items: center;
       gap: 12px;
       width: 100%;
       text-align: left;
-      padding: 14px 16px;
-      border: 2px solid var(--border);
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
       border-radius: 14px;
-      background: #fff;
-      font-size: 1.05rem;
-      font-weight: 500;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--primary);
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--navy-light);
       background: #f8fafc;
       transform: translateY(-1px);
     }
 
-    .option-letter {
-      width: 34px;
+    .opt-letter {
+      min-width: 34px;
       height: 34px;
-      border-radius: 50%;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-weight: 700;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: var(--navy);
       display: flex;
       align-items: center;
       justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
       flex-shrink: 0;
     }
 
-    .option-btn.wrong {
-      border-color: #fca5a5;
-      background: var(--danger-bg);
-      color: #991b1b;
+    .opt-btn.wrong {
+      background: #fffbeb;
+      border-color: #f59e0b;
+      color: #92400e;
       opacity: 0.72;
       cursor: not-allowed;
+      animation: shake 0.35s ease;
     }
 
-    .option-btn.wrong .option-letter {
-      background: #ef4444;
+    .opt-btn.wrong .opt-letter {
+      background: #fde68a;
+      color: #92400e;
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--ok-border);
       color: #fff;
     }
 
-    .option-btn.correct {
-      border-color: var(--success);
-      background: var(--success-bg);
-      color: #14532d;
-      font-weight: 700;
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
     }
 
-    .option-btn.correct .option-letter {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .feedback-box {
-      padding: 16px 18px;
+    .coach-box {
       border-radius: 14px;
-      margin-bottom: 14px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: none;
       line-height: 1.55;
       font-size: 0.98rem;
-      display: none;
     }
 
-    .feedback-box.show {
+    .coach-box.hint {
       display: block;
-      animation: fadeIn 0.25s ease;
+      background: var(--warn-bg);
+      border: 2px solid var(--warn-border);
+      color: var(--warn-text);
     }
 
-    .hint-box {
-      background: var(--hint-bg);
-      border-left: 5px solid var(--hint-border);
-      color: #78350f;
-    }
-
-    .hint-box strong {
+    .coach-box.success {
       display: block;
-      margin-bottom: 4px;
+      background: var(--ok-bg);
+      border: 2px solid var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .coach-title {
+      font-weight: 800;
+      margin-bottom: 6px;
       font-size: 1rem;
     }
 
-    .success-box {
-      background: var(--success-bg);
-      border-left: 5px solid var(--success);
-      color: #14532d;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 10px;
-      padding-top: 14px;
-      border-top: 1px solid #e2e8f0;
-    }
-
-    .btn {
-      padding: 11px 18px;
-      border-radius: 12px;
+    .primary-btn {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
       border: none;
+      border-radius: 12px;
+      padding: 14px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .primary-btn:hover { opacity: 0.94; transform: translateY(-1px); }
+
+    .secondary-btn {
+      background: #e2e8f0;
+      color: var(--navy);
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
       font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
+    .secondary-btn:hover { background: #cbd5e1; }
 
-    .btn-primary:hover:not(:disabled) {
-      background: #1e40af;
-    }
-
-    .btn-primary:disabled {
-      background: #94a3b8;
-      cursor: not-allowed;
-    }
-
-    .btn-outline {
-      background: #fff;
-      border: 1.5px solid var(--border);
-      color: var(--muted);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--text);
-      color: var(--text);
-    }
-
-    .btn-parent {
-      background: #fff7ed;
-      border: 1.5px solid #fdba74;
-      color: #9a3412;
-      font-size: 0.85rem;
-      padding: 8px 12px;
-    }
-
-    .report-header {
-      text-align: center;
-      padding-bottom: 18px;
-      border-bottom: 2px solid #e2e8f0;
+    /* Rapor Ekranı */
+    .verdict-card {
+      border-radius: 16px;
+      padding: 20px;
       margin-bottom: 20px;
+      border: 2px solid;
+      text-align: center;
     }
 
-    .score-circle {
-      width: 130px;
-      height: 130px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #1d4ed8, #0f3d91);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 14px;
-      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25);
-    }
+    .verdict-pass { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .verdict-border { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .verdict-fail { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); }
 
-    .score-circle span {
-      font-size: 2.2rem;
-      font-weight: 800;
-      line-height: 1;
-    }
-
-    .score-circle small {
-      font-size: 0.85rem;
-      color: #fde68a;
-      margin-top: 4px;
-    }
-
-    .stars {
-      font-size: 1.7rem;
-      margin-bottom: 8px;
-    }
+    .verdict-card h2 { font-size: 1.35rem; margin-bottom: 8px; }
+    .verdict-card p { font-size: 0.96rem; line-height: 1.55; }
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-      margin-bottom: 22px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
     }
 
-    .stat-card {
+    @media (max-width: 520px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+
+    .stat-box {
       background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
       padding: 14px;
       text-align: center;
     }
 
-    .stat-card .num {
+    .stat-num {
       font-size: 1.6rem;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--navy);
     }
 
-    .stat-card .lbl {
-      font-size: 0.85rem;
+    .stat-label {
+      font-size: 0.82rem;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 4px;
+      font-weight: 600;
     }
 
-    .subject-row {
-      margin-bottom: 14px;
+    .section-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 20px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e2e8f0;
     }
 
-    .subject-row-top {
+    .cat-row {
+      margin-bottom: 12px;
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .cat-row-head {
       display: flex;
       justify-content: space-between;
       font-weight: 700;
-      font-size: 0.95rem;
-      margin-bottom: 5px;
+      font-size: 0.93rem;
+      margin-bottom: 6px;
     }
 
-    .subject-bar {
-      height: 10px;
+    .cat-bar-bg {
       background: #e2e8f0;
+      height: 10px;
       border-radius: 999px;
       overflow: hidden;
     }
 
-    .subject-bar-fill {
+    .cat-bar-fill {
       height: 100%;
-      background: var(--success);
+      border-radius: 999px;
     }
 
-    .topic-lists {
+    .cat-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .sw-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin: 20px 0;
-    }
-
-    .topic-box {
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .topic-box.strong {
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-    }
-
-    .topic-box.weak {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-    }
-
-    .topic-box h3 {
-      font-size: 1rem;
-      margin-bottom: 10px;
-    }
-
-    .topic-box ul {
-      padding-left: 18px;
-      font-size: 0.9rem;
-      line-height: 1.6;
-    }
-
-    .review-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 14px;
-      font-size: 0.88rem;
-    }
-
-    .review-table th,
-    .review-table td {
-      border: 1px solid #e2e8f0;
-      padding: 8px 10px;
-      text-align: left;
-    }
-
-    .review-table th {
-      background: #f1f5f9;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     @media (max-width: 600px) {
-      .question-text { font-size: 1.08rem; }
-      .card { padding: 18px; }
+      .sw-grid { grid-template-columns: 1fr; }
+    }
+
+    .sw-card {
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1px solid;
+    }
+
+    .sw-good { background: #f0fdf4; border-color: #86efac; }
+    .sw-weak { background: #fef2f2; border-color: #fca5a5; }
+
+    .sw-card h3 { font-size: 0.98rem; margin-bottom: 8px; }
+    .sw-card ul { margin-left: 18px; font-size: 0.9rem; line-height: 1.55; }
+
+    .review-list {
+      max-height: 240px;
+      overflow-y: auto;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .review-item {
+      padding: 6px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .review-item:last-child { border-bottom: none; }
+
+    .report-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .note-box {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .seq-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .seq-chip {
+      background: #fff;
+      border: 2px solid var(--navy);
+      color: var(--navy);
+      padding: 8px 14px;
+      border-radius: 10px;
+      min-width: 48px;
+      text-align: center;
+    }
+
+    .seq-chip.qmark {
+      background: var(--gold);
+      border-color: var(--gold-dark);
+      color: var(--navy);
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="app">
     <div class="header">
       <div>
-        <h1>Alp - 3. Sınıf Konu Değerlendirme Testi</h1>
-        <p>Türkçe • Matematik • Hayat Bilgisi • Fen Bilimleri • İngilizce</p>
+        <h1>Alp 3. Sınıf BİLSEM Hazırlık</h1>
+        <div class="sub">50 Soruluk Yönlendirmeli Akıllı Deneme</div>
       </div>
-      <div class="badge-row">
-        <span class="badge" id="header-counter">Soru: 1 / 50</span>
-        <span class="badge" id="header-score">İlk Deneme Doğrusu: 0</span>
-      </div>
-    </div>
-
-    <div class="progress-wrap" id="progress-section">
-      <div class="progress-top">
-        <span id="progress-label">İlerleme Durumu</span>
-        <span id="progress-percent">%0</span>
-      </div>
-      <div class="progress-bar">
-        <div class="progress-fill" id="progress-fill"></div>
+      <div class="header-actions">
+        <span class="badge-top" id="topBadge">50 Soru</span>
+        <button class="btn-reset-small" id="resetTopBtn" onclick="confirmReset()" style="display:none;">Baştan Başla</button>
       </div>
     </div>
 
-    <div class="card" id="quiz-card">
-      <div class="meta-tags">
-        <span class="tag-subject" id="q-subject">Ders</span>
-        <span class="tag-topic" id="q-topic">Konu</span>
-        <span class="tag-retry" id="q-retry-badge" style="display:none;">Tekrar Çalışma Modu</span>
-      </div>
-
-      <div class="question-text" id="q-text">Soru yükleniyor...</div>
-
-      <div class="options" id="options-container"></div>
-
-      <div class="feedback-box hint-box" id="hint1-box">
-        <strong>1. Yönlendirme İpucu:</strong>
-        <span id="hint1-text"></span>
-      </div>
-
-      <div class="feedback-box hint-box" id="hint2-box">
-        <strong>2. Yönlendirme İpucu (Birlikte Düşünelim):</strong>
-        <span id="hint2-text"></span>
-      </div>
-
-      <div class="feedback-box success-box" id="success-box">
-        <strong>Harikasın Alp! Doğru Cevap:</strong>
-        <span id="success-text"></span>
-      </div>
-
-      <div class="controls">
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-parent" id="parent-unlock-btn" onclick="parentUnlock()">
-            Ebeveyn İzniyle Cevabı Aç
-          </button>
-          <button class="btn btn-outline" onclick="resetAll()">Testi Sıfırla</button>
-        </div>
-        <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" disabled>
-          Sonraki Soru →
-        </button>
-      </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
     </div>
 
-    <div class="card" id="report-card" style="display:none;">
-      <div class="report-header">
-        <div class="score-circle">
-          <span id="final-score">0</span>
-          <small>100 Üzerinden</small>
-        </div>
-        <div class="stars" id="final-stars">⭐⭐⭐⭐⭐</div>
-        <h2 id="final-title">Tebrikler Alp! Testi Tamamladın!</h2>
-        <p id="final-subtitle" style="color:var(--muted); margin-top:4px;"></p>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="num" id="stat-first">0</div>
-          <div class="lbl">İlk Denemede Doğru</div>
-        </div>
-        <div class="stat-card">
-          <div class="num" id="stat-hinted">0</div>
-          <div class="lbl">İpucu ile Bulunan</div>
-        </div>
-        <div class="stat-card">
-          <div class="num" id="stat-parent">0</div>
-          <div class="lbl">Ebeveyn İzniyle Açılan</div>
-        </div>
-        <div class="stat-card">
-          <div class="num" id="stat-total">50</div>
-          <div class="lbl">Toplam Soru</div>
-        </div>
-      </div>
-
-      <h3 style="margin-bottom:12px;">Ders Bazlı Başarı Analizi</h3>
-      <div id="subject-breakdown"></div>
-
-      <div class="topic-lists">
-        <div class="topic-box strong">
-          <h3>Çok İyi Olduğun Konular</h3>
-          <ul id="strong-topics-list"></ul>
-        </div>
-        <div class="topic-box weak">
-          <h3>Tekrar Etmen Gereken Konular</h3>
-          <ul id="weak-topics-list"></ul>
-        </div>
-      </div>
-
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin: 18px 0;">
-        <button class="btn btn-primary" id="retry-weak-btn" onclick="startRetryWeak()">
-          İpucu Alınan Soruları Tekrar Çöz
-        </button>
-        <button class="btn btn-outline" onclick="resetAll()">Tüm Testi Baştan Çöz</button>
-      </div>
-
-      <h3 style="margin-top:20px;">Soru Bazlı Detaylı Kontrol Tablosu</h3>
-      <div style="overflow-x:auto;">
-        <table class="review-table">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Ders</th>
-              <th>Konu</th>
-              <th>Çözüm Durumu</th>
-            </tr>
-          </thead>
-          <tbody id="review-tbody"></tbody>
-        </table>
-      </div>
-    </div>
+    <div class="content" id="appContent"></div>
   </div>
 
   <script>
+    const STORAGE_KEY = "alp_bilsem_50_v1";
+
+    /* --- SVG YARDIMCILARI --- */
+    function svgMatrix(cells) {
+      let body = "";
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const x = 10 + c * 66;
+          const y = 10 + r * 66;
+          const item = cells[r * 3 + c];
+          body += `<rect x="${x}" y="${y}" width="60" height="60" rx="10" fill="${item === '?' ? '#fef08a' : '#ffffff'}" stroke="#0f2557" stroke-width="2"/>`;
+          if (item === "?") {
+            body += `<text x="${x + 30}" y="${y + 40}" text-anchor="middle" font-size="28" font-weight="800" fill="#0f2557">?</text>`;
+          } else if (typeof item === "string" && item.startsWith("shape:")) {
+            const [, shape, color] = item.split(":");
+            if (shape === "circle") {
+              body += `<circle cx="${x + 30}" cy="${y + 30}" r="18" fill="${color}" stroke="#1e293b" stroke-width="2"/>`;
+            } else if (shape === "square") {
+              body += `<rect x="${x + 13}" y="${y + 13}" width="34" height="34" rx="4" fill="${color}" stroke="#1e293b" stroke-width="2"/>`;
+            } else if (shape === "triangle") {
+              body += `<polygon points="${x + 30},${y + 12} ${x + 12},${y + 46} ${x + 48},${y + 46}" fill="${color}" stroke="#1e293b" stroke-width="2"/>`;
+            }
+          } else {
+            body += `<text x="${x + 30}" y="${y + 39}" text-anchor="middle" font-size="24" font-weight="800" fill="#0f2557">${item}</text>`;
+          }
+        }
+      }
+      return `<svg width="212" height="212" viewBox="0 0 212 212">${body}</svg>`;
+    }
+
+    function svg2x2(tl, tr, bl, br, size = 64) {
+      const h = size / 2;
+      return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+        <rect x="1" y="1" width="${h - 1}" height="${h - 1}" fill="${tl}" stroke="#0f2557" stroke-width="1.5"/>
+        <rect x="${h}" y="1" width="${h - 1}" height="${h - 1}" fill="${tr}" stroke="#0f2557" stroke-width="1.5"/>
+        <rect x="1" y="${h}" width="${h - 1}" height="${h - 1}" fill="${bl}" stroke="#0f2557" stroke-width="1.5"/>
+        <rect x="${h}" y="${h}" width="${h - 1}" height="${h - 1}" fill="${br}" stroke="#0f2557" stroke-width="1.5"/>
+      </svg>`;
+    }
+
+    function svgMirrorQuestion() {
+      return `<svg width="230" height="106" viewBox="0 0 230 106">
+        <rect x="14" y="13" width="40" height="40" fill="#ef4444" stroke="#0f2557" stroke-width="2"/>
+        <rect x="54" y="13" width="40" height="40" fill="#3b82f6" stroke="#0f2557" stroke-width="2"/>
+        <rect x="14" y="53" width="40" height="40" fill="#facc15" stroke="#0f2557" stroke-width="2"/>
+        <rect x="54" y="53" width="40" height="40" fill="#22c55e" stroke="#0f2557" stroke-width="2"/>
+        <line x1="115" y1="6" x2="115" y2="100" stroke="#0f2557" stroke-width="3" stroke-dasharray="6,4"/>
+        <text x="115" y="104" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">AYNA</text>
+        <rect x="136" y="13" width="80" height="80" rx="8" fill="#fef08a" stroke="#0f2557" stroke-width="2" stroke-dasharray="5,4"/>
+        <text x="176" y="64" text-anchor="middle" font-size="34" font-weight="800" fill="#0f2557">?</text>
+      </svg>`;
+    }
+
+    function svgCubes() {
+      const s = 26, dx = 22.5, dy = 13;
+      const ox = 110, oy = 96;
+      const cubes = [
+        [0, 0, 0], [1, 0, 0],
+        [0, 0, 1], [1, 0, 1],
+        [0, 1, 0], [1, 1, 0]
+      ];
+      let out = "";
+      cubes.forEach(([col, row, layer]) => {
+        const x = ox + (col - row) * dx;
+        const y = oy + (col + row) * dy - layer * (2 * dy);
+        const top = `${x},${y} ${x - dx},${y - dy} ${x},${y - 2 * dy} ${x + dx},${y - dy}`;
+        const left = `${x},${y} ${x - dx},${y - dy} ${x - dx},${y + dy} ${x},${y + 2 * dy}`;
+        const right = `${x},${y} ${x + dx},${y - dy} ${x + dx},${y + dy} ${x},${y + 2 * dy}`;
+        out += `<polygon points="${top}" fill="#93c5fd" stroke="#0f2557" stroke-width="1.8"/>`;
+        out += `<polygon points="${left}" fill="#3b82f6" stroke="#0f2557" stroke-width="1.8"/>`;
+        out += `<polygon points="${right}" fill="#1d4ed8" stroke="#0f2557" stroke-width="1.8"/>`;
+      });
+      return `<svg width="220" height="165" viewBox="0 0 220 165">${out}</svg>`;
+    }
+
+    function svgDotPattern() {
+      const groups = [
+        [[20, 40]],
+        [[20, 22], [10, 42], [30, 42]],
+        [[20, 12], [11, 28], [29, 28], [4, 44], [20, 44], [36, 44]],
+        [[24, 8], [16, 20], [32, 20], [10, 32], [24, 32], [38, 32], [4, 44], [17, 44], [31, 44], [44, 44]]
+      ];
+      let html = `<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;">`;
+      groups.forEach((pts, idx) => {
+        const dots = pts.map(([cx, cy]) => `<circle cx="${cx + 8}" cy="${cy + 6}" r="4.5" fill="#0f2557"/>`).join("");
+        html += `<div style="text-align:center;background:#fff;border:2px solid #cbd5e1;border-radius:10px;padding:6px;">
+          <svg width="64" height="58" viewBox="0 0 64 58">${dots}</svg>
+          <div style="font-size:12px;font-weight:700;color:#475569;">${idx + 1}. Şekil</div>
+        </div>`;
+      });
+      html += `<div style="text-align:center;background:#fef08a;border:2px solid #ca8a04;border-radius:10px;padding:6px;width:78px;height:86px;display:flex;flex-direction:column;justify-content:center;align-items:center;">
+        <div style="font-size:26px;font-weight:800;color:#0f2557;">?</div>
+        <div style="font-size:12px;font-weight:700;color:#0f2557;">5. Şekil</div>
+      </div></div>`;
+      return html;
+    }
+
+    function svgRotateStar() {
+      return `<svg width="130" height="130" viewBox="0 0 130 130">
+        <rect x="15" y="15" width="100" height="100" rx="8" fill="#ffffff" stroke="#0f2557" stroke-width="3"/>
+        <line x1="65" y1="15" x2="65" y2="115" stroke="#0f2557" stroke-width="2"/>
+        <line x1="15" y1="65" x2="115" y2="65" stroke="#0f2557" stroke-width="2"/>
+        <text x="40" y="50" text-anchor="middle" font-size="30" fill="#eab308">★</text>
+      </svg>`;
+    }
+
+    function svgMissingQuarter() {
+      return `<svg width="130" height="130" viewBox="0 0 130 130">
+        <path d="M 65 65 L 15 65 A 50 50 0 0 1 65 15 Z" fill="#ef4444" stroke="#0f2557" stroke-width="2"/>
+        <path d="M 65 65 L 65 15 A 50 50 0 0 1 115 65 Z" fill="#3b82f6" stroke="#0f2557" stroke-width="2"/>
+        <path d="M 65 65 L 65 115 A 50 50 0 0 1 15 65 Z" fill="#facc15" stroke="#0f2557" stroke-width="2"/>
+        <path d="M 65 65 L 115 65 A 50 50 0 0 1 65 115 Z" fill="#f1f5f9" stroke="#0f2557" stroke-width="2" stroke-dasharray="5,4"/>
+        <text x="86" y="96" text-anchor="middle" font-size="22" font-weight="800" fill="#0f2557">?</text>
+      </svg>`;
+    }
+
+    function svgQuarterOpt(pos) {
+      const paths = {
+        tl: "M 55 55 L 15 55 A 40 40 0 0 1 55 15 Z",
+        tr: "M 15 55 L 15 15 A 40 40 0 0 1 55 55 Z",
+        br: "M 15 15 L 55 15 A 40 40 0 0 1 15 55 Z",
+        bl: "M 55 15 L 55 55 A 40 40 0 0 1 15 15 Z"
+      };
+      return `<svg width="58" height="58" viewBox="0 0 70 70">
+        <path d="${paths[pos]}" fill="#22c55e" stroke="#0f2557" stroke-width="2.5"/>
+      </svg>`;
+    }
+
+    function svgInsideOut() {
+      return `<svg width="280" height="140" viewBox="0 0 280 140">
+        <!-- Satır 1 -->
+        <rect x="20" y="12" width="46" height="46" fill="#dbeafe" stroke="#0f2557" stroke-width="2"/>
+        <circle cx="43" cy="35" r="12" fill="#ef4444" stroke="#0f2557" stroke-width="2"/>
+        <text x="95" y="42" font-size="22" font-weight="800" fill="#0f2557">→</text>
+        <circle cx="155" cy="35" r="24" fill="#fee2e2" stroke="#0f2557" stroke-width="2"/>
+        <rect x="145" y="25" width="20" height="20" fill="#3b82f6" stroke="#0f2557" stroke-width="2"/>
+        <!-- Satır 2 -->
+        <polygon points="43,76 16,126 70,126" fill="#fef9c3" stroke="#0f2557" stroke-width="2"/>
+        <rect x="34" y="102" width="18" height="18" fill="#22c55e" stroke="#0f2557" stroke-width="2"/>
+        <text x="95" y="110" font-size="22" font-weight="800" fill="#0f2557">→</text>
+        <rect x="130" y="78" width="52" height="52" rx="10" fill="#fef08a" stroke="#0f2557" stroke-width="2" stroke-dasharray="5,4"/>
+        <text x="156" y="113" text-anchor="middle" font-size="28" font-weight="800" fill="#0f2557">?</text>
+      </svg>`;
+    }
+
+    function svgTriangleCount() {
+      return `<svg width="170" height="120" viewBox="0 0 170 120">
+        <polygon points="85,12 18,108 152,108" fill="#dbeafe" stroke="#0f2557" stroke-width="3"/>
+        <line x1="85" y1="12" x2="85" y2="108" stroke="#0f2557" stroke-width="3"/>
+      </svg>`;
+    }
+
+    function svgCoordTable() {
+      return `<table style="border-collapse:collapse;font-weight:800;font-size:1.1rem;text-align:center;background:#fff;">
+        <tr>
+          <th style="padding:8px 14px;border:2px solid #0f2557;background:#0f2557;color:#facc15;"></th>
+          <th style="padding:8px 16px;border:2px solid #0f2557;background:#e0e7ff;color:#0f2557;">A</th>
+          <th style="padding:8px 16px;border:2px solid #0f2557;background:#e0e7ff;color:#0f2557;">B</th>
+          <th style="padding:8px 16px;border:2px solid #0f2557;background:#e0e7ff;color:#0f2557;">C</th>
+        </tr>
+        <tr>
+          <td style="padding:8px 14px;border:2px solid #0f2557;background:#e0e7ff;color:#0f2557;">1</td>
+          <td style="padding:8px 16px;border:2px solid #0f2557;">K</td>
+          <td style="padding:8px 16px;border:2px solid #0f2557;">A</td>
+          <td style="padding:8px 16px;border:2px solid #0f2557;">R</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 14px;border:2px solid #0f2557;background:#e0e7ff;color:#0f2557;">2</td>
+          <td style="padding:8px 16px;border:2px solid #0f2557;">M</td>
+          <td style="padding:8px 16px;border:2px solid #0f2557;">E</td>
+          <td style="padding:8px 16px;border:2px solid #0f2557;">L</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 14px;border:2px solid #0f2557;background:#e0e7ff;color:#0f2557;">3</td>
+          <td style="padding:8px 16px;border:2px solid #0f2557;">T</td>
+          <td style="padding:8px 16px;border:2px solid #0f2557;">O</td>
+          <td style="padding:8px 16px;border:2px solid #0f2557;">P</td>
+        </tr>
+      </table>`;
+    }
+
+    function seqHtml(items) {
+      return `<div class="seq-chips">${items.map(i => `<span class="seq-chip ${i === '?' ? 'qmark' : ''}">${i}</span>`).join("")}</div>`;
+    }
+
+    /* --- 50 SORULUK BİLSEM SORU HAVUZU --- */
+    const CATEGORIES = [
+      "Örüntü ve Diziler",
+      "Matris ve Görsel-Mekânsal",
+      "Şifreleme ve Kodlama",
+      "İlişki Kurma (Analoji)",
+      "Mantıksal Akıl Yürütme"
+    ];
+
+    const STUDY_TIPS = {
+      "Örüntü ve Diziler": "Artan, azalan ve iki kuralın iç içe geçtiği sayı-şekil dizilerinde aradaki farkları yazarak bulma pratiği yapılmalı.",
+      "Matris ve Görsel-Mekânsal": "Küp sayma, ayna simetrisi, 3×3 şekil matrisleri ve 90 derece döndürme etkinlikleri (tangram / blok oyunları) bolca çalışılmalı.",
+      "Şifreleme ve Kodlama": "Harf-sayı eşleştirme, tablo koordinat okuma ve kuralı gizli işlem kutuları üzerine günlük 5-10 dakikalık bulmacalar çözülmeli.",
+      "İlişki Kurma (Analoji)": "Kelimeler arası bütün-parça, neden-sonuç, meslek-araç ve zıt anlam bağlantıları üzerine sözlü soru-cevap oyunları oynanmalı.",
+      "Mantıksal Akıl Yürütme": "Sıralama, eleme tabloları, yaş/saat problemleri ve aralık sayma gibi tuzaklı mantık soruları çizerek çözme alışkanlığı kazandırılmalı."
+    };
+
     const QUESTIONS = [
-      // ==================== TÜRKÇE (15 SORU) ====================
+      // === BÖLÜM 1: ÖRÜNTÜ VE DİZİLER (1-10) ===
       {
-        id: 1,
-        subject: "Türkçe",
-        topic: "Metinde konu ve ana fikir",
-        question: "“Arılar çiçeklerden topladıkları özlerle bal yaparlar. Bu bal hem insanlar için çok besleyicidir hem de arıların kışlık yiyeceğidir. Ayrıca arılar çiçekten çiçeğe konarak bitkilerin çoğalmasına yardım eder.”\n\nBu metnin KONUSU aşağıdakilerden hangisidir?",
-        options: [
-          "Çiçeklerin güzel kokması",
-          "Arıların doğaya ve insanlara faydaları",
-          "Kış mevsiminin soğuk geçmesi",
-          "İnsanların kahvaltı alışkanlıkları"
-        ],
-        answer: 1,
-        hint1: "Metnin konusu sorulduğunda 'Bu parçada ne anlatılıyor?' diye sorarız. Metnin tamamında hangi canlıdan bahsediliyor?",
-        hint2: "Arıların bal yapması ve bitkilerin çoğalmasına yardım etmesi onların neyini anlatıyor? Seçeneklerde 'Arılar' ile başlayan şıkka odaklan.",
-        explanation: "Metinde arıların bal yapması ve bitkilere yardımı yani arıların faydaları anlatılmaktadır."
+        id: 1, cat: CATEGORIES[0],
+        q: "Yukarıdaki sayı örüntüsünde soru işareti (?) yerine hangi sayı gelmelidir?",
+        visual: seqHtml(["3", "6", "9", "12", "?"]),
+        opts: [{ text: "14" }, { text: "15" }, { text: "16" }, { text: "18" }],
+        ans: 1,
+        hint1: "Sayılar her adımda aynı miktarda büyüyor. 3'ten 6'ya geçerken kaç eklenmiş, parmaklarınla bir say bakalım!",
+        hint2: "3 + 3 = 6, 6 + 3 = 9, 9 + 3 = 12... Her seferinde 3 ekleniyor. Şimdi 12'nin üzerine 3 sayarsan kaç olur?",
+        explain: "Örüntü üçer üçer artıyor: 12 + 3 = 15."
       },
       {
-        id: 2,
-        subject: "Türkçe",
-        topic: "Metinde konu ve ana fikir",
-        question: "“Kitap okuyan çocuklar yeni kelimeler öğrenir, hayal güçleri gelişir ve derslerinde daha başarılı olurlar. Bu yüzden her gün düzenli olarak kitap okumalıyız.”\n\nBu parçanın ANA FİKRİ nedir?",
-        options: [
-          "Kütüphaneler çok sessiz yerlerdir.",
-          "Masal kitapları daha eğlencelidir.",
-          "Düzenli kitap okumak gelişimimiz ve başarımız için çok faydalıdır.",
-          "Okul çantamızda her zaman kitap taşımalıyız."
-        ],
-        answer: 2,
-        hint1: "Ana fikir, yazarın bize vermek istediği en önemli öğüt veya mesajdır. Son cümleye dikkatlice bak!",
-        hint2: "Yazar 'Bu yüzden her gün düzenli olarak kitap okumalıyız' diyerek kitap okumanın neyini vurguluyor?",
-        explanation: "Ana fikir, metinden çıkaracağımız temel derstir: Düzenli kitap okumak gelişimimizi ve başarımızı artırır."
+        id: 2, cat: CATEGORIES[0],
+        q: "Bu sayı dizisinde soru işareti (?) yerine hangi sayı gelmelidir?",
+        visual: seqHtml(["50", "45", "40", "35", "?"]),
+        opts: [{ text: "25" }, { text: "28" }, { text: "30" }, { text: "32" }],
+        ans: 2,
+        hint1: "Bu sefer sayılar geriye doğru küçülüyor! 50'den 45'e kaç eksilmiş?",
+        hint2: "Beşer beşer geriye sayıyoruz: 50, 45, 40, 35... Şimdi 35'ten 5 çıkarınca hangi sayıya ulaşırız?",
+        explain: "Örüntü beşer beşer azalıyor: 35 - 5 = 30."
       },
       {
-        id: 3,
-        subject: "Türkçe",
-        topic: "Çağrıştıran sözcükler",
-        question: "“Stadyum – Hakem – Kaleci – Forma” kelimeleri bize hangi kavramı çağrıştırır?",
-        options: [
-          "Tiyatro",
-          "Futbol",
-          "Hastane",
-          "Kütüphane"
-        ],
-        answer: 1,
-        hint1: "Bu kelimelerin hepsinin bir arada bulunduğu yeri gözünün önüne getir. Kaleci ve hakem nerede olur?",
-        hint2: "Yeşil sahada oynanan ve kalesi olan en sevilen takım sporunu düşün!",
-        explanation: "Stadyum, hakem, kaleci ve forma kelimeleri doğrudan 'Futbol' kavramını çağrıştırır."
+        id: 3, cat: CATEGORIES[0],
+        q: "Sayıların artış kuralını bul ve soru işareti (?) yerine gelecek sayıyı seç.",
+        visual: seqHtml(["2", "4", "7", "11", "16", "?"]),
+        opts: [{ text: "20" }, { text: "21" }, { text: "22" }, { text: "24" }],
+        ans: 2,
+        hint1: "Aradaki farklar bu sefer sabit değil, her adımda biraz daha artıyor! 2'den 4'e (+2), 4'ten 7'ye (+3) olmuş.",
+        hint2: "Sırayla +2, +3, +4, +5 eklenmiş. Sıradaki adımda kaç eklemeliyiz? O sayıyı 16 ile topla bakalım!",
+        explain: "Farklar sırayla +2, +3, +4, +5, +6 artıyor. 16 + 6 = 22."
       },
       {
-        id: 4,
-        subject: "Türkçe",
-        topic: "Çağrıştıran sözcükler",
-        question: "Aşağıdaki kelimelerden hangisi “Kış Mevsimi”ni çağrıştırmaz?",
-        options: [
-          "Atkı",
-          "Kardan adam",
-          "Deniz şortu",
-          "Eldiven"
-        ],
-        answer: 2,
-        hint1: "Kışın hava soğuk olduğu için kalın eşyalar kullanırız. Hangisi soğuk havada kullanılmaz?",
-        hint2: "Yaz tatilinde havuza veya denize girerken giyilen eşyayı bul.",
-        explanation: "Atkı, kardan adam ve eldiven kışı; deniz şortu ise yaz mevsimini çağrıştırır."
+        id: 4, cat: CATEGORIES[0],
+        q: "Bir artıp bir azalan bu örüntüde soru işareti (?) yerine ne gelmelidir?",
+        visual: seqHtml(["10", "20", "15", "25", "20", "30", "?"]),
+        opts: [{ text: "25" }, { text: "35" }, { text: "40" }, { text: "20" }],
+        ans: 0,
+        hint1: "Sayıların hareketine sırayla bak: 10'dan 20'ye (+10), sonra 20'den 15'e (-5) gitmiş. Kural kendini tekrar ediyor!",
+        hint2: "Kural şu: bir 10 ekle, bir 5 çıkar. En son 20'ye 10 ekleyip 30 bulmuşuz. Şimdi sıradaki işlem 30'dan 5 çıkarmak!",
+        explain: "Kural (+10, -5) şeklinde ilerliyor. 30 - 5 = 25."
       },
       {
-        id: 5,
-        subject: "Türkçe",
-        topic: "Zıt anlamlı kelimeler",
-        question: "“Akşam erken uyuduğum için sabah dinç uyandım.” cümlesinde birbirinin ZIT (karşıt) anlamlısı olan kelimeler hangileridir?",
-        options: [
-          "erken – dinç",
-          "akşam – sabah",
-          "uyuduğum – uyandım",
-          "için – sabah"
-        ],
-        answer: 1,
-        hint1: "Zıt anlamlı kelimeler anlamca birbirinin tam tersi olan sözcüklerdir. Zaman bildiren iki kelimeye bak.",
-        hint2: "Günün karardığı vakit ile güneşin doğduğu vakit birbirinin zıddıdır.",
-        explanation: "'Akşam' ve 'sabah' kelimeleri anlamca birbirinin tam karşıtıdır."
+        id: 5, cat: CATEGORIES[0],
+        q: "Hızla büyüyen bu dizide soru işareti (?) yerine hangi sayı gelir?",
+        visual: seqHtml(["2", "4", "8", "16", "?"]),
+        opts: [{ text: "24" }, { text: "28" }, { text: "32" }, { text: "36" }],
+        ans: 2,
+        hint1: "Her sayı kendisinden bir önceki sayının kaç katı olmuş? 2 → 4 → 8 → 16 diye dikkatlice incele.",
+        hint2: "Her sayı kendiyle toplanıyor yani 2 ile çarpılıyor! 8 + 8 = 16 olduğuna göre, şimdi 16 + 16 kaç eder?",
+        explain: "Her sayı 2 ile çarpılıyor: 16 × 2 = 32."
       },
       {
-        id: 6,
-        subject: "Türkçe",
-        topic: "Zıt anlamlı kelimeler",
-        question: "Aşağıdaki kelime çiftlerinden hangisi zıt anlamlı DEĞİLDİR?",
-        options: [
-          "Siyah – Beyaz",
-          "Ağır – Hafif",
-          "Cevap – Yanıt",
-          "Taze – Bayat"
-        ],
-        answer: 2,
-        hint1: "Şıklardan üçü birbirinin tam tersi (zıt), biri ise aynı anlama gelen (eş anlamlı) kelimelerdir.",
-        hint2: "Öğretmenin sorduğu bir soruya verdiğimiz 'cevap' ile 'yanıt' aynı şey midir, tersi midir?",
-        explanation: "'Cevap' ve 'yanıt' zıt değil, eş anlamlı kelimelerdir."
+        id: 6, cat: CATEGORIES[0],
+        q: "Şekil örüntüsünde soru işareti (?) yerine hangi şekil gelmelidir?",
+        visual: seqHtml(["▲", "■", "●", "▲", "■", "●", "▲", "?"]),
+        opts: [{ text: "▲ (Üçgen)" }, { text: "■ (Kare)" }, { text: "● (Daire)" }, { text: "★ (Yıldız)" }],
+        ans: 1,
+        hint1: "Şekiller üçerli gruplar hâlinde tekrar ediyor. İlk üç şekli yüksek sesle oku: Üçgen - Kare - Daire...",
+        hint2: "Her Üçgen'den hemen sonra hangi şekil geliyor? En sondaki Üçgen'in yanına da aynı şekil gelmeli!",
+        explain: "Tekrar eden grup Üçgen - Kare - Daire'dir. Üçgen'den sonra Kare gelir."
       },
       {
-        id: 7,
-        subject: "Türkçe",
-        topic: "Eş anlamlı kelimeler",
-        question: "“Misafirlerimize ikram etmek için taze meyve aldık.” cümlesindeki altı çizili “misafir” kelimesinin EŞ ANLAMLISI hangisidir?",
-        options: [
-          "Komşu",
-          "Konuk",
-          "Akraba",
-          "Arkadaş"
-        ],
-        answer: 1,
-        hint1: "Yazılışları farklı ama anlamları tıpatıp aynı olan kelimeyi arıyoruz. Evimize gelen kişiye başka ne deriz?",
-        hint2: "'K' harfi ile başlayan 5 harfli kelimeyi düşün.",
-        explanation: "'Misafir' ve 'konuk' kelimeleri eş anlamlıdır."
+        id: 7, cat: CATEGORIES[0],
+        q: "Okların dönüş yönüne göre soru işareti (?) yerine hangi ok gelmelidir?",
+        visual: seqHtml(["↑", "→", "↓", "←", "↑", "?"]),
+        opts: [{ text: "↓ (Aşağı)" }, { text: "← (Sol)" }, { text: "↑ (Yukarı)" }, { text: "→ (Sağ)" }],
+        ans: 3,
+        hint1: "Okun ucu tıpkı bir duvar saatinin yelkovanı gibi dönüyor. Yukarıdan sonra hangi yöne bakmış?",
+        hint2: "Sırayla Yukarı → Sağ → Aşağı → Sol diye dönüyor. Yeniden Yukarı geldiğimize göre bir sonraki adım hangi yön?",
+        explain: "Ok saat yönünde dönüyor; Yukarı'dan sonra Sağ (→) gelir."
       },
       {
-        id: 8,
-        subject: "Türkçe",
-        topic: "Eş anlamlı kelimeler",
-        question: "“Hekim – Doktora”, “Okul – Mektep”, “Yurt – Vatan” eşleştirmelerinde hangi kelimenin eş anlamlısı yanlış yazılmıştır?",
-        options: [
-          "Hekim",
-          "Okul",
-          "Yurt",
-          "Hepsi doğrudur"
-        ],
-        answer: 3,
-        hint1: "Her çifti tek tek kontrol et: Hekim doktor demektir. Okul mektep demektir. Peki yurt ne demektir?",
-        hint2: "Üç eşleştirmenin de birbirinin eş anlamlısı olup olmadığını tekrar kontrol et.",
-        explanation: "Hekim=Doktor, Okul=Mektep, Yurt=Vatan eşleştirmelerinin tamamı doğrudur."
+        id: 8, cat: CATEGORIES[0],
+        q: "Sayı ve Türk alfabesi harflerinden oluşan bu dizide soru işareti (?) yerine ne gelir?",
+        visual: seqHtml(["1A", "2B", "3C", "4Ç", "?"]),
+        opts: [{ text: "5D" }, { text: "5E" }, { text: "4D" }, { text: "6D" }],
+        ans: 0,
+        hint1: "Hem sayılara hem harflere ayrı ayrı bak! Sayılar 1, 2, 3, 4 diye gidiyor; harfler ise alfabemize göre sıralanıyor.",
+        hint2: "4'ten sonra 5 gelir. Türk alfabesinde A, B, C, Ç harflerinden hemen sonra hangi harf gelir? İkisini birleştir!",
+        explain: "Sayı 5 olur, Ç'den sonra D harfi gelir: 5D."
       },
       {
-        id: 9,
-        subject: "Türkçe",
-        topic: "Noktalama işaretleri",
-        question: "“Eyvah ( ) Ödev defterimi evde unutmuşum ( )” cümlesinde yay ayraçlarla belirtilen yerlere sırasıyla hangi noktalama işaretleri gelmelidir?",
-        options: [
-          "(,) – (.)",
-          "(!) – (.)",
-          "(?) – (!)",
-          "(.) – (?)"
-        ],
-        answer: 1,
-        hint1: "'Eyvah' kelimesi şaşkınlık ve telaş bildirir. Telaş ve heyecan bildiren kelimeden sonra ne konur?",
-        hint2: "İlk boşluğa ünlem (!) koyarsak cümlenin sonundaki tamamlanmış yargıya hangi işaret gelir?",
-        explanation: "Seslenme ve heyecan bildiren 'Eyvah!' sözünden sonra ünlem, tamamlanan cümlenin sonuna nokta konur."
+        id: 9, cat: CATEGORIES[0],
+        q: "Şekillerdeki nokta sayıları belirli bir kurala göre artıyor. 5. şekilde toplam kaç nokta olmalıdır?",
+        visual: svgDotPattern(),
+        opts: [{ text: "13 nokta" }, { text: "14 nokta" }, { text: "15 nokta" }, { text: "16 nokta" }],
+        ans: 2,
+        hint1: "Her şekildeki noktaları say: 1. şekil = 1, 2. şekil = 3, 3. şekil = 6, 4. şekil = 10. Kaçar kaçar artmış?",
+        hint2: "Sırasıyla +2, +3, +4 nokta eklenmiş. O hâlde 5. şekilde 10 noktanın üzerine 5 nokta daha eklemeliyiz!",
+        explain: "Noktalar +2, +3, +4, +5 şeklinde artıyor: 10 + 5 = 15 nokta."
       },
       {
-        id: 10,
-        subject: "Türkçe",
-        topic: "Noktalama işaretleri",
-        question: "Aşağıdaki cümlelerin hangisinde TIRNAK İŞARETİ (“ ”) doğru kullanılmıştır?",
-        options: [
-          "Atatürk “Yurtta sulh, cihanda sulh.” demiştir.",
-          "Bugün “okula” çok erken gittim.",
-          "Annem pazardan “elma, armut” aldı.",
-          "Yarın “tatil” olacakmış."
-        ],
-        answer: 0,
-        hint1: "Tırnak işareti, bir başkasının ağzından çıktığı gibi aktarılan sözlerin başına ve sonuna konur.",
-        hint2: "Hangi cümlede bir kişinin söylediği ünlü bir söz aynen aktarılmış?",
-        explanation: "Başkasından olduğu gibi aktarılan sözler tırnak işareti (“ ”) içine alınır."
-      },
-      {
-        id: 11,
-        subject: "Türkçe",
-        topic: "Şiirde ana duygu",
-        question: "“Dalgalan sen de şafaklar gibi ey şanlı hilal!\nOlsun artık dökülen kanlarımın hepsi helal.”\n\nBu dizelere hakim olan ANA DUYGU nedir?",
-        options: [
-          "Doğa sevgisi",
-          "Bayrak ve vatan sevgisi",
-          "Arkadaş özlemi",
-          "Oyun oynama sevinci"
-        ],
-        answer: 1,
-        hint1: "'Ey şanlı hilal' diyerek şair neye sesleniyor? İstiklal Marşı'mızın bu dizelerini düşün.",
-        hint2: "Ay ve yıldızlı bayrağımıza duyulan büyük sevgi ve bağlılık anlatılıyor.",
-        explanation: "Şiirde ay-yıldızlı bayrağımıza ve vatanımıza duyulan derin sevgi anlatılmaktadır."
-      },
-      {
-        id: 12,
-        subject: "Türkçe",
-        topic: "Kısaltmalara gelen eklerin ayrımı",
-        question: "Aşağıdaki kısaltmalara getirilen eklerden hangisinin yazımı DOĞRUDUR?",
-        options: [
-          "TBMM'ye",
-          "TDK'ya",
-          "THY'na",
-          "MEB'na"
-        ],
-        answer: 0,
-        hint1: "Büyük harfle yapılan kısaltmalara ek getirilirken kısaltmanın son harfinin okunuşuna göre ek getirilir. 'K' harfi 'ka' değil 'ke' diye okunur!",
-        hint2: "'Te-Be-Me-Me' diye okuduğumuz kısaltmanın son harfi 'Me' olduğu için '-ye' eki gelir.",
-        explanation: "Büyük harfli kısaltmalarda okunuş son harfe göre yapılır: TBMM'ye (Te-Be-Me-Me'ye) doğrudur."
-      },
-      {
-        id: 13,
-        subject: "Türkçe",
-        topic: "Anlamlı ve kurallı cümle",
-        question: "“fırçaladım – yatmadan – dişlerimi – önce – güzelce” kelimeleriyle anlamlı ve kurallı bir cümle oluşturulduğunda sondan ikinci kelime hangisi olur?",
-        options: [
-          "yatmadan",
-          "dişlerimi",
-          "güzelce",
-          "fırçaladım"
-        ],
-        answer: 2,
-        hint1: "Kurallı cümlede iş bildiren kelime ('fırçaladım') en sonda olur. Önce cümleyi baştan sona kur.",
-        hint2: "Cümle şöyle olur: 'Yatmadan önce dişlerimi güzelce fırçaladım.' Şimdi en sondaki kelimeden bir öncekine bak!",
-        explanation: "Kurallı cümle: 'Yatmadan önce dişlerimi güzelce fırçaladım.' Sondan ikinci kelime 'güzelce'dir."
-      },
-      {
-        id: 14,
-        subject: "Türkçe",
-        topic: "Olayların oluş sırası",
-        question: "1. Fidanı kazdığımız çukura yerleştirdik.\n2. Fidanın can suyunu verdik.\n3. Bahçede uygun bir yer bulup çukur kazdık.\n4. Fidanın köklerini toprakla kapattık.\n\nOlayların oluş sırasına göre doğru sıralama nasıl olmalıdır?",
-        options: [
-          "3 – 1 – 4 – 2",
-          "1 – 3 – 2 – 4",
-          "3 – 4 – 1 – 2",
-          "2 – 3 – 1 – 4"
-        ],
-        answer: 0,
-        hint1: "Bir fidan dikmek için ilk önce ne yapmamız gerekir? Çukur kazmadan fidanı yerleştirebilir miyiz?",
-        hint2: "Önce 3 (çukur kazma), sonra 1 (fidanı yerleştirme) gelir. Peki toprağı kapatmadan mı su veririz, kapattıktan sonra mı?",
-        explanation: "Doğru sıra: Önce çukur kazılır (3), fidan konur (1), toprakla kapatılır (4) ve can suyu verilir (2)."
-      },
-      {
-        id: 15,
-        subject: "Türkçe",
-        topic: "Başlık",
-        question: "“Kahvaltı günün en önemli öğünüdür. Sabah kahvaltısında süt, yumurta, peynir ve zeytin yemek enerjimizi artırır. Kahvaltı yapan öğrenciler derslerini daha dikkatli dinler.”\n\nBu metne en uygun BAŞLIK hangisidir?",
-        options: [
-          "Okul Kuralları",
-          "Kahvaltının Önemi",
-          "Sebzelerin Faydaları",
-          "Spor Yapmak"
-        ],
-        answer: 1,
-        hint1: "Başlık, metnin tamamını özetleyen kısa ve ilgi çekici bir isim olmalıdır. Metin sürekli hangi öğünden bahsediyor?",
-        hint2: "İlk cümlede geçen anahtar kelimeye bak: 'Kahvaltı'!",
-        explanation: "Metnin tamamı kahvaltının faydalarından bahsettiği için en uygun başlık 'Kahvaltının Önemi'dir."
+        id: 10, cat: CATEGORIES[0],
+        q: "Bu dizide iki ayrı örüntü gizli! Soru işareti (?) yerine hangi sayı gelmelidir?",
+        visual: seqHtml(["1", "10", "2", "9", "3", "8", "4", "?"]),
+        opts: [{ text: "5" }, { text: "6" }, { text: "7" }, { text: "9" }],
+        ans: 2,
+        hint1: "Birer sayı atlayarak bak! 1, 2, 3, 4 şeklinde bir grup var. Şimdi diğer gruba bir atlayarak bak: 10, 9, 8...",
+        hint2: "İkinci grup birer birer geriye gidiyor: 10, 9, 8... 8'den bir geriye gidersen hangi sayıyı bulursun?",
+        explain: "İç içe iki dizi var: (1,2,3,4) ve (10,9,8,7). Cevap 7."
       },
 
-      // ==================== MATEMATİK (14 SORU) ====================
+      // === BÖLÜM 2: MATRİS VE GÖRSEL-MEKÂNSAL (11-20) ===
       {
-        id: 16,
-        subject: "Matematik",
-        topic: "Basamak adı ve değeri",
-        question: "748 sayısındaki “4” rakamının BASAMAK DEĞERİ kaçtır?",
-        options: [
-          "4",
-          "40",
-          "400",
-          "70"
-        ],
-        answer: 1,
-        hint1: "748 sayısında sağdan sola doğru basamakları say: 8 birler, 4 onlar, 7 yüzler basamağındadır.",
-        hint2: "4 rakamı onlar basamağında olduğu için 4 tane onluk kaç eder?",
-        explanation: "4 rakamı onlar basamağındadır ve basamak değeri 4 x 10 = 40'tır."
+        id: 11, cat: CATEGORIES[1],
+        q: "Tablodaki kurala göre soru işareti (?) olan kutuya hangi şekil gelmelidir?",
+        visual: svgMatrix([
+          "shape:circle:#ef4444", "shape:square:#3b82f6", "shape:triangle:#facc15",
+          "shape:square:#3b82f6", "shape:triangle:#facc15", "shape:circle:#ef4444",
+          "shape:triangle:#facc15", "shape:circle:#ef4444", "?"
+        ]),
+        opts: [{ text: "Kırmızı Daire" }, { text: "Mavi Kare" }, { text: "Sarı Üçgen" }, { text: "Yeşil Kare" }],
+        ans: 1,
+        hint1: "Her satırda üç şeklin de (Kırmızı Daire, Mavi Kare, Sarı Üçgen) birer kez olması gerekiyor. En alt satıra bak!",
+        hint2: "En alt satırda Sarı Üçgen ve Kırmızı Daire zaten var. Eksik olan üçüncü şekil hangisi?",
+        explain: "Her satır ve sütunda 3 şekil birer kez yer alıyor. Eksik olan Mavi Kare."
       },
       {
-        id: 17,
-        subject: "Matematik",
-        topic: "Basamak adı ve değeri",
-        question: "Yüzler basamağında 6, birler basamağında 9 ve onlar basamağında 0 olan üç basamaklı doğal sayı hangisidir?",
-        options: [
-          "690",
-          "906",
-          "609",
-          "960"
-        ],
-        answer: 2,
-        hint1: "Basamak adlarının sırasına dikkat et! Soruda yüzler, birler ve onlar karışık sırada verilmiş.",
-        hint2: "En sola yüzler basamağını (6), ortaya onlar basamağını (0), en sağa birler basamağını (9) yaz.",
-        explanation: "Yüzler=6, Onlar=0, Birler=9 olduğunda sayı 609 olur."
+        id: 12, cat: CATEGORIES[1],
+        q: "Satır ve sütun kuralına göre soru işareti (?) yerine hangi renk ve şekil gelmelidir?",
+        visual: svgMatrix([
+          "shape:circle:#ef4444", "shape:circle:#3b82f6", "shape:circle:#22c55e",
+          "shape:square:#ef4444", "shape:square:#3b82f6", "shape:square:#22c55e",
+          "shape:triangle:#ef4444", "shape:triangle:#3b82f6", "?"
+        ]),
+        opts: [{ text: "Kırmızı Üçgen" }, { text: "Yeşil Kare" }, { text: "Yeşil Üçgen" }, { text: "Mavi Üçgen" }],
+        ans: 2,
+        hint1: "Satırlar şekli, sütunlar ise rengi belirliyor! 3. satırın şekli ne, 3. sütunun rengi ne?",
+        hint2: "3. satırdaki tüm şekiller Üçgen. 3. sütundaki tüm şekiller Yeşil. Bu ikisini birleştirince ne olur?",
+        explain: "3. satır Üçgen, 3. sütun Yeşil olduğu için cevap Yeşil Üçgen."
       },
       {
-        id: 18,
-        subject: "Matematik",
-        topic: "Kesirler (Pay, payda, kesir gösterimi)",
-        question: "Bir pizzayı 8 eş dilime böldük ve 3 dilimini yedik. Yenen kısmı gösteren kesirde PAY ve PAYDA aşağıdakilerden hangisidir?",
-        options: [
-          "Pay = 8, Payda = 3",
-          "Pay = 3, Payda = 8",
-          "Pay = 3, Payda = 5",
-          "Pay = 5, Payda = 8"
+        id: 13, cat: CATEGORIES[1],
+        q: "Soldaki renkli karenin kesikli AYNA çizgisindeki yansıması aşağıdakilerden hangisidir?",
+        visual: svgMirrorQuestion(),
+        opts: [
+          { text: "", svg: svg2x2("#ef4444", "#3b82f6", "#facc15", "#22c55e") },
+          { text: "", svg: svg2x2("#3b82f6", "#ef4444", "#22c55e", "#facc15") },
+          { text: "", svg: svg2x2("#facc15", "#22c55e", "#ef4444", "#3b82f6") },
+          { text: "", svg: svg2x2("#22c55e", "#facc15", "#3b82f6", "#ef4444") }
         ],
-        answer: 1,
-        hint1: "Kesir çizgisinin altında kalan 'Payda', bütünün toplam kaç eş parçaya bölündüğünü gösterir.",
-        hint2: "Pizza 8 eş dilime bölündüğü için payda 8'dir; 3 dilim yendiği için üstteki pay kaç olur?",
-        explanation: "Bütün 8 eş parçaya bölündüğü için payda 8, alınan parça sayısı 3 olduğu için pay 3'tür (3/8)."
+        ans: 1,
+        hint1: "Aynaya yakın olan renkler, aynanın diğer tarafında da aynaya yakın kalır! Üstte aynaya yapışık olan renk hangisi?",
+        hint2: "Üst-sağdaki Mavi aynaya yakın olduğu için yansımada üst-solda olmalı. Alt-sağdaki Yeşil de yansımada alt-solda kalmalı!",
+        explain: "Dikey aynada sağ ve sol yer değiştirir, üst ve alt aynı kalır."
       },
       {
-        id: 19,
-        subject: "Matematik",
-        topic: "Kesirler (Pay, payda, kesir gösterimi)",
-        question: "“Beşte iki” şeklinde okunan kesrin rakamla gösterimi aşağıdakilerden hangisidir?",
-        options: [
-          "5/2",
-          "2/5",
-          "2/7",
-          "3/5"
-        ],
-        answer: 1,
-        hint1: "Kesirleri aşağıdan yukarıya doğru okurken önce paydayı ('beşte'), sonra payı ('iki') söyleriz.",
-        hint2: "Alttaki sayı (payda) 5, üstteki sayı (pay) 2 olmalıdır.",
-        explanation: "Paydası 5, payı 2 olan kesir 2/5 şeklinde yazılır ve 'beşte iki' diye okunur."
+        id: 14, cat: CATEGORIES[1],
+        q: "Yukarıdaki yapıda (altta görünmeyenler de dahil) toplam kaç tane eş küp vardır?",
+        visual: svgCubes(),
+        opts: [{ text: "4 küp" }, { text: "5 küp" }, { text: "6 küp" }, { text: "7 küp" }],
+        ans: 2,
+        hint1: "Sadece üstte gördüğün küpleri değil, onların havada durmaması için altında saklanan küpleri de saymalısın!",
+        hint2: "Ön sırada 2 tane tek katlı küp var. Arka sırada ise 2 katlı iki kule var (her kulede 2 küp). Hepsini topla: 2 + 2 + 2!",
+        explain: "Tabanda 4 küp, arka sıranın üstünde 2 küp vardır: 4 + 2 = 6 küp."
       },
       {
-        id: 20,
-        subject: "Matematik",
-        topic: "Örüntü",
-        question: "14 – 21 – 28 – (?) – 42 – 49\n\nYukarıdaki sayı örüntüsünde soru işareti (?) yerine hangi sayı gelmelidir?",
-        options: [
-          "32",
-          "34",
-          "35",
-          "36"
-        ],
-        answer: 2,
-        hint1: "14'ten 21'e ve 21'den 28'e sayılar kaçar kaçar artıyor? Aradaki farkı bul.",
-        hint2: "Sayılar 7'şer artıyor! 28'in üzerine 7 eklersen kaç bulursun?",
-        explanation: "Örüntü 7'şer artmaktadır: 28 + 7 = 35."
+        id: 15, cat: CATEGORIES[1],
+        q: "Kare bir kâğıt tam ortadan ikiye katlanıyor. Katlanmış kâğıdın ortasından 1 yuvarlak delik açılıyor. Kâğıt tekrar açıldığında üzerinde kaç tane delik görünür?",
+        visual: "",
+        opts: [{ text: "1 delik" }, { text: "2 delik" }, { text: "3 delik" }, { text: "4 delik" }],
+        ans: 1,
+        hint1: "Kâğıdı ortadan ikiye katladığında kaç kat kâğıt üst üste gelmiş olur?",
+        hint2: "Üst üste duran 2 kat kâğıdı ortasından tek seferde delersen, kâğıdı açtığında her katta birer delik görürsün!",
+        explain: "2 kat üst üste delindiği için kâğıt açıldığında 2 simetrik delik görünür."
       },
       {
-        id: 21,
-        subject: "Matematik",
-        topic: "Örüntü",
-        question: "95 – 86 – 77 – 68 – (?)\n\nAzalarak devam eden bu örüntünün bir sonraki adımı kaçtır?",
-        options: [
-          "58",
-          "59",
-          "60",
-          "61"
-        ],
-        answer: 1,
-        hint1: "95'ten 86'ya kaçar eksilmiş? 95 - 86 işlemini yap.",
-        hint2: "Her adımda sayı 9 azalıyor. 68'den 9 çıkarırsan sonuç kaç olur?",
-        explanation: "Örüntü her adımda 9 azalmaktadır: 68 - 9 = 59."
+        id: 16, cat: CATEGORIES[1],
+        q: "Bu sayı matrisindeki kuralı bul ve soru işareti (?) yerine gelecek sayıyı seç.",
+        visual: svgMatrix(["2", "3", "5", "4", "5", "9", "6", "2", "?"]),
+        opts: [{ text: "7" }, { text: "8" }, { text: "9" }, { text: "10" }],
+        ans: 1,
+        hint1: "Her satırdaki ilk iki sayı ile en sağdaki sayı arasında bir toplama ilişkisi var. İlk satıra bak: 2 ve 3'ten nasıl 5 olmuş?",
+        hint2: "2 + 3 = 5 ve 4 + 5 = 9 olmuş. Şimdi 3. satırda 6 ile 2'yi topla bakalım!",
+        explain: "Her satırda ilk iki sayının toplamı üçüncü sayıyı veriyor: 6 + 2 = 8."
       },
       {
-        id: 22,
-        subject: "Matematik",
-        topic: "Kesirlerde sayı doğrusu",
-        question: "Sayı doğrusunda 0 ile 1 arası 6 eş parçaya bölünmüştür. 0'dan başlayarak 4. çizgiye ilerlediğimizde hangi kesre ulaşırız?",
-        options: [
-          "4/6",
-          "6/4",
-          "1/6",
-          "2/6"
-        ],
-        answer: 0,
-        hint1: "0 ile 1 arasının kaç eş parçaya bölündüğü kesrin paydasını (alt kısmını) verir.",
-        hint2: "6 eş parçadan 4 adım ilerlediğimize göre pay 4, payda 6 olur.",
-        explanation: "6 eş parçaya bölünen aralığın 4. adımı 4/6 kesrini gösterir."
+        id: 17, cat: CATEGORIES[1],
+        q: "Yıldızlı kareyi SAAT YÖNÜNDE 1 çeyrek tur (90 derece) döndürürsek yıldız hangi köşeye geçer?",
+        visual: svgRotateStar(),
+        opts: [{ text: "Sağ üst köşe" }, { text: "Sağ alt köşe" }, { text: "Sol alt köşe" }, { text: "Sol üst köşe" }],
+        ans: 0,
+        hint1: "Duvar saatini hayal et: Yelkovan tepeden sağ tarafa doğru döner. Sol üstteki yıldız da bir adım sağa kayacak.",
+        hint2: "Saat yönü: Sol üst → Sağ üst → Sağ alt → Sol alt sırasıyla gider. Sol üstten sadece 1 adım ilerle!",
+        explain: "Sol üst köşedeki yıldız saat yönünde 1 çeyrek tur dönünce Sağ üst köşeye geçer."
       },
       {
-        id: 23,
-        subject: "Matematik",
-        topic: "Birim kesir",
-        question: "Aşağıdaki kesirlerden hangisi bir BİRİM KESİRDİR?",
-        options: [
-          "3/4",
-          "1/9",
-          "2/5",
-          "7/7"
+        id: 18, cat: CATEGORIES[1],
+        q: "Yukarıdaki daireyi tamamlamak için soru işareti (?) olan boşluğa hangi parça tam oturur?",
+        visual: svgMissingQuarter(),
+        opts: [
+          { text: "", svg: svgQuarterOpt("tl") },
+          { text: "", svg: svgQuarterOpt("tr") },
+          { text: "", svg: svgQuarterOpt("br") },
+          { text: "", svg: svgQuarterOpt("bl") }
         ],
-        answer: 1,
-        hint1: "Eş parçalara bölünmüş bir bütünün sadece 1 parçasını gösteren kesirlere birim kesir denir.",
-        hint2: "Payı (üstteki sayısı) 1 olan kesri seç!",
-        explanation: "Payı 1 olan kesirlere birim kesir denir (1/9)."
+        ans: 2,
+        hint1: "Boş kalan yer dairenin sağ alt köşesi. Eksik parçanın sivri ucu dairenin tam merkezine (sol yukarıya) bakmalı!",
+        hint2: "Seçeneklerde sivri köşesi sol üstte, yuvarlak kavisli kenarı sağ altta olan yeşil dilimi bul!",
+        explain: "Boşluk sağ alt çeyrektedir; C seçeneğindeki parça tam olarak oraya yerleşir."
       },
       {
-        id: 24,
-        subject: "Matematik",
-        topic: "Birim kesir",
-        question: "1/7 birim kesri bize neyi anlatır?",
-        options: [
-          "7 bütünün 1 parçaya bölündüğünü",
-          "1 bütünün 7 eş parçaya bölünüp 1 parçasının alındığını",
-          "1 bütünün 7 parçasının da alındığını",
-          "7 bütünün toplandığını"
+        id: 19, cat: CATEGORIES[1],
+        q: "İlk satırdaki şekil dönüşümüne bak. Aynı kural 2. satıra uygulanırsa soru işareti (?) yerine ne gelmelidir?",
+        visual: svgInsideOut(),
+        opts: [
+          { text: "Büyük Üçgen içinde Küçük Daire" },
+          { text: "Büyük Kare içinde Küçük Üçgen" },
+          { text: "Büyük Daire içinde Küçük Kare" },
+          { text: "Büyük Kare içinde Küçük Kare" }
         ],
-        answer: 1,
-        hint1: "Paydadaki 7 sayısı bütünün kaç eş parçaya bölündüğünü gösterir.",
-        hint2: "Paydaki 1 sayısı ise bu 7 eş parçadan kaç tanesinin alındığını söyler.",
-        explanation: "1/7 kesri, 1 bütünün 7 eş parçaya bölünüp 1 parçasının alındığını ifade eder."
+        ans: 1,
+        hint1: "İlk satırda şekiller yer değiştirmiş! Dıştaki kare ne olmuş, içteki daire ne olmuş dikkatlice bak.",
+        hint2: "İçteki şekil büyüyüp dışarı çıkıyor, dıştaki şekil küçülüp içeri giriyor. 2. satırda içteki Kare dışarı çıkarsa, dıştaki Üçgen nereye gider?",
+        explain: "İçteki Kare büyüyüp dışa geçer, dıştaki Üçgen küçülüp içe girer."
       },
       {
-        id: 25,
-        subject: "Matematik",
-        topic: "Sayıları sıralama",
-        question: "482, 428, 842, 284 sayılarının BÜYÜKTEN KÜÇÜĞE doğru sıralanışı hangisidir?",
-        options: [
-          "842 > 482 > 428 > 284",
-          "842 > 428 > 482 > 284",
-          "284 < 428 < 482 < 842",
-          "482 > 842 > 428 > 284"
-        ],
-        answer: 0,
-        hint1: "Büyükten küçüğe sıralarken önce yüzler basamağı en büyük olan sayıyı en başa koyarız.",
-        hint2: "En büyük 842, en küçük 284. Ortadaki 482 ve 428'in onlar basamağını karşılaştır (8 onluk mu büyük, 2 onluk mu?).",
-        explanation: "Büyükten küçüğe doğru sıralama: 842 > 482 > 428 > 284 şeklindedir."
-      },
-      {
-        id: 26,
-        subject: "Matematik",
-        topic: "Tek ve çift sayılar",
-        question: "Aşağıdaki sayılardan hangisi TEK sayıdır?",
-        options: [
-          "346",
-          "510",
-          "789",
-          "624"
-        ],
-        answer: 2,
-        hint1: "Bir sayının tek mi çift mi olduğunu anlamak için sadece en sağdaki BİRİNCİ (birler) basamağına bakarız.",
-        hint2: "Birler basamağı 1, 3, 5, 7, 9 olan sayılar tek sayıdır. Hangi sayının son rakamı bunlardan biri?",
-        explanation: "789 sayısının birler basamağı 9 olduğu için 789 tek sayıdır."
-      },
-      {
-        id: 27,
-        subject: "Matematik",
-        topic: "Ritmik sayma",
-        question: "6'dan başlayarak ileriye doğru altışar ritmik sayarken 5. söylediğimiz sayı kaçtır?",
-        options: [
-          "24",
-          "30",
-          "36",
-          "42"
-        ],
-        answer: 1,
-        hint1: "Parmaklarınla 6'şar sayalım: 1. sayı 6, 2. sayı 12, 3. sayı 18...",
-        hint2: "4. sayı 24 olduğuna göre 24'e 6 eklersen 5. sayıyı bulursun!",
-        explanation: "6, 12, 18, 24, 30 -> 5. söylediğimiz sayı 30'dur."
-      },
-      {
-        id: 28,
-        subject: "Matematik",
-        topic: "Ritmik sayma",
-        question: "245 sayısından başlayarak ileriye doğru YÜZER ritmik saydığımızda 3 adım sonra hangi sayıya ulaşırız?",
-        options: [
-          "345",
-          "445",
-          "545",
-          "645"
-        ],
-        answer: 2,
-        hint1: "Yüzer ritmik sayarken sadece yüzler basamağı 1'er artar, onlar ve birler basamağı değişmez.",
-        hint2: "1. adım: 345, 2. adım: 445... Peki 3. adım kaç olur?",
-        explanation: "245 -> 345 (1. adım) -> 445 (2. adım) -> 545 (3. adım)."
-      },
-      {
-        id: 29,
-        subject: "Matematik",
-        topic: "Onluk yuvarlama",
-        question: "467 sayısı en yakın onluğa yuvarlandığında hangi sayı elde edilir?",
-        options: [
-          "460",
-          "470",
-          "500",
-          "465"
-        ],
-        answer: 1,
-        hint1: "En yakın onluğa yuvarlarken birler basamağına bakarız. 5 ve 5'ten büyükse bir sonraki onluğa yuvarlanır.",
-        hint2: "467'nin birler basamağı 7'dir (5'ten büyük). O halde 460'a mı yoksa 470'e mi daha yakındır?",
-        explanation: "Birler basamağı 7 olduğu için 467 sayısı yukarı, yani 470'e yuvarlanır."
+        id: 20, cat: CATEGORIES[1],
+        q: "Yukarıdaki şekilde TOPLAM kaç tane üçgen vardır?",
+        visual: svgTriangleCount(),
+        opts: [{ text: "1 üçgen" }, { text: "2 üçgen" }, { text: "3 üçgen" }, { text: "4 üçgen" }],
+        ans: 2,
+        hint1: "Sadece küçük üçgenleri saymak yetmez! İki küçük üçgenin birleşerek oluşturduğu kocaman bir şekil daha var mı?",
+        hint2: "Solda 1 küçük üçgen, sağda 1 küçük üçgen var. Bir de ikisinin birleştiği en dıştaki büyük üçgeni ekle!",
+        explain: "2 küçük üçgen + 1 büyük dış üçgen = toplam 3 üçgen vardır."
       },
 
-      // ==================== HAYAT BİLGİSİ (7 SORU) ====================
+      // === BÖLÜM 3: ŞİFRELEME VE KODLAMA (21-30) ===
       {
-        id: 30,
-        subject: "Hayat Bilgisi",
-        topic: "Çocuk hakları",
-        question: "Aşağıdakilerden hangisi tüm çocukların sahip olduğu temel haklardan biri DEĞİLDİR?",
-        options: [
-          "Eğitim görme ve okula gitme hakkı",
-          "Oyun oynama ve dinlenme hakkı",
-          "Ağır işlerde çalıştırılma hakkı",
-          "Sağlık hizmetlerinden yararlanma hakkı"
-        ],
-        answer: 2,
-        hint1: "Çocuk hakları çocukları korumak, mutlu ve sağlıklı büyümelerini sağlamak içindir.",
-        hint2: "Çocukların zarar görmesine neden olacak olumsuz durumu bul.",
-        explanation: "Çocukların ağır işlerde çalıştırılması hak değil, çocuk haklarının ihlalidir."
+        id: 21, cat: CATEGORIES[2],
+        q: "ELMA = 1234 şifresi verildiğine göre, ALEM kelimesinin şifresi nedir?",
+        visual: seqHtml(["ELMA = 1234", "ALEM = ?"]),
+        opts: [{ text: "4213" }, { text: "4123" }, { text: "3214" }, { text: "4231" }],
+        ans: 0,
+        hint1: "ELMA kelimesindeki her harf sırasıyla rakamını alıyor: E=1, L=2, M=3, A=4. Şimdi ALEM'in ilk harfi A kaç olmalı?",
+        hint2: "Harfleri sırayla yerine koyalım: A=4, L=2, E=1, M=3. Bu dört rakamı yan yana oku!",
+        explain: "A=4, L=2, E=1, M=3 olduğundan ALEM = 4213 olur."
       },
       {
-        id: 31,
-        subject: "Hayat Bilgisi",
-        topic: "Çocuk hakları",
-        question: "Birleşmiş Milletler Çocuk Hakları Sözleşmesi'ne göre kaç yaşına kadar her birey çocuk sayılır?",
-        options: [
-          "12",
-          "15",
-          "18",
-          "20"
-        ],
-        answer: 2,
-        hint1: "Dünyanın her yerinde geçerli olan bu kurala göre reşit olma yaşını düşün.",
-        hint2: "18 yaşına kadar herkes çocuk haklarının koruması altındadır.",
-        explanation: "Çocuk Hakları Sözleşmesi'ne göre 18 yaşına kadar her birey çocuktur."
+        id: 22, cat: CATEGORIES[2],
+        q: "KALE = 5172 ve EL = 27 olduğuna göre, KELA kelimesinin şifresi nedir?",
+        visual: seqHtml(["KALE = 5172", "EL = 27", "KELA = ?"]),
+        opts: [{ text: "5217" }, { text: "5271" }, { text: "5721" }, { text: "1527" }],
+        ans: 1,
+        hint1: "KALE kelimesinde her harfin sırası belli: K=5, A=1, L=7, E=2. Bak, EL gerçekten 27 ediyor!",
+        hint2: "Şimdi KELA harflerinin rakamlarını sırayla yaz: K(5), E(2), L(7), A(1). Hangi seçenek bu sırayı veriyor?",
+        explain: "K=5, E=2, L=7, A=1 olduğu için KELA = 5271 olur."
       },
       {
-        id: 32,
-        subject: "Hayat Bilgisi",
-        topic: "Güçlü yönlerim",
-        question: "Futbolda iyi pas atabilen, oyun görüşü yüksek ve hızlı koşan bir öğrencinin bu özellikleri onun hangi yönünü gösterir?",
-        options: [
-          "Güçlü yönlerini",
-          "Geliştirmesi gereken yönlerini",
-          "Korkularını",
-          "Sorumsuzluklarını"
-        ],
-        answer: 0,
-        hint1: "Bir kişinin severek ve başarıyla yaptığı yeteneklerine ne ad veririz?",
-        hint2: "Başarılı olduğumuz ve iyi yaptığımız alanlar bizim güçlü yönlerimizdir.",
-        explanation: "Başarılı olduğumuz ve yetenekli olduğumuz alanlar bizim güçlü yönlerimizdir."
+        id: 23, cat: CATEGORIES[2],
+        q: "★ = 4, ● = 3 ve ▲ = 2 olduğuna göre ★ + ● + ▲ işleminin sonucu kaçtır?",
+        visual: seqHtml(["★ = 4", "● = 3", "▲ = 2"]),
+        opts: [{ text: "7" }, { text: "8" }, { text: "9" }, { text: "10" }],
+        ans: 2,
+        hint1: "Her sembolün yerine onun temsil ettiği sayıyı yazıp toplama işlemi yapacağız.",
+        hint2: "Yıldız yerine 4, daire yerine 3, üçgen yerine 2 yaz: 4 + 3 = 7. Şimdi 7'ye 2 ekle!",
+        explain: "4 + 3 + 2 = 9 eder."
       },
       {
-        id: 33,
-        subject: "Hayat Bilgisi",
-        topic: "Güçlü yönlerim",
-        question: "Resim yaparken renkleri taşırdığını fark eden bir öğrenci ne yapmalıdır?",
-        options: [
-          "Bir daha hiç resim yapmamalıdır.",
-          "Düzenli pratik yaparak bu yönünü geliştirmeye çalışmalıdır.",
-          "Arkadaşlarının resimlerini yırtmalıdır.",
-          "Boya kalemlerini çöpe atmalıdır."
-        ],
-        answer: 1,
-        hint1: "Henüz tam yapamadığımız şeyler 'geliştirebileceğimiz yönlerimizdir'. Pes etmek doğru mudur?",
-        hint2: "Çalışarak ve tekrar yaparak her becerimizi geliştirebiliriz.",
-        explanation: "Henüz gelişmemiş yönlerimizi pes etmeden çalışarak ve pratik yaparak güçlendirebiliriz."
+        id: 24, cat: CATEGORIES[2],
+        q: "Bir gizli şifre makinesi kelimeleri tersten yazıyor: KEDİ → İDEK, MASA → ASAM. Bu makineye OKUL yazarsak sonuç ne olur?",
+        visual: seqHtml(["KEDİ → İDEK", "OKUL → ?"]),
+        opts: [{ text: "LUKO" }, { text: "UKOL" }, { text: "OLUK" }, { text: "KULO" }],
+        ans: 0,
+        hint1: "Makine kelimeyi en son harften başlayıp başa doğru yazıyor. OKUL kelimesinin en son harfi hangisi?",
+        hint2: "OKUL kelimesini sondan başa doğru hecele: L - U - K - O. Hangi şıkta var?",
+        explain: "OKUL kelimesinin tersten yazılışı LUKO'dur."
       },
       {
-        id: 34,
-        subject: "Hayat Bilgisi",
-        topic: "Sağlığımı koruyorum",
-        question: "Sağlığımızı korumak için aşağıdakilerden hangisini yapmamız DOĞRUDUR?",
-        options: [
-          "Yemeklerden önce ve sonra ellerimizi sabunla yıkamak",
-          "Sürekli gazlı içecek ve cips tüketmek",
-          "Gece çok geç saatlere kadar uyumamak",
-          "Dişlerimizi haftada sadece bir kez fırçalamak"
-        ],
-        answer: 0,
-        hint1: "Mikroplardan korunmak için temizlik kurallarına uymalıyız.",
-        hint2: "Her gün mutlaka yapmamız gereken temel temizlik alışkanlığını seç.",
-        explanation: "Ellerimizi düzenli yıkamak mikroplardan ve hastalıklardan korunmamızı sağlar."
+        id: 25, cat: CATEGORIES[2],
+        q: "Bir şifrede her harf alfabede kendinden 1 sonraki harfe dönüşüyor (A→B, K→L, L→M). Buna göre KAL kelimesi nasıl şifrelenir?",
+        visual: seqHtml(["A→B", "K→L", "L→M", "KAL → ?"]),
+        opts: [{ text: "LBM" }, { text: "KBM" }, { text: "LBN" }, { text: "MBL" }],
+        ans: 0,
+        hint1: "Kural çok açık: Her harfin yerine ondan 1 adım sonra gelen harfi yazacağız. K harfi L oluyor!",
+        hint2: "Tek tek dönüştürelim: K→L, A→B, L→M. Bu üç harfi yan yana okuyunca hangi şifre çıkıyor?",
+        explain: "K→L, A→B, L→M dönüşümüyle KAL kelimesi LBM olur."
       },
       {
-        id: 35,
-        subject: "Hayat Bilgisi",
-        topic: "Sağlığımı koruyorum",
-        question: "Büyüme çağındaki bir 3. sınıf öğrencisinin sağlıklı gelişimi için hangisi en önemlidir?",
-        options: [
-          "Tek tip yiyeceklerle beslenmek",
-          "Dengeli beslenmek, spor yapmak ve düzenli uyumak",
-          "Tüm gün bilgisayar başında oturmak",
-          "Mevsime uygun olmayan ince kıyafetler giymek"
-        ],
-        answer: 1,
-        hint1: "Sağlıklı yaşam için hem beslenme, hem hareket, hem de uyku bir arada olmalıdır.",
-        hint2: "Üç sağlıklı alışkanlığın bir arada yazıldığı seçeneğe bak.",
-        explanation: "Dengeli beslenme, düzenli spor ve yeterli uyku sağlıklı büyümenin temelidir."
+        id: 26, cat: CATEGORIES[2],
+        q: "Tabloda harfler önce SATIR, sonra SÜTUN olarak kodlanıyor (Örneğin 1A = K, 2C = L). Buna göre 3A - 3B - 3C şifresi hangi kelimeyi oluşturur?",
+        visual: svgCoordTable(),
+        opts: [{ text: "KAR" }, { text: "MEL" }, { text: "TOP" }, { text: "KAT" }],
+        ans: 2,
+        hint1: "Önce satır numarasına, sonra sütun harfine bakıyoruz. Üç kodun da başında 3 var, yani hepsi 3. satırda!",
+        hint2: "3. satırda sırasıyla A sütununda T, B sütununda O, C sütununda P harfi duruyor. Birleştirince ne çıkıyor?",
+        explain: "3A=T, 3B=O, 3C=P olduğundan kelime TOP'tur."
       },
       {
-        id: 36,
-        subject: "Hayat Bilgisi",
-        topic: "Okuldaki hak ve sorumluluklarım",
-        question: "Aşağıdakilerden hangisi okuldaki HAKLARIMIZDAN biridir?",
-        options: [
-          "Sınıf tahtasını temiz tutmak",
-          "Derslerde söz alarak düşüncelerimizi özgürce söylemek",
-          "Okul sıralarını çizmemek",
-          "Derse zamanında girmek"
-        ],
-        answer: 1,
-        hint1: "Yapmamız gereken görevler 'sorumluluk', okulun bize sunduğu imkanlar ise 'hak'tır.",
-        hint2: "Tahtayı temiz tutmak, sırayı çizmemek ve derse vaktinde girmek görevimizdir. Peki hangisi bizim hakkımızdır?",
-        explanation: "Düşüncelerimizi söz alarak ifade etmek okuldaki en önemli haklarımızdandır."
+        id: 27, cat: CATEGORIES[2],
+        q: "ATA = 121, TAT = 212 ve KATA = 3121 olduğuna göre, TAK kelimesinin şifresi nedir?",
+        visual: seqHtml(["ATA = 121", "KATA = 3121", "TAK = ?"]),
+        opts: [{ text: "213" }, { text: "312" }, { text: "123" }, { text: "231" }],
+        ans: 0,
+        hint1: "ATA = 121 olduğuna göre iki tane olan A harfi 1, ortadaki T harfi 2 olmalı! Peki KATA'nın başındaki K kaçtır?",
+        hint2: "Hepsini bulduk: T=2, A=1, K=3. Şimdi TAK harflerinin rakamlarını sırayla yan yana diz!",
+        explain: "T=2, A=1, K=3 olduğundan TAK = 213 olur."
+      },
+      {
+        id: 28, cat: CATEGORIES[2],
+        q: "Kırmızı = 10, Mavi = 5, Sarı = 2 olarak kodlanmıştır. Buna göre (Kırmızı + Mavi - Sarı) işleminin sonucu kaçtır?",
+        visual: seqHtml(["🔴 10", "🔵 5", "🟡 2"]),
+        opts: [{ text: "11" }, { text: "13" }, { text: "15" }, { text: "17" }],
+        ans: 1,
+        hint1: "Önce Kırmızı ile Mavi'yi topla, sonra bulduğun sonuçtan Sarı'yı çıkar.",
+        hint2: "10 + 5 = 15 eder. Şimdi 15'ten Sarı'nın değeri olan 2'yi çıkar bakalım!",
+        explain: "10 + 5 - 2 = 13 eder."
+      },
+      {
+        id: 29, cat: CATEGORIES[2],
+        q: "Üçgen kutusu içine giren sayıya +4 ekliyor. Kare kutusu içine giren sayıdan -2 çıkarıyor. 6 sayısı önce Üçgen, sonra Kare kutusuna girerse sonuç kaç çıkar?",
+        visual: seqHtml(["6", "→ ▲(+4) →", "■(-2) →", "?"]),
+        opts: [{ text: "6" }, { text: "8" }, { text: "10" }, { text: "12" }],
+        ans: 1,
+        hint1: "Adım adım gidelim! Önce 6 sayısını Üçgen kutusuna sok ve 4 ekle. Kaç buldun?",
+        hint2: "6 + 4 = 10 çıktı. Şimdi bu 10 sayısını Kare kutusuna sokup 2 çıkaracağız!",
+        explain: "6 + 4 = 10, ardından 10 - 2 = 8 çıkar."
+      },
+      {
+        id: 30, cat: CATEGORIES[2],
+        q: "Gizli kurala göre BALIK → 5, KUŞ → 3, KEDİ → 4 oluyor. Buna göre ZÜRAFA kelimesinin karşılığı kaçtır?",
+        visual: seqHtml(["BALIK → 5", "KUŞ → 3", "KEDİ → 4", "ZÜRAFA → ?"]),
+        opts: [{ text: "5" }, { text: "6" }, { text: "7" }, { text: "8" }],
+        ans: 1,
+        hint1: "Hayvanların isimleriyle karşılarındaki sayılar arasında çok kolay bir bağlantı var. BALIK kelimesinin harflerini tek tek say!",
+        hint2: "Her sayı o kelimenin harf sayısını gösteriyor! Şimdi Z-Ü-R-A-F-A kelimesinde kaç harf var say bakalım.",
+        explain: "ZÜRAFA kelimesi 6 harflidir, bu yüzden cevap 6."
       },
 
-      // ==================== FEN BİLİMLERİ (8 SORU) ====================
+      // === BÖLÜM 4: İLİŞKİ KURMA / ANALOJİ (31-40) ===
       {
-        id: 37,
-        subject: "Fen Bilimleri",
-        topic: "Bilimsel yöntemler",
-        question: "Bir bilim insanı, bitkilerin güneş ışığı almadan büyüyüp büyümeyeceğini merak ediyor. Bunun için iki saksıdan birini güneşli pencereye, diğerini karanlık dolaba koyup 2 hafta inceliyor.\n\nBilim insanının yaptığı bu işlem hangi bilimsel yöntemdir?",
-        options: [
-          "Deney ve gözlem yapma",
-          "Tahmin yürütmeyi bırakma",
-          "Sadece kitap okuma",
-          "Resim çizme"
-        ],
-        answer: 0,
-        hint1: "Bir merakı test etmek için ortam hazırlayıp sonuçları izlemeye ne denir?",
-        hint2: "Laboratuvarda veya evde kontrol ederek yapılan testlere 'deney', sonuçları izlemeye 'gözlem' denir.",
-        explanation: "Merak edilen bir soruyu test etmek için yapılan kontrollü incelemeye deney ve gözlem denir."
+        id: 31, cat: CATEGORIES[3],
+        q: "Doktor ile Stetoskop arasındaki ilişki, Ressam ile aşağıdakilerden hangisi arasında vardır?",
+        visual: seqHtml(["Doktor : Stetoskop", "Ressam : ?"]),
+        opts: [{ text: "Çekiç" }, { text: "Fırça" }, { text: "Düdük" }, { text: "Kepçe" }],
+        ans: 1,
+        hint1: "Doktor mesleğini yaparken stetoskop kullanır. Ressam resim yaparken en çok hangi aracı kullanır?",
+        hint2: "Çekiç marangozun, kepçe aşçının, düdük hakemin aracıdır. Boya yapmak için hangisini kullanırız?",
+        explain: "Doktorun aracı stetoskop, ressamın aracı fırçadır."
       },
       {
-        id: 38,
-        subject: "Fen Bilimleri",
-        topic: "Bilimsel yöntemler",
-        question: "Bilimsel bir araştırma yaparken aşağıdakilerden hangisi bilimsel çalışma basamaklarına uygun DEĞİLDİR?",
-        options: [
-          "Merak etmek ve soru sormak",
-          "Ölçüm ve gözlem yapmak",
-          "Hiç araştırma yapmadan kafadan uydurmak",
-          "Sonuçları not edip paylaşmak"
-        ],
-        answer: 2,
-        hint1: "Bilim insanları gerçek ve doğru bilgiye ulaşmak için kanıt ararlar.",
-        hint2: "Kanıtsız ve araştırmasız yapılan yanlış davranışı bul.",
-        explanation: "Bilimsel yöntemde kanıta ve araştırmaya dayanmayan bilgilere yer yoktur."
+        id: 32, cat: CATEGORIES[3],
+        q: "Arı : Kovan ilişkisine göre Kuş : ? yerine hangi kelime gelmelidir?",
+        visual: seqHtml(["Arı : Kovan", "Kuş : ?"]),
+        opts: [{ text: "Akvaryum" }, { text: "Yuva" }, { text: "Kümes" }, { text: "Ahır" }],
+        ans: 1,
+        hint1: "Arının yaşadığı eve kovan denir. Kuşun ağaç dalına yaptığı eve ne ad verilir?",
+        hint2: "Akvaryum balığın, ahır ineğin yeridir. Kuşlar yumurtalarını nereye bırakır?",
+        explain: "Arı kovanda, kuş yuvada yaşar."
       },
       {
-        id: 39,
-        subject: "Fen Bilimleri",
-        topic: "Canlıların özellikleri",
-        question: "Aşağıdakilerden hangisi tüm canlıların ortak özelliklerinden biri DEĞİLDİR?",
-        options: [
-          "Beslenme ve büyüme",
-          "Solunum yapma",
-          "Koşarak yer değiştirme",
-          "Çoğalma"
-        ],
-        answer: 2,
-        hint1: "Bitkiler de birer canlıdır! Bitkilerin hareketini düşün.",
-        hint2: "Bitkiler toprağa bağlıdır; yapraklarını güneşe çevirirler ama koşarak yer değiştiremezler.",
-        explanation: "Tüm canlılar hareket eder ama bitkiler koşarak yer değiştiremezler."
+        id: 33, cat: CATEGORIES[3],
+        q: "Kitap : Sayfa ilişkisine göre Ağaç : ? yerine hangisi gelmelidir?",
+        visual: seqHtml(["Kitap : Sayfa", "Ağaç : ?"]),
+        opts: [{ text: "Bulut" }, { text: "Yaprak" }, { text: "Deniz" }, { text: "Masa" }],
+        ans: 1,
+        hint1: "Sayfa, kitabın bir parçasıdır (Bütün - Parça ilişkisi). Seçeneklerden hangisi ağacın bir parçasıdır?",
+        hint2: "Bulut gökyüzündedir, masa ise ağaçtan yapılan bir eşyadır. Ağacın dalında büyüyen parça hangisi?",
+        explain: "Sayfa kitabın parçası, yaprak da ağacın parçasıdır."
       },
       {
-        id: 40,
-        subject: "Fen Bilimleri",
-        topic: "Canlıların özellikleri",
-        question: "Ayçiçeğinin gün boyunca yüzünü güneşe doğru çevirmesi canlıların hangi özelliğine örnektir?",
-        options: [
-          "Uyarılara tepki verme ve hareket etme",
-          "Solunum yapma",
-          "Boşaltım yapma",
-          "Cansız olma"
-        ],
-        answer: 0,
-        hint1: "Ayçiçeği güneş ışığını (uyarıyı) algılayıp ona doğru yöneliyor.",
-        hint2: "Bitkilerin ışığa veya suya yönelmesi onların hareket etme ve uyarılara tepki verme özelliğidir.",
-        explanation: "Ayçiçeğinin güneşe yönelmesi bitkilerin uyarılara tepki ve hareket özelliğidir."
+        id: 34, cat: CATEGORIES[3],
+        q: "Sıcak : Soğuk ilişkisine göre Hızlı : ? yerine hangi kelime gelmelidir?",
+        visual: seqHtml(["Sıcak : Soğuk", "Hızlı : ?"]),
+        opts: [{ text: "Koşmak" }, { text: "Çabuk" }, { text: "Yavaş" }, { text: "Büyük" }],
+        ans: 2,
+        hint1: "Sıcak ve soğuk birbirinin tam tersidir (zıt anlamlı). Hızlı kelimesinin tam tersi nedir?",
+        hint2: "Çabuk, hızlı ile aynı anlamdadır. Kaplumbağa gibi ağır hareket etmeye ne deriz?",
+        explain: "Sıcak-Soğuk zıt anlamlıdır; Hızlı'nın zıttı Yavaş'tır."
       },
       {
-        id: 41,
-        subject: "Fen Bilimleri",
-        topic: "Duyu organları ve sağlığını koruma",
-        question: "Bir çiçeğin rengini, kokusunu ve yaprağının yumuşaklığını anlamak için sırasıyla hangi duyu organlarımızı kullanırız?",
-        options: [
-          "Göz – Burun – Deri",
-          "Kulak – Dil – Göz",
-          "Burun – Kulak – Deri",
-          "Göz – Dil – Burun"
-        ],
-        answer: 0,
-        hint1: "Rengini görmek için hangi organ, kokusunu almak için hangi organ kullanılır?",
-        hint2: "Yumuşak olduğunu dokunarak anlarız; dokunma duyu organımız deridir.",
-        explanation: "Renk için göz, koku için burun, yumuşaklık için deri duyu organlarımızı kullanırız."
+        id: 35, cat: CATEGORIES[3],
+        q: "3 → 6 ve 5 → 10 ilişkisine göre 7 → ? yerine hangi sayı gelmelidir?",
+        visual: seqHtml(["3 → 6", "5 → 10", "7 → ?"]),
+        opts: [{ text: "9" }, { text: "12" }, { text: "14" }, { text: "15" }],
+        ans: 2,
+        hint1: "3 nasıl 6 olmuş, 5 nasıl 10 olmuş? Her sayı iki katına çıkmış!",
+        hint2: "7'nin iki katını bulmak için 7 + 7 işlemini yapabilirsin. Kaç eder?",
+        explain: "Sayılar 2 ile çarpılıyor: 7 × 2 = 14."
       },
       {
-        id: 42,
-        subject: "Fen Bilimleri",
-        topic: "Duyu organları ve sağlığını koruma",
-        question: "Göz ve kulak sağlığımızı korumak için aşağıdakilerden hangisini yapmalıyız?",
-        options: [
-          "Televizyonu ve tableti çok yakından izlemek",
-          "Çok yüksek sesli müzik dinlemek",
-          "Kitap okurken ışık ile kitap arasında uygun mesafe bırakmak",
-          "Kulağımızı sivri cisimlerle karıştırmak"
-        ],
-        answer: 2,
-        hint1: "Duyu organlarımıza zarar verecek tehlikeli davranışları ele.",
-        hint2: "Gözümüzü yormamak için ekranlara ve kitaplara çok yaklaşmamalıyız.",
-        explanation: "Uygun mesafeden ve yeterli ışıkta kitap okumak göz sağlığımızı korur."
+        id: 36, cat: CATEGORIES[3],
+        q: "Aşağıdaki 4 yiyecekten hangisi diğerlerinden FARKLI bir gruba girer?",
+        visual: "",
+        opts: [{ text: "Elma" }, { text: "Armut" }, { text: "Muz" }, { text: "Havuç" }],
+        ans: 3,
+        hint1: "Bu dört yiyecekten üçü aynı gruptan (meyve), biri ise farklı bir gruptan!",
+        hint2: "Elma, armut ve muz meyvedir. Toprağın altında yetişen sebze hangisi?",
+        explain: "Elma, armut ve muz meyve; havuç ise sebzedir."
       },
       {
-        id: 43,
-        subject: "Fen Bilimleri",
-        topic: "Canlıların yaşam döngüsü",
-        question: "Bir fasulye bitkisinin yaşam döngüsü hangi sırayla gerçekleşir?",
-        options: [
-          "Tohum → Çimlenme → Genç bitki → Olgun bitki (Çiçek ve meyve)",
-          "Çiçek → Tohum → Meyve → Çimlenme",
-          "Genç bitki → Tohum → Çimlenme → Olgun bitki",
-          "Meyve → Çimlenme → Tohum → Genç bitki"
-        ],
-        answer: 0,
-        hint1: "Toprağa ilk önce neyi ekeriz? Fasulye tanesi nedir?",
-        hint2: "Toprağa ekilen 'tohum' su ve sıcaklıkla önce 'çimlenir', sonra büyüyüp genç ve olgun bitki olur.",
-        explanation: "Bitkilerin yaşam döngüsü tohumla başlar, çimlenme ile devam eder ve çiçek/meyve oluşumuyla tamamlanır."
+        id: 37, cat: CATEGORIES[3],
+        q: "Güneş : Gündüz ilişkisine göre Ay ve Yıldızlar : ? yerine hangisi gelmelidir?",
+        visual: seqHtml(["Güneş : Gündüz", "Ay ve Yıldızlar : ?"]),
+        opts: [{ text: "Sabah" }, { text: "Gece" }, { text: "Yaz" }, { text: "Rüzgâr" }],
+        ans: 1,
+        hint1: "Güneşi gökyüzünde gündüzleri görürüz. Ay ve yıldızları ne zaman görürüz?",
+        hint2: "Hava kararıp uyku vakti geldiğinde gökyüzünde Ay ve yıldızlar çıkar. Bu zamana ne denir?",
+        explain: "Güneş gündüz, Ay ve yıldızlar gece görünür."
       },
       {
-        id: 44,
-        subject: "Fen Bilimleri",
-        topic: "Kayaçlar",
-        question: "Büyük kayaçların rüzgar, yağmur ve sıcaklık farkı gibi doğa olaylarıyla parçalanarak küçülmesi sonucu oluşan yapıların BÜYÜKTEN KÜÇÜĞE sıralanışı nasıldır?",
-        options: [
-          "Kaya → Taş → Çakıl → Kum",
-          "Kum → Çakıl → Taş → Kaya",
-          "Taş → Kaya → Kum → Çakıl",
-          "Çakıl → Kum → Kaya → Taş"
-        ],
-        answer: 0,
-        hint1: "En büyük olan parça 'Kaya', sahilde elimize aldığımız en küçük tanecikler ise 'Kum'dur.",
-        hint2: "Kaya ile kum arasında büyükten küçüğe doğru önce 'Taş', sonra 'Çakıl' yer alır.",
-        explanation: "Kayaçlar ufalandıkça büyükten küçüğe Kaya → Taş → Çakıl → Kum halini alır."
+        id: 38, cat: CATEGORIES[3],
+        q: "Göz : Görmek ilişkisine göre Kulak : ? yerine hangisi gelmelidir?",
+        visual: seqHtml(["Göz : Görmek", "Kulak : ?"]),
+        opts: [{ text: "Koklamak" }, { text: "Tatmak" }, { text: "Duymak" }, { text: "Dokunmak" }],
+        ans: 2,
+        hint1: "Gözümüzle etrafı görürüz. Peki kulağımızla ne yaparız?",
+        hint2: "Koklamak burunla, tatmak dille yapılır. Sesleri algılamaya ne denir?",
+        explain: "Göz görme, kulak duyma (işitme) organımızdır."
+      },
+      {
+        id: 39, cat: CATEGORIES[3],
+        q: "Un : Ekmek ilişkisine göre Süt : ? yerine hangisi gelmelidir?",
+        visual: seqHtml(["Un : Ekmek", "Süt : ?"]),
+        opts: [{ text: "Zeytin" }, { text: "Yoğurt" }, { text: "Elma" }, { text: "Su" }],
+        ans: 1,
+        hint1: "Undan ekmek yapılır. Seçeneklerden hangisi sütten yapılır?",
+        hint2: "Zeytin ve elma ağaçta yetişir. Sütten mayalanarak yapılan besin hangisidir?",
+        explain: "Undan ekmek, sütten yoğurt yapılır."
+      },
+      {
+        id: 40, cat: CATEGORIES[3],
+        q: "Üçgen : 3 ve Kare : 4 ilişkisine göre Altıgen : ? yerine hangi sayı gelmelidir?",
+        visual: seqHtml(["Üçgen : 3", "Kare : 4", "Altıgen : ?"]),
+        opts: [{ text: "5" }, { text: "6" }, { text: "7" }, { text: "8" }],
+        ans: 1,
+        hint1: "Üçgenin 3 kenarı, karenin 4 kenarı var. Şeklin adından da ipucu alabilirsin: Altıgen!",
+        hint2: "'Altı-gen' kelimesinin içinde zaten kenar sayısı gizli! Kaç kenarı olur?",
+        explain: "Üçgenin 3, karenin 4, altıgenin ise 6 kenarı vardır."
       },
 
-      // ==================== İNGİLİZCE (6 SORU) ====================
+      // === BÖLÜM 5: MANTIKSAL AKIL YÜRÜTME (41-50) ===
       {
-        id: 45,
-        subject: "İngilizce",
-        topic: "Aylar (Months)",
-        question: "January – February – (?) – April\n\nYukarıdaki ayların sıralamasında soru işareti (?) yerine hangi ay gelmelidir?",
-        options: [
-          "May",
-          "March",
-          "June",
-          "August"
-        ],
-        answer: 1,
-        hint1: "January (Ocak), February (Şubat)... Yılın 3. ayı olan 'Mart' İngilizce nasıl yazılır?",
-        hint2: "'M' harfi ile başlayan ve Türkçedeki 'Mart' kelimesine çok benzeyen ayı seç.",
-        explanation: "Yılın 3. ayı March (Mart)'tır: January, February, March, April."
+        id: 41, cat: CATEGORIES[4],
+        q: "Alp, Can ve Ece koşu yarışı yaptı. Alp, Can'dan hızlı koştu. Ece ise Alp'ten hızlı koştu. Yarışı kim BİRİNCİ bitirdi?",
+        visual: "",
+        opts: [{ text: "Alp" }, { text: "Can" }, { text: "Ece" }, { text: "Üçü de berabere" }],
+        ans: 2,
+        hint1: "Kimin kimin önünde olduğunu sırayla dizelim: Alp, Can'ın önünde. Peki Alp'in önünde kim var?",
+        hint2: "Ece, Alp'ten hızlı; Alp de Can'dan hızlı olduğuna göre en önde koşan kişi kim?",
+        explain: "Hız sırası Ece > Alp > Can şeklindedir. Birinci Ece olur."
       },
       {
-        id: 46,
-        subject: "İngilizce",
-        topic: "Aylar (Months)",
-        question: "Okulların açıldığı “Eylül” ayının İngilizce karşılığı aşağıdakilerden hangisidir?",
-        options: [
-          "October",
-          "November",
-          "September",
-          "December"
-        ],
-        answer: 2,
-        hint1: "Sonbaharın ilk ayıdır ve 'S' harfi ile başlar.",
-        hint2: "September (Eylül), October (Ekim), November (Kasım), December (Aralık).",
-        explanation: "'September' Eylül ayı demektir."
+        id: 42, cat: CATEGORIES[4],
+        q: "Bir terazide 1 elmanın ağırlığı 2 eriğe eşittir. Buna göre 3 elma kaç eriğe eşittir?",
+        visual: seqHtml(["1 🍎 = 2 🟣", "3 🍎 = ? 🟣"]),
+        opts: [{ text: "4 erik" }, { text: "5 erik" }, { text: "6 erik" }, { text: "8 erik" }],
+        ans: 2,
+        hint1: "Her bir elma için 2 erik gerekiyor. Elimizde 3 elma varsa ikişer ikişer sayabiliriz!",
+        hint2: "1. elma için 2, 2. elma için 2, 3. elma için 2 erik... 2 + 2 + 2 kaç eder?",
+        explain: "3 elma × 2 erik = 6 erik eder."
       },
       {
-        id: 47,
-        subject: "İngilizce",
-        topic: "Okulun bölümleri (Parts of a school)",
-        question: "“We read books in the .............. .”\n(Biz .............. kitap okuruz.)\n\nCümlesindeki boşluğa okulun hangi bölümü gelmelidir?",
-        options: [
-          "canteen",
-          "library",
-          "playground",
-          "sports hall"
-        ],
-        answer: 1,
-        hint1: "Kitapların raflarda dizili olduğu sessiz okul bölümü neresidir?",
-        hint2: "'Kütüphane' kelimesinin İngilizcesi 'L' harfi ile başlar.",
-        explanation: "'Library' kütüphane demektir ve kitap okunan yerdir."
+        id: 43, cat: CATEGORIES[4],
+        q: "Bugün günlerden Çarşamba ise, 2 gün sonra hangi gün olur?",
+        visual: "",
+        opts: [{ text: "Perşembe" }, { text: "Cuma" }, { text: "Cumartesi" }, { text: "Salı" }],
+        ans: 1,
+        hint1: "Çarşamba'dan başlayıp ileriye doğru iki gün sayalım. 1 gün sonrası Perşembe!",
+        hint2: "1 gün sonra Perşembe olduğuna göre, Perşembe'den 1 gün sonra hangi gün gelir?",
+        explain: "Çarşamba → Perşembe (1. gün) → Cuma (2. gün)."
       },
       {
-        id: 48,
-        subject: "İngilizce",
-        topic: "Okulun bölümleri (Parts of a school)",
-        question: "Teneffüste arkadaşlarımızla oyun oynadığımız “okul bahçesi / oyun alanı” İngilizce nedir?",
-        options: [
-          "Classroom",
-          "Playground",
-          "Teachers' room",
-          "Library"
-        ],
-        answer: 1,
-        hint1: "'Play' oyun oynamak, 'ground' alan/zemin demektir.",
-        hint2: "İki kelimenin birleşiminden oluşan 'Playground' seçeneğini bul.",
-        explanation: "'Playground' oyun alanı / okul bahçesi demektir."
+        id: 44, cat: CATEGORIES[4],
+        q: "Ali 8 yaşındadır. Ablası Zeynep, Ali'den 4 yaş büyüktür. 2 yıl sonra Zeynep kaç yaşında olur?",
+        visual: "",
+        opts: [{ text: "10" }, { text: "12" }, { text: "14" }, { text: "16" }],
+        ans: 2,
+        hint1: "Bu soru iki adımlı! Önce Zeynep'in şu anki yaşını bul: 8 + 4 kaç eder?",
+        hint2: "Zeynep şu an 12 yaşında. Aradan 2 yıl geçince yaşı 2 daha büyüyecek: 12 + 2 kaç olur?",
+        explain: "Zeynep şimdi 8 + 4 = 12 yaşında. 2 yıl sonra 12 + 2 = 14 yaşında olur."
       },
       {
-        id: 49,
-        subject: "İngilizce",
-        topic: "Okul çalışanları (School staff)",
-        question: "Sınıfta bize yeni bilgiler öğreten “öğretmen” kelimesinin İngilizce karşılığı hangisidir?",
-        options: [
-          "Headmaster",
-          "Teacher",
-          "Nurse",
-          "Cleaner"
-        ],
-        answer: 1,
-        hint1: "'Teach' öğretmek demektir. Sonuna '-er' gelince öğreten kişi olur.",
-        hint2: "En sık kullandığımız İngilizce okul kelimelerinden biri: Teacher!",
-        explanation: "'Teacher' öğretmen demektir."
+        id: 45, cat: CATEGORIES[4],
+        q: "Kantin sırasında Efe baştan 4. sıradadır. Efe'nin arkasında 3 kişi daha vardır. Bu sırada toplam kaç kişi vardır?",
+        visual: "",
+        opts: [{ text: "6 kişi" }, { text: "7 kişi" }, { text: "8 kişi" }, { text: "9 kişi" }],
+        ans: 1,
+        hint1: "Efe baştan 4. sırada olduğuna göre, Efe'ye kadar (Efe dahil) tam 4 kişi var!",
+        hint2: "Efe'ye kadar 4 kişi, Efe'nin arkasında da 3 kişi var. 4 ile 3'ü toplarsan sıradaki herkesi bulursun!",
+        explain: "Efe'ye kadar 4 kişi + arkasında 3 kişi = 7 kişi vardır."
       },
       {
-        id: 50,
-        subject: "İngilizce",
-        topic: "Okul çalışanları (School staff)",
-        question: "Okulu yöneten “okul müdürü” İngilizce olarak nasıl ifade edilir?",
-        options: [
-          "Student",
-          "Headmaster",
-          "Pupil",
-          "Librarian"
-        ],
-        answer: 1,
-        hint1: "Student ve pupil 'öğrenci' demektir. Okulun başındaki yöneticiyi arıyoruz.",
-        hint2: "'Head' baş/lider demektir. 'Headmaster' okul müdürü anlamına gelir.",
-        explanation: "'Headmaster' (veya Principal) okul müdürü demektir."
+        id: 46, cat: CATEGORIES[4],
+        q: "Bir sepetteki elma ve armutların toplamı 12'dir. Elmalar, armutlardan 2 fazladır. Sepette kaç tane ELMA vardır?",
+        visual: "",
+        opts: [{ text: "5 elma" }, { text: "6 elma" }, { text: "7 elma" }, { text: "8 elma" }],
+        ans: 2,
+        hint1: "Önce 12'yi eşit paylaşsalar 6 elma, 6 armut olurdu. Ama elmalar armutlardan 2 fazla olmalı!",
+        hint2: "Armutlardan 1 tanesini elmalara verirsen armut 5, elma kaç olur? Bak bakalım aradaki fark 2 oldu mu!",
+        explain: "7 elma + 5 armut = 12 meyve ve 7 - 5 = 2 fark vardır. Cevap 7 elma."
+      },
+      {
+        id: 47, cat: CATEGORIES[4],
+        q: "Bir çizgi film saat 14:30'da başlıyor ve 45 dakika sürüyor. Çizgi film saat kaçta biter?",
+        visual: seqHtml(["14:30", "+ 45 dk", "=", "?"]),
+        opts: [{ text: "15:00" }, { text: "15:15" }, { text: "15:30" }, { text: "15:45" }],
+        ans: 1,
+        hint1: "45 dakikayı iki parçaya bölelim: 30 dakika ve 15 dakika. 14:30'un üzerine 30 dakika eklersen saat tam kaç olur?",
+        hint2: "14:30 + 30 dakika = 15:00 oldu. Şimdi kalan 15 dakikayı da 15:00'ın üzerine ekle!",
+        explain: "14:30 + 30 dk = 15:00; 15:00 + 15 dk = 15:15."
+      },
+      {
+        id: 48, cat: CATEGORIES[4],
+        q: "Mert, Defne ve Kerem'in sevdiği renkler Kırmızı, Mavi ve Yeşil'dir (herkes farklı renk seviyor). Mert Kırmızı sevmiyor. Defne Yeşil seviyor. Buna göre MERT hangi rengi sever?",
+        visual: "",
+        opts: [{ text: "Kırmızı" }, { text: "Mavi" }, { text: "Yeşil" }, { text: "Sarı" }],
+        ans: 1,
+        hint1: "Önce kesin bildiğimiz rengi eleyelim: Defne Yeşil seviyor, demek ki Mert Yeşil olamaz!",
+        hint2: "Geriye Kırmızı ve Mavi kaldı. İpucunda Mert'in Kırmızı sevmediği yazıyor. O hâlde Mert'e hangi renk kalır?",
+        explain: "Defne = Yeşil, Mert Kırmızı sevmediği için Mert = Mavi (Kerem = Kırmızı)."
+      },
+      {
+        id: 49, cat: CATEGORIES[4],
+        q: "Bir bahçede 2 tavuk ve 2 kedi vardır. Bu hayvanların toplam kaç ayağı vardır?",
+        visual: "",
+        opts: [{ text: "8 ayak" }, { text: "10 ayak" }, { text: "12 ayak" }, { text: "14 ayak" }],
+        ans: 2,
+        hint1: "Tavukların 2 ayağı, kedilerin ise 4 ayağı vardır. Önce 2 tavuğun ayaklarını, sonra 2 kedinin ayaklarını ayrı ayrı hesapla!",
+        hint2: "2 tavuk = 2 + 2 = 4 ayak. 2 kedi = 4 + 4 = 8 ayak. Şimdi 4 ile 8'i topla!",
+        explain: "Tavuklar 4 ayak + Kediler 8 ayak = toplam 12 ayak."
+      },
+      {
+        id: 50, cat: CATEGORIES[4],
+        q: "Düz bir yolun kenarına eşit aralıklarla 4 tane ağaç dikilmiştir. İki ağaç arasındaki mesafe 5 metre olduğuna göre, 1. ağaç ile 4. ağaç arasındaki mesafe kaç metredir?",
+        visual: seqHtml(["🌳", "5m", "🌳", "5m", "🌳", "5m", "🌳"]),
+        opts: [{ text: "10 metre" }, { text: "15 metre" }, { text: "20 metre" }, { text: "25 metre" }],
+        ans: 1,
+        hint1: "Dikkat, tuzaklı soru! 4 tane ağacın arasında kaç tane boşluk (aralık) vardır? Yukarıdaki şekilden boşlukları say!",
+        hint2: "4 ağacın arasında tam 3 boşluk vardır. Her boşluk 5 metre olduğuna göre 5 + 5 + 5 kaç metre eder?",
+        explain: "4 ağaç arasında 3 aralık vardır: 3 × 5 = 15 metre."
       }
     ];
 
-    const STORAGE_KEY = "alp_3_sinif_test_v1";
-
+    /* --- UYGULAMA DURUMU --- */
     let state = {
-      currentIndex: 0,
-      results: {},
-      retryMode: false,
-      retryQueue: [],
-      retryPos: 0
+      started: false,
+      finished: false,
+      index: 0,
+      wrongClicked: [],
+      solvedCurrent: false,
+      results: [] // { id, cat, firstTry, wrongCount }
     };
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
 
     function loadState() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (parsed && parsed.results) {
-            state = { ...state, ...parsed };
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.index === "number") {
+            state = parsed;
           }
         }
-      } catch (e) {
-        console.warn("Kayıt okunamadı:", e);
+      } catch (e) {}
+    }
+
+    function confirmReset() {
+      if (confirm("Testi sıfırlayıp 1. sorudan baştan başlamak istiyor musun?")) {
+        state = { started: true, finished: false, index: 0, wrongClicked: [], solvedCurrent: false, results: [] };
+        saveState();
+        render();
       }
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn("Kayıt yazılamadı:", e);
-      }
+    function startTest() {
+      state.started = true;
+      saveState();
+      render();
     }
 
-    function getActiveQuestion() {
-      if (state.retryMode) {
-        const qId = state.retryQueue[state.retryPos];
-        return QUESTIONS.find(q => q.id === qId);
-      }
-      return QUESTIONS[state.currentIndex];
-    }
+    function render() {
+      const app = document.getElementById("appContent");
+      const progress = document.getElementById("progressBar");
+      const badge = document.getElementById("topBadge");
+      const resetBtn = document.getElementById("resetTopBtn");
 
-    function renderQuestion() {
-      const q = getActiveQuestion();
-      if (!q) {
-        showReport();
+      if (!state.started) {
+        progress.style.width = "0%";
+        badge.textContent = "50 Soru";
+        resetBtn.style.display = "none";
+        app.innerHTML = `
+          <div class="intro-card">
+            <h2>Hoş Geldin Alp!</h2>
+            <p>3. Sınıf BİLSEM sınavına özel hazırlanan 50 soruluk akıllı denemeye hazır mısın?</p>
+            <div class="rules-box">
+              <strong>Nasıl İlerleyeceğiz?</strong>
+              <ul>
+                <li>Toplam <strong>5 bölüm</strong> ve her bölümden <strong>10 soru</strong> var (toplam 50 soru).</li>
+                <li>Yanlış cevap verirsen <strong>doğru cevabı söylemeyeceğim</strong>; seni anlatarak ve ipuçlarıyla yönlendireceğim, doğruyu kendin bulacaksın!</li>
+                <li>İstediğin zaman ara verebilirsin; kaldığın yer otomatik kaydedilir.</li>
+                <li>50 soru bittiğinde hangi konularda çok iyi olduğunu, nerelerde eksik kaldığını ve <strong>BİLSEM değerlendirmeni</strong> göreceksin.</li>
+              </ul>
+            </div>
+            <button class="primary-btn" onclick="startTest()">Teste Başla</button>
+          </div>
+        `;
         return;
       }
 
-      document.getElementById("quiz-card").style.display = "block";
-      document.getElementById("report-card").style.display = "none";
-      document.getElementById("progress-section").style.display = "block";
+      resetBtn.style.display = "inline-block";
 
-      const totalCount = state.retryMode ? state.retryQueue.length : QUESTIONS.length;
-      const currentNum = state.retryMode ? state.retryPos + 1 : state.currentIndex + 1;
-
-      document.getElementById("header-counter").textContent = `Soru: ${currentNum} / ${totalCount}`;
-
-      const firstTryCount = Object.values(state.results).filter(r => r.solved && r.wrongAttempts === 0 && !r.parentUnlocked).length;
-      document.getElementById("header-score").textContent = `İlk Deneme Doğrusu: ${firstTryCount}`;
-
-      const pct = Math.round(((currentNum - 1) / totalCount) * 100);
-      document.getElementById("progress-label").textContent = state.retryMode ? "Tekrar Çalışması İlerlemesi" : "Genel İlerleme";
-      document.getElementById("progress-percent").textContent = `%${pct}`;
-      document.getElementById("progress-fill").style.width = `${pct}%`;
-
-      document.getElementById("q-subject").textContent = q.subject;
-      document.getElementById("q-topic").textContent = q.topic;
-      document.getElementById("q-retry-badge").style.display = state.retryMode ? "inline-block" : "none";
-      document.getElementById("q-text").textContent = `${q.id}. ${q.question}`;
-
-      if (!state.results[q.id]) {
-        state.results[q.id] = {
-          solved: false,
-          wrongAttempts: 0,
-          parentUnlocked: false,
-          disabledOptions: []
-        };
+      if (state.finished) {
+        progress.style.width = "100%";
+        badge.textContent = "Tamamlandı";
+        renderReport(app);
+        return;
       }
 
-      const record = state.results[q.id];
-      const optionsContainer = document.getElementById("options-container");
-      optionsContainer.innerHTML = "";
+      const q = QUESTIONS[state.index];
+      const pct = Math.round(((state.index + (state.solvedCurrent ? 1 : 0)) / QUESTIONS.length) * 100);
+      progress.style.width = pct + "%";
+      badge.textContent = `Soru ${state.index + 1} / ${QUESTIONS.length}`;
 
       const letters = ["A", "B", "C", "D"];
-      q.options.forEach((opt, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "option-btn";
-        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${opt}</span>`;
+      const optsHtml = q.opts.map((opt, i) => {
+        const isWrong = state.wrongClicked.includes(i);
+        const isCorrect = state.solvedCurrent && i === q.ans;
+        const cls = isCorrect ? "opt-btn correct" : (isWrong ? "opt-btn wrong" : "opt-btn");
+        const disabled = (isWrong || state.solvedCurrent) ? "disabled" : "";
+        const inner = opt.svg
+          ? `<div style="display:flex;align-items:center;gap:10px;">${opt.svg}<span>${opt.text}</span></div>`
+          : `<span>${opt.text}</span>`;
+        return `<button class="${cls}" ${disabled} onclick="chooseOption(${i})">
+          <span class="opt-letter">${letters[i]}</span>
+          ${inner}
+        </button>`;
+      }).join("");
 
-        if (record.disabledOptions.includes(idx)) {
-          btn.classList.add("wrong");
-          btn.disabled = true;
-        }
-
-        if (record.solved && idx === q.answer) {
-          btn.classList.add("correct");
-        }
-
-        if (record.solved) {
-          btn.disabled = true;
-        } else {
-          btn.onclick = () => handleOptionClick(idx);
-        }
-
-        optionsContainer.appendChild(btn);
-      });
-
-      const hint1Box = document.getElementById("hint1-box");
-      const hint2Box = document.getElementById("hint2-box");
-      const successBox = document.getElementById("success-box");
-
-      hint1Box.classList.remove("show");
-      hint2Box.classList.remove("show");
-      successBox.classList.remove("show");
-
-      if (record.wrongAttempts >= 1 && !record.solved) {
-        document.getElementById("hint1-text").textContent = q.hint1;
-        hint1Box.classList.add("show");
-      }
-      if (record.wrongAttempts >= 2 && !record.solved) {
-        document.getElementById("hint2-text").textContent = q.hint2;
-        hint2Box.classList.add("show");
-      }
-      if (record.solved) {
-        document.getElementById("success-text").textContent = q.explanation;
-        successBox.classList.add("show");
+      let coachHtml = "";
+      if (state.solvedCurrent) {
+        const firstTry = state.wrongClicked.length === 0;
+        const title = firstTry
+          ? "Harikasın Alp! İlk denemede bildin!"
+          : "Bravo Alp! İpuçlarını harika kullanarak doğru cevabı kendin buldun!";
+        coachHtml = `<div class="coach-box success">
+          <div class="coach-title">${title}</div>
+          <div>${q.explain}</div>
+        </div>`;
+      } else if (state.wrongClicked.length === 1) {
+        coachHtml = `<div class="coach-box hint">
+          <div class="coach-title">Hemen pes etme Alp! Doğru cevabı söylemiyorum, birlikte bulalım (İpucu 1):</div>
+          <div>${q.hint1}</div>
+        </div>`;
+      } else if (state.wrongClicked.length === 2) {
+        coachHtml = `<div class="coach-box hint">
+          <div class="coach-title">Çok yaklaştın Alp! Biraz daha yakından bakalım (İpucu 2):</div>
+          <div>${q.hint2}</div>
+        </div>`;
+      } else if (state.wrongClicked.length >= 3) {
+        coachHtml = `<div class="coach-box hint">
+          <div class="coach-title">Son bir adım kaldı Alp!</div>
+          <div>${q.hint2} Şimdi yukarıdaki kuralı kullanarak kalan seçeneği kontrol et ve işaretle bakalım!</div>
+        </div>`;
       }
 
-      const nextBtn = document.getElementById("next-btn");
-      nextBtn.disabled = !record.solved;
-      nextBtn.textContent = (currentNum === totalCount) ? "Değerlendirmeyi Gör →" : "Sonraki Soru →";
+      const nextLabel = state.index === QUESTIONS.length - 1
+        ? "Sınavı Bitir ve BİLSEM Değerlendirmesini Gör"
+        : "Sonraki Soruya Geç →";
+
+      app.innerHTML = `
+        <div class="meta-row">
+          <span class="cat-pill">${q.cat}</span>
+          <span class="q-counter">Soru ${state.index + 1} / ${QUESTIONS.length}</span>
+        </div>
+        <div class="question-text">${q.id}. ${q.q}</div>
+        ${q.visual ? `<div class="visual-box">${q.visual}</div>` : ""}
+        <div class="options-grid">${optsHtml}</div>
+        ${coachHtml}
+        ${state.solvedCurrent ? `<button class="primary-btn" onclick="nextQuestion()">${nextLabel}</button>` : ""}
+      `;
     }
 
-    function handleOptionClick(selectedIdx) {
-      const q = getActiveQuestion();
-      const record = state.results[q.id];
-      if (record.solved) return;
-
-      if (selectedIdx === q.answer) {
-        record.solved = true;
+    function chooseOption(idx) {
+      if (state.solvedCurrent) return;
+      const q = QUESTIONS[state.index];
+      if (idx === q.ans) {
+        state.solvedCurrent = true;
+        state.results.push({
+          id: q.id,
+          cat: q.cat,
+          firstTry: state.wrongClicked.length === 0,
+          wrongCount: state.wrongClicked.length
+        });
       } else {
-        if (!record.disabledOptions.includes(selectedIdx)) {
-          record.disabledOptions.push(selectedIdx);
-          record.wrongAttempts += 1;
+        if (!state.wrongClicked.includes(idx)) {
+          state.wrongClicked.push(idx);
         }
       }
-
       saveState();
-      renderQuestion();
-    }
-
-    function parentUnlock() {
-      const q = getActiveQuestion();
-      const record = state.results[q.id];
-      if (record.solved) return;
-
-      const ok = confirm("Ebeveyn Onayı (Harun / Betül): Bu soru özelinde doğru cevabın açılmasına izin veriyor musunuz?");
-      if (!ok) return;
-
-      record.solved = true;
-      record.parentUnlocked = true;
-      saveState();
-      renderQuestion();
+      render();
     }
 
     function nextQuestion() {
-      if (state.retryMode) {
-        state.retryPos += 1;
-        if (state.retryPos >= state.retryQueue.length) {
-          state.retryMode = false;
-          saveState();
-          showReport();
-          return;
-        }
+      if (state.index < QUESTIONS.length - 1) {
+        state.index++;
+        state.wrongClicked = [];
+        state.solvedCurrent = false;
       } else {
-        state.currentIndex += 1;
-        if (state.currentIndex >= QUESTIONS.length) {
-          saveState();
-          showReport();
-          return;
-        }
+        state.finished = true;
       }
       saveState();
-      renderQuestion();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function showReport() {
-      document.getElementById("quiz-card").style.display = "none";
-      document.getElementById("progress-section").style.display = "none";
-      document.getElementById("report-card").style.display = "block";
-      document.getElementById("header-counter").textContent = "Test Tamamlandı!";
+    function renderReport(container) {
+      const total = QUESTIONS.length;
+      const firstTryCount = state.results.filter(r => r.firstTry).length;
+      const guidedCount = total - firstTryCount;
+      const pct = Math.round((firstTryCount / total) * 100);
 
-      let firstTry = 0;
-      let hinted = 0;
-      let parentOpened = 0;
-
-      const subjectStats = {};
-      const strongTopics = new Set();
-      const weakTopics = new Set();
-      const weakQuestionIds = [];
-
-      QUESTIONS.forEach(q => {
-        if (!subjectStats[q.subject]) {
-          subjectStats[q.subject] = { total: 0, firstTry: 0, hinted: 0 };
-        }
-        subjectStats[q.subject].total += 1;
-
-        const r = state.results[q.id] || { solved: false, wrongAttempts: 0, parentUnlocked: false };
-
-        if (r.parentUnlocked) {
-          parentOpened += 1;
-          weakTopics.add(`${q.subject}: ${q.topic}`);
-          weakQuestionIds.push(q.id);
-        } else if (r.solved && r.wrongAttempts === 0) {
-          firstTry += 1;
-          subjectStats[q.subject].firstTry += 1;
-          strongTopics.add(`${q.subject}: ${q.topic}`);
-        } else if (r.solved && r.wrongAttempts > 0) {
-          hinted += 1;
-          subjectStats[q.subject].hinted += 1;
-          weakTopics.add(`${q.subject}: ${q.topic}`);
-          weakQuestionIds.push(q.id);
-        }
+      // Kategori istatistikleri
+      const catStats = CATEGORIES.map(cat => {
+        const items = state.results.filter(r => r.cat === cat);
+        const ft = items.filter(r => r.firstTry).length;
+        const totalWrong = items.reduce((acc, r) => acc + r.wrongCount, 0);
+        return { cat, ft, count: items.length, guided: items.length - ft, totalWrong };
       });
 
-      const score = Math.round(((firstTry * 2) + (hinted * 1)));
-      document.getElementById("final-score").textContent = score;
-      document.getElementById("stat-first").textContent = firstTry;
-      document.getElementById("stat-hinted").textContent = hinted;
-      document.getElementById("stat-parent").textContent = parentOpened;
+      const strongCats = catStats.filter(c => c.ft >= 8);
+      const weakCats = catStats.filter(c => c.ft <= 7);
 
-      let stars = "⭐⭐⭐⭐⭐";
-      let msg = "Muhteşem bir performans! Konulara çok hakimsin.";
-      if (score < 50) {
-        stars = "⭐⭐";
-        msg = "Güzel bir başlangıç! İpucu aldığın konuları tekrar ederek çok daha iyi olacaksın.";
-      } else if (score < 70) {
-        stars = "⭐⭐⭐";
-        msg = "İyi gidiyorsun Alp! Birkaç konuyu tekrar edince tam puan alabilirsin.";
-      } else if (score < 90) {
-        stars = "⭐⭐⭐⭐";
-        msg = "Çok başarılısın Alp! Neredeyse tüm soruları harika çözdün.";
-      }
+      // BİLSEM Kazanır / Sınırda / Kazanamaz kararı (bağımsız ilk deneme performansına göre)
+      let verdictClass = "";
+      let verdictTitle = "";
+      let verdictText = "";
 
-      document.getElementById("final-stars").textContent = stars;
-      document.getElementById("final-subtitle").textContent = msg;
-
-      const breakdownDiv = document.getElementById("subject-breakdown");
-      breakdownDiv.innerHTML = "";
-      Object.entries(subjectStats).forEach(([subj, data]) => {
-        const pct = Math.round((data.firstTry / data.total) * 100);
-        const row = document.createElement("div");
-        row.className = "subject-row";
-        row.innerHTML = `
-          <div class="subject-row-top">
-            <span>${subj} (${data.total} Soru)</span>
-            <span>İlk Deneme: ${data.firstTry} | İpucuyla: ${data.hinted} (%${pct})</span>
-          </div>
-          <div class="subject-bar">
-            <div class="subject-bar-fill" style="width:${pct}%"></div>
-          </div>
-        `;
-        breakdownDiv.appendChild(row);
-      });
-
-      const strongList = document.getElementById("strong-topics-list");
-      const weakList = document.getElementById("weak-topics-list");
-      strongList.innerHTML = "";
-      weakList.innerHTML = "";
-
-      strongTopics.forEach(t => {
-        if (!weakTopics.has(t)) {
-          const li = document.createElement("li");
-          li.textContent = t;
-          strongList.appendChild(li);
-        }
-      });
-      if (strongList.children.length === 0) {
-        strongList.innerHTML = "<li>Henüz tek seferde tamamlanan konu yok.</li>";
-      }
-
-      weakTopics.forEach(t => {
-        const li = document.createElement("li");
-        li.textContent = t;
-        weakList.appendChild(li);
-      });
-      if (weakList.children.length === 0) {
-        weakList.innerHTML = "<li>Harika! Tekrar etmen gereken konu kalmadı.</li>";
-      }
-
-      const retryBtn = document.getElementById("retry-weak-btn");
-      if (weakQuestionIds.length > 0) {
-        retryBtn.style.display = "inline-block";
-        retryBtn.textContent = `İpucu Alınan ${weakQuestionIds.length} Soruyu Tekrar Çöz`;
-        retryBtn.dataset.ids = JSON.stringify(weakQuestionIds);
+      if (firstTryCount >= 40) {
+        verdictClass = "verdict-pass";
+        verdictTitle = "BİLSEM Tahmini: YÜKSEK İHTİMALLE KAZANIR";
+        verdictText = `Alp, 50 sorunun ${firstTryCount} tanesini (%${pct}) hiç ipucu almadan ilk denemede doğru çözdü. Bu bağımsız başarı oranı, gerçek BİLSEM ön değerlendirme sınavında barajı geçmek için çok güçlü bir seviyededir.`;
+      } else if (firstTryCount >= 33) {
+        verdictClass = "verdict-border";
+        verdictTitle = "BİLSEM Tahmini: SINIRDA (Eksikleri Kapatırsa Kazanabilir)";
+        verdictText = `Alp, 50 sorunun ${firstTryCount} tanesini (%${pct}) ilk denemede doğru çözdü, ${guidedCount} soruda ise ipucuyla doğruya ulaştı. Potansiyeli yüksek; ancak gerçek sınavda ipucu olmayacağı için aşağıdaki eksik konularda düzenli pratik yapmadan kazanması kesin değildir.`;
       } else {
-        retryBtn.style.display = "none";
+        verdictClass = "verdict-fail";
+        verdictTitle = "BİLSEM Tahmini: MEVCUT SONUCA GÖRE KAZANAMAZ";
+        verdictText = `Alp, 50 sorunun ${firstTryCount} tanesini (%${pct}) ilk denemede bağımsız çözdü, ${guidedCount} soruda yönlendirmeye ihtiyaç duydu. İpuçlarıyla doğruyu bulabilmesi öğrenmeye çok açık olduğunu gösteriyor; ancak gerçek BİLSEM sınavında ipucu olmayacağı için bu performans şu an barajın altındadır. Eksik konulara odaklanıp tekrar denemeliyiz.`;
       }
 
-      const tbody = document.getElementById("review-tbody");
-      tbody.innerHTML = "";
-      QUESTIONS.forEach(q => {
-        const r = state.results[q.id];
-        let statusText = "Çözülmedi";
-        if (r) {
-          if (r.parentUnlocked) statusText = "Ebeveyn İzniyle Açıldı";
-          else if (r.solved && r.wrongAttempts === 0) statusText = "İlk Denemede Doğru";
-          else if (r.solved) statusText = `${r.wrongAttempts} İpucu ile Doğru Buldu`;
-        }
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${q.id}</td>
-          <td>${q.subject}</td>
-          <td>${q.topic}</td>
-          <td>${statusText}</td>
-        `;
-        tbody.appendChild(tr);
-      });
+      const catBarsHtml = catStats.map(c => {
+        const cPct = Math.round((c.ft / c.count) * 100);
+        const color = c.ft >= 8 ? "#16a34a" : (c.ft >= 6 ? "#eab308" : "#dc2626");
+        return `<div class="cat-row">
+          <div class="cat-row-head">
+            <span>${c.cat}</span>
+            <span style="color:${color};">${c.ft} / ${c.count} İlk Deneme (%${cPct})</span>
+          </div>
+          <div class="cat-bar-bg">
+            <div class="cat-bar-fill" style="width:${cPct}%;background:${color};"></div>
+          </div>
+          <div class="cat-sub">İpucuyla çözülen: ${c.guided} soru • Toplam yanlış deneme: ${c.totalWrong}</div>
+        </div>`;
+      }).join("");
+
+      const goodHtml = strongCats.length > 0
+        ? strongCats.map(c => `<li><strong>${c.cat}</strong> (${c.ft}/10): Çok güçlü, bağımsız çözme becerisi yüksek.</li>`).join("")
+        : `<li>Şu an 8/10 üzerine çıkan bir kategori yok; tüm alanlarda temel pratik artırılmalı.</li>`;
+
+      const weakHtml = weakCats.length > 0
+        ? weakCats.map(c => `<li><strong>${c.cat}</strong> (${c.ft}/10): ${STUDY_TIPS[c.cat]}</li>`).join("")
+        : `<li>Harika! Tüm kategorilerde 8/10 ve üzeri başarı yakalandı. Süreli denemelerle hız korunabilir.</li>`;
+
+      const guidedItems = state.results.filter(r => !r.firstTry);
+      const reviewHtml = guidedItems.length > 0
+        ? guidedItems.map(r => {
+            const qObj = QUESTIONS.find(x => x.id === r.id);
+            return `<div class="review-item">
+              <strong>Soru ${r.id} (${r.cat}):</strong> ${r.wrongCount} yanlış deneme sonrası ipucuyla çözüldü.<br/>
+              <span style="color:#475569;">Kural: ${qObj.explain}</span>
+            </div>`;
+          }).join("")
+        : `<div class="review-item">Müthiş! Alp 50 sorunun tamamını hiç ipucu almadan ilk denemede çözdü.</div>`;
+
+      container.innerHTML = `
+        <div class="verdict-card ${verdictClass}">
+          <h2>${verdictTitle}</h2>
+          <p>${verdictText}</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num">${firstTryCount} / 50</div>
+            <div class="stat-label">İlk Denemede Doğru (Bağımsız)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">${guidedCount}</div>
+            <div class="stat-label">İpucuyla Doğru Bulunan</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">%${pct}</div>
+            <div class="stat-label">Bağımsız Başarı Oranı</div>
+          </div>
+        </div>
+
+        <div class="section-title">Konu Bazlı Performans Analizi</div>
+        ${catBarsHtml}
+
+        <div class="section-title">İyi Olduğu ve Eksik Kaldığı Konular</div>
+        <div class="sw-grid">
+          <div class="sw-card sw-good">
+            <h3 style="color:#166534;">İyi Olduğu Konular</h3>
+            <ul>${goodHtml}</ul>
+          </div>
+          <div class="sw-card sw-weak">
+            <h3 style="color:#991b1b;">Eksik / Geliştirilmesi Gereken Konular</h3>
+            <ul>${weakHtml}</ul>
+          </div>
+        </div>
+
+        <div class="section-title">İpucuyla Çözülen Sorular (Tekrar Listesi)</div>
+        <div class="review-list">${reviewHtml}</div>
+
+        <div class="report-actions">
+          <button class="primary-btn" style="flex:1;" onclick="copySummary()">Değerlendirme Raporunu Kopyala</button>
+          <button class="secondary-btn" onclick="window.print()">Yazdır / PDF Kaydet</button>
+          <button class="secondary-btn" onclick="confirmReset()">Testi Tekrar Çöz</button>
+        </div>
+
+        <div class="note-box">
+          <strong>Veli Notu:</strong> Gerçek MEB BİLSEM ön değerlendirme taban puanları her yıl sınava giren öğrencilerin genel performansına göre belirlenir. Yukarıdaki kazanma tahmini, Alp'in gerçek sınav koşuluna en yakın ölçüt olan <em>ipucusuz ilk deneme doğrularına</em> göre hesaplanmıştır.
+        </div>
+      `;
     }
 
-    function startRetryWeak() {
-      const btn = document.getElementById("retry-weak-btn");
-      const ids = JSON.parse(btn.dataset.ids || "[]");
-      if (ids.length === 0) return;
-
-      ids.forEach(id => {
-        state.results[id] = {
-          solved: false,
-          wrongAttempts: 0,
-          parentUnlocked: false,
-          disabledOptions: []
-        };
+    function copySummary() {
+      const firstTry = state.results.filter(r => r.firstTry).length;
+      const pct = Math.round((firstTry / QUESTIONS.length) * 100);
+      const verdict = firstTry >= 40 ? "YÜKSEK İHTİMALLE KAZANIR" : (firstTry >= 33 ? "SINIRDA (Eksikleri kapatırsa kazanabilir)" : "MEVCUT SONUCA GÖRE KAZANAMAZ");
+      let text = `ALP 3. SINIF BİLSEM DENEME RAPORU\n`;
+      text += `İlk Deneme Doğrusu: ${firstTry}/50 (%${pct})\n`;
+      text += `BİLSEM Tahmini: ${verdict}\n\nKonu Bazlı:\n`;
+      CATEGORIES.forEach(cat => {
+        const ft = state.results.filter(r => r.cat === cat && r.firstTry).length;
+        text += `- ${cat}: ${ft}/10\n`;
       });
-
-      state.retryMode = true;
-      state.retryQueue = ids;
-      state.retryPos = 0;
-      saveState();
-      renderQuestion();
-    }
-
-    function resetAll() {
-      if (!confirm("Tüm ilerleme sıfırlanacak ve test 1. sorudan başlayacak. Emin misiniz?")) return;
-      localStorage.removeItem(STORAGE_KEY);
-      state = {
-        currentIndex: 0,
-        results: {},
-        retryMode: false,
-        retryQueue: [],
-        retryPos: 0
-      };
-      renderQuestion();
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Değerlendirme raporu panoya kopyalandı! WhatsApp veya notlara yapıştırabilirsiniz.");
+      }).catch(() => {
+        alert("Kopyalama desteklenmedi, 'Yazdır / PDF Kaydet' butonunu kullanabilirsiniz.");
+      });
     }
 
     loadState();
-    if (state.currentIndex >= QUESTIONS.length && !state.retryMode) {
-      showReport();
-    } else {
-      renderQuestion();
-    }
+    render();
   </script>
 </body>
 </html>
