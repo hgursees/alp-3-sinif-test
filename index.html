@@ -3,780 +3,1903 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alp Gürses | IQ & Akıl Yürütme Testi #3</title>
+  <title>Alp - 3. Sınıf İngilizce Theme 3 Sınavı</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-light: #273549;
-      --primary: #3b82f6;
-      --accent: #facc15;
-      --success: #22c55e;
-      --danger: #ef4444;
-      --warning: #f59e0b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --navy: #0b224e;
+      --navy-light: #163a7a;
+      --yellow: #facc15;
+      --yellow-dark: #eab308;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --orange: #c2410c;
+      --orange-bg: #ffedd5;
+      --red-soft: #94a3b8;
+      --border: #e2e8f0;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(160deg, #e2e8f0 0%, #f8fafc 100%);
       color: var(--text);
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
       padding: 16px;
+      line-height: 1.5;
     }
+
     .container {
-      width: 100%;
-      max-width: 720px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .header-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 25px rgba(11, 34, 78, 0.18);
+      border-bottom: 5px solid var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header-title h1 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .header-title p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .badge-champ {
+      background: var(--yellow);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card {
       background: var(--card);
       border-radius: 20px;
       padding: 24px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
-      border: 1px solid rgba(255,255,255,0.08);
-      margin-top: 10px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
     }
-    .header-badge {
-      display: inline-block;
-      background: rgba(250, 204, 21, 0.15);
-      color: var(--accent);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      border: 1px solid rgba(250, 204, 21, 0.3);
-    }
-    h1 { font-size: 1.65rem; margin-bottom: 10px; line-height: 1.3; }
-    h2 { font-size: 1.25rem; margin-bottom: 14px; line-height: 1.4; }
-    p { color: var(--muted); line-height: 1.6; margin-bottom: 14px; font-size: 0.96rem; }
-    .rules-box {
-      background: var(--card-light);
-      border-radius: 14px;
-      padding: 16px;
-      margin: 18px 0;
-      border-left: 4px solid var(--accent);
-    }
-    .rules-box ul { list-style: none; }
-    .rules-box li { margin-bottom: 8px; font-size: 0.93rem; color: #e2e8f0; }
-    .rules-box li:last-child { margin-bottom: 0; }
-    .btn {
-      width: 100%;
-      padding: 15px 20px;
-      border: none;
-      border-radius: 12px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s, opacity 0.15s;
-      background: linear-gradient(90deg, #2563eb, #3b82f6);
-      color: white;
-    }
-    .btn:hover { opacity: 0.95; transform: translateY(-1px); }
-    .btn:active { transform: translateY(0); }
-    .btn-gold { background: linear-gradient(90deg, #eab308, #f59e0b); color: #0f172a; }
 
-    .top-bar {
+    .hidden {
+      display: none !important;
+    }
+
+    /* Start Screen */
+    .welcome-box {
+      text-align: center;
+      padding: 10px 0 6px;
+    }
+
+    .welcome-box h2 {
+      font-size: 1.55rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .welcome-box p {
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 18px;
+      font-size: 1rem;
+    }
+
+    .info-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .pill {
+      background: #eff6ff;
+      color: var(--navy);
+      border: 1px solid #bfdbfe;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .rule-box {
+      background: #fffbeb;
+      border: 2px dashed var(--yellow-dark);
+      border-radius: 16px;
+      padding: 16px 18px;
+      text-align: left;
+      margin-bottom: 22px;
+    }
+
+    .rule-box h3 {
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .rule-box ul {
+      padding-left: 20px;
+      color: #334155;
+      font-size: 0.94rem;
+    }
+
+    .rule-box li {
+      margin-bottom: 5px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .mode-btn {
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--navy-light);
+      transform: translateY(-2px);
+    }
+
+    .mode-btn.selected {
+      border-color: var(--navy);
+      background: #eff6ff;
+      box-shadow: 0 0 0 3px rgba(11, 34, 78, 0.12);
+    }
+
+    .mode-btn strong {
+      display: block;
+      color: var(--navy);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .mode-btn span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 24px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--navy);
+      width: 100%;
+    }
+
+    .btn-yellow:hover {
+      background: var(--yellow-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+    }
+
+    .btn-outline:hover {
+      background: #eff6ff;
+    }
+
+    .resume-banner {
+      background: #ecfdf5;
+      border: 2px solid #86efac;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .resume-banner p {
+      color: #166534;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* Exam Screen */
+    .top-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      gap: 10px;
       flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
     }
-    .pill {
-      background: var(--card-light);
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #e2e8f0;
-    }
-    .timer-pill {
-      background: rgba(59, 130, 246, 0.2);
-      color: #60a5fa;
-      border: 1px solid rgba(59, 130, 246, 0.4);
-      min-width: 82px;
-      text-align: center;
-    }
-    .timer-pill.warn { background: rgba(245, 158, 11, 0.2); color: var(--warning); border-color: var(--warning); }
-    .timer-pill.danger { background: rgba(239, 68, 68, 0.25); color: #f87171; border-color: var(--danger); animation: pulse 0.8s infinite; }
-    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 
-    .progress-track {
+    .cat-tag {
+      background: #e0e7ff;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .stats-inline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .progress-wrap {
       width: 100%;
-      height: 8px;
-      background: #334155;
+      height: 12px;
+      background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 20px;
     }
-    .progress-fill {
+
+    .progress-bar {
       height: 100%;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
+      background: linear-gradient(90deg, var(--navy) 0%, #2563eb 65%, var(--yellow-dark) 100%);
       width: 0%;
-      transition: width 0.3s ease;
+      transition: width 0.35s ease;
     }
 
-    .question-text {
-      font-size: 1.12rem;
-      font-weight: 600;
-      color: #f8fafc;
-      margin-bottom: 16px;
-      line-height: 1.5;
-    }
-    .visual-box {
-      background: #0f172a;
-      border-radius: 14px;
-      padding: 16px;
+    .question-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
       margin-bottom: 18px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border: 1px solid #334155;
+      text-align: center;
     }
+
+    .q-type-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .highlight-word {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--navy);
+      padding: 3px 12px;
+      border-radius: 10px;
+      font-weight: 900;
+      margin: 4px 2px;
+    }
+
+    .speak-btn {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .speak-btn:hover {
+      border-color: var(--navy);
+      background: #eff6ff;
+    }
+
     .options-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: 1fr;
+      gap: 11px;
+      margin-bottom: 16px;
     }
-    @media (max-width: 520px) {
-      .options-grid { grid-template-columns: 1fr; }
-      .options-grid.visual-opts { grid-template-columns: 1fr 1fr; }
+
+    @media (min-width: 560px) {
+      .options-grid {
+        grid-template-columns: 1fr 1fr;
+      }
     }
+
     .option-btn {
-      background: var(--card-light);
-      border: 2px solid #334155;
-      border-radius: 14px;
-      padding: 14px;
-      color: var(--text);
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
       display: flex;
       align-items: center;
       gap: 12px;
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 15px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      font-size: 1.03rem;
+      font-weight: 700;
       text-align: left;
-      transition: all 0.15s;
+      cursor: pointer;
+      transition: all 0.18s ease;
     }
-    .option-btn:hover { border-color: var(--primary); background: #2e3e57; }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: #f8fafc;
+      transform: translateY(-1px);
+    }
+
     .opt-letter {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: #0f172a;
-      color: var(--accent);
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: var(--navy);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      flex-shrink: 0;
+      font-weight: 900;
+      font-size: 0.92rem;
     }
-    .opt-svg-wrap { flex: 1; display: flex; justify-content: center; }
 
-    .iq-hero {
+    .option-btn.wrong-eliminated {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #94a3b8;
+      text-decoration: line-through;
+      cursor: not-allowed;
+      opacity: 0.72;
+    }
+
+    .option-btn.wrong-eliminated .opt-letter {
+      background: #cbd5e1;
+      color: #fff;
+    }
+
+    .option-btn.correct-chosen {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #14532d;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+    }
+
+    .option-btn.correct-chosen .opt-letter {
+      background: var(--green);
+      color: #fff;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shake 0.3s ease;
+    }
+
+    .coach-box {
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      font-size: 0.97rem;
+      line-height: 1.55;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .coach-hint1 {
+      background: var(--amber-bg);
+      border: 2px solid #f59e0b;
+      color: #78350f;
+    }
+
+    .coach-hint2 {
+      background: var(--orange-bg);
+      border: 2px solid #f97316;
+      color: #7c2d12;
+    }
+
+    .coach-success {
+      background: var(--green-bg);
+      border: 2px solid var(--green);
+      color: #14532d;
+    }
+
+    .coach-title {
+      font-weight: 900;
+      font-size: 1rem;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .word-recap {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(20, 83, 45, 0.2);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .exam-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-small {
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      border-radius: 12px;
+    }
+
+    /* Results Screen */
+    .result-hero {
       text-align: center;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(250, 204, 21, 0.12));
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      border-radius: 18px;
-      padding: 24px 16px;
+      padding: 10px 0 20px;
+      border-bottom: 2px solid var(--border);
       margin-bottom: 20px;
     }
-    .iq-score {
-      font-size: 3.4rem;
+
+    .score-circle {
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy) 0%, #1d4ed8 100%);
+      color: var(--yellow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      border: 6px solid var(--yellow);
+      box-shadow: 0 10px 25px rgba(11, 34, 78, 0.2);
+    }
+
+    .score-num {
+      font-size: 2.5rem;
       font-weight: 900;
-      color: var(--accent);
-      line-height: 1.1;
-      margin: 8px 0;
+      line-height: 1;
     }
-    .iq-band {
-      font-size: 1.15rem;
+
+    .score-label {
+      font-size: 0.82rem;
+      color: #e2e8f0;
       font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 6px;
+      margin-top: 4px;
     }
-    .stats-row {
+
+    .rank-badge {
+      display: inline-block;
+      background: #fef9c3;
+      color: var(--navy);
+      border: 2px solid var(--yellow-dark);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .stat-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 600px) {
+      .stat-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .stat-card .val {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .stat-card .lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cat-row {
+      margin-bottom: 14px;
+    }
+
+    .cat-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .cat-bar-bg {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .cat-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .comment-box {
+      background: #eff6ff;
+      border-left: 5px solid var(--navy);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 20px 0;
+      color: #1e293b;
+      font-size: 0.97rem;
+    }
+
+    .comment-box p {
+      margin-bottom: 10px;
+    }
+
+    .comment-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .review-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 10px;
       margin-bottom: 20px;
     }
-    .stat-card {
-      background: var(--card-light);
-      padding: 12px;
-      border-radius: 12px;
-      text-align: center;
-    }
-    .stat-val { font-size: 1.3rem; font-weight: 800; color: #60a5fa; }
-    .stat-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
 
-    .domain-card {
-      background: var(--card-light);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-    .domain-item { margin-bottom: 12px; }
-    .domain-item:last-child { margin-bottom: 0; }
-    .domain-head { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
-    .bar-bg { height: 10px; background: #0f172a; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3b82f6, #22c55e); }
-
-    .comment-box {
-      background: rgba(34, 197, 94, 0.1);
-      border: 1px solid rgba(34, 197, 94, 0.3);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 18px;
-      font-size: 0.94rem;
-      line-height: 1.6;
-      color: #e2e8f0;
-    }
-    .disclaimer {
-      font-size: 0.8rem;
-      color: var(--muted);
-      background: #0f172a;
-      padding: 12px;
-      border-radius: 10px;
-      margin-bottom: 18px;
-      line-height: 1.5;
-    }
     .review-item {
-      background: var(--card-light);
+      background: #fffbeb;
+      border: 1px solid #fde68a;
       border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 10px;
-      border-left: 4px solid var(--danger);
-      font-size: 0.9rem;
+      padding: 12px;
     }
-    .hidden { display: none; }
+
+    .review-item .en {
+      font-weight: 900;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+
+    .review-item .tr {
+      color: #475569;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .review-item .meta {
+      font-size: 0.78rem;
+      color: #b45309;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .result-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .copy-toast {
+      text-align: center;
+      color: var(--green);
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-top: 8px;
+      min-height: 22px;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- START SCREEN -->
-    <div id="start-screen">
-      <div class="header-badge">🧠 TEST #3 • 8 YAŞ / 3. SINIF BİLİŞSEL DEĞERLENDİRME</div>
-      <h1>Alp Gürses — IQ & Akıl Yürütme Simülasyon Testi #3</h1>
-      <p>Yepyeni 20 soruyla 4 bilişsel alanı (Görsel Matris, Sayısal Akıl Yürütme, Uzamsal Zeka, Sözel Mantık & Bellek) yeniden ölçüyoruz!</p>
-      <div class="rules-box">
-        <ul>
-          <li>⏱️ <strong>Gerçek Süre Kuralı:</strong> Her sorunun zorluğuna göre 45 ile 75 saniye arası süresi vardır.</li>
-          <li>🚫 <strong>Geri Dönüş Yok:</strong> İşaretlediğin an veya süre dolduğunda sonraki soruya geçilir.</li>
-          <li>🤫 <strong>Tek Başına Çözüm:</strong> Yaklaşık IQ verisinin doğru çıkması için Alp soruları tek başına ve sessiz ortamda çözmelidir.</li>
-          <li>📊 <strong>Detaylı Rapor:</strong> Test sonunda sonuç ekranını paylaşarak gelişim grafiğimizi takip edeceğiz.</li>
-        </ul>
+    <div class="header-banner">
+      <div class="header-title">
+        <h1>Alp'in İngilizce Sınavı • Theme 3</h1>
+        <p>71 Kelimenin Tamamı • Yönlendirmeli Koç Sistemi</p>
       </div>
-      <button class="btn btn-gold" onclick="startQuiz()">🚀 Test #3'ü Başlat</button>
+      <div class="badge-champ">3. Sınıf Şampiyonu</div>
     </div>
 
-    <!-- QUIZ SCREEN -->
-    <div id="quiz-screen" class="hidden">
-      <div class="top-bar">
-        <span class="pill" id="q-counter">Soru 1 / 20</span>
-        <span class="pill" id="q-domain">Görsel Matris</span>
-        <span class="pill timer-pill" id="q-timer">⏱️ 60 sn</span>
+    <!-- START SCREEN -->
+    <div id="startScreen" class="card">
+      <div class="welcome-box">
+        <h2>Hazır mısın Şampiyon Alp?</h2>
+        <p>Theme 3 kitabındaki <strong>71 kelimenin tamamı</strong> bu sınavda seni bekliyor. Acele etmeden düşün, takılırsan ipuçlarını oku ve doğru cevabı kendin bul!</p>
+        <div class="info-pills">
+          <span class="pill">71 Benzersiz Kelime</span>
+          <span class="pill">5 Konu Kategorisi</span>
+          <span class="pill">Adım Adım Koç İpucu</span>
+          <span class="pill">Detaylı Karne &amp; Puan</span>
+        </div>
       </div>
-      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-      <div class="question-text" id="q-text"></div>
-      <div class="visual-box hidden" id="q-visual"></div>
-      <div class="options-grid" id="q-options"></div>
+
+      <div id="resumeBanner" class="resume-banner hidden">
+        <p id="resumeText">Yarım kalan bir sınavın var! Kaldığın yerden devam etmek ister misin?</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-yellow btn-small" style="flex:1;" onclick="resumeExam()">Kaldığım Yerden Devam Et</button>
+          <button class="btn btn-outline btn-small" onclick="clearSavedAndStay()">Kaydı Temizle</button>
+        </div>
+      </div>
+
+      <div class="rule-box">
+        <h3>Sınav Kurallarımız (Koç Sözü!)</h3>
+        <ul>
+          <li>Yanlış bir şık seçersen <strong>doğru cevabı asla direkt söylemem</strong>; seni doğru cevaba götürecek harika ipuçları veririm.</li>
+          <li>İlk denemede (tekte) bildiğin her soru sana <strong>tam puan</strong> kazandırır.</li>
+          <li>İpucuyla bulduğun sorulardan da çaba puanı alırsın ve sınav sonunda hangi kelimeleri tekrar etmen gerektiğini birlikte görürüz.</li>
+        </ul>
+      </div>
+
+      <div class="mode-grid">
+        <button id="modeShuffle" class="mode-btn selected" onclick="selectMode('shuffle')">
+          <strong>Karışık Sıra (Önerilen)</strong>
+          <span>71 kelime rastgele gelir, gerçek sınav gibi ölçer.</span>
+        </button>
+        <button id="modeCategory" class="mode-btn" onclick="selectMode('category')">
+          <strong>Konu Konu Sıralı</strong>
+          <span>Kıyafetler, Vücut, Duygular, Hava ve İfadeler sırayla gelir.</span>
+        </button>
+      </div>
+
+      <button class="btn btn-primary" onclick="startNewExam()">Sınava Başla (71 Soru)</button>
+    </div>
+
+    <!-- EXAM SCREEN -->
+    <div id="examScreen" class="card hidden">
+      <div class="top-meta">
+        <span id="catTag" class="cat-tag">Kategori</span>
+        <div class="stats-inline">
+          <span id="qCounter">Soru 1 / 71</span>
+          <span>•</span>
+          <span id="timerDisplay">00:00</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+
+      <div class="question-box">
+        <div id="qTypeLabel" class="q-type-label">İngilizce → Türkçe</div>
+        <div id="qText" class="q-text">Soru yükleniyor...</div>
+        <button id="speakBtn" class="speak-btn hidden" onclick="speakCurrentWord()">🔊 İngilizce Dinle</button>
+      </div>
+
+      <div id="optionsGrid" class="options-grid"></div>
+
+      <div id="coachBox" class="coach-box hidden"></div>
+
+      <div class="exam-footer">
+        <button class="btn btn-outline btn-small" onclick="returnToMenu()">Ana Menü (Kaydeder)</button>
+        <button id="nextBtn" class="btn btn-primary btn-small hidden" style="width:auto; min-width:170px;" onclick="nextQuestion()">Sonraki Soru →</button>
+      </div>
     </div>
 
     <!-- RESULT SCREEN -->
-    <div id="result-screen" class="hidden">
-      <div class="header-badge">🏆 TEST #3 TAMAMLANDI</div>
-      <div class="iq-hero">
-        <div style="font-size:0.9rem; color:#cbd5e1;">8 Yaş Normuna Göre Tahmini Bilişsel Seviye</div>
-        <div class="iq-score" id="res-iq">~125</div>
-        <div class="iq-band" id="res-band">Üstün / Yüksek Potansiyel</div>
-        <div style="font-size:0.85rem; color:#94a3b8;" id="res-percentile">Tahmini Dilim: En Üst %5</div>
+    <div id="resultScreen" class="card hidden">
+      <div class="result-hero">
+        <div class="score-circle">
+          <div id="finalScore" class="score-num">0</div>
+          <div class="score-label">100 Üzerinden</div>
+        </div>
+        <div id="rankBadge" class="rank-badge">Şampiyon!</div>
+        <h2 id="resultHeadline" style="color:var(--navy); font-size:1.35rem; margin-top:4px;">Tebrikler Alp!</h2>
       </div>
 
-      <div class="stats-row">
+      <div class="stat-grid">
         <div class="stat-card">
-          <div class="stat-val" id="res-correct">0 / 20</div>
-          <div class="stat-lbl">Doğru Sayısı</div>
+          <div id="statFirstTry" class="val" style="color:var(--green);">0</div>
+          <div class="lbl">Tekte Doğru</div>
         </div>
         <div class="stat-card">
-          <div class="stat-val" id="res-time">0 dk</div>
-          <div class="stat-lbl">Toplam Süre</div>
+          <div id="statOneHint" class="val" style="color:#d97706;">0</div>
+          <div class="lbl">1 İpucuyla</div>
         </div>
         <div class="stat-card">
-          <div class="stat-val" id="res-speed">0 sn</div>
-          <div class="stat-lbl">Soru Başına Hız</div>
+          <div id="statMultiHint" class="val" style="color:#ea580c;">0</div>
+          <div class="lbl">2+ İpucuyla</div>
+        </div>
+        <div class="stat-card">
+          <div id="statTime" class="val">00:00</div>
+          <div class="lbl">Toplam Süre</div>
         </div>
       </div>
 
-      <div class="domain-card">
-        <h2 style="margin-bottom:12px;">📈 Bilişsel Alan Profili</h2>
-        <div id="domain-bars"></div>
+      <div class="section-title">Konu Bazlı Başarı Karnesi</div>
+      <div id="categoryBars"></div>
+
+      <div class="section-title" style="margin-top:20px;">Koç Değerlendirmesi ve Detaylı Yorum</div>
+      <div id="coachComment" class="comment-box"></div>
+
+      <div id="reviewSection" class="hidden">
+        <div class="section-title">Tekrar Edilecek Kelimeler (<span id="reviewCount">0</span>)</div>
+        <div id="reviewList" class="review-list"></div>
       </div>
 
-      <div class="comment-box" id="res-comment"></div>
-
-      <div class="disclaimer">
-        ⚠️ <strong>Bilimsel Not:</strong> Bu skor, 8 yaş grubu için zorluk ağırlığı ve işlem hızına göre hesaplanan <em>yaklaşık bir simülasyon verisidir</em>. Klinik bir IQ tanısı yerine geçmez; kesin ölçüm yalnızca uzman psikolog eşliğinde (WISC-4 / ASİS gibi) yapılabilir.
+      <div class="result-actions">
+        <button id="retryWeakBtn" class="btn btn-yellow hidden" onclick="startWeakReview()">Zorlandığım Kelimelerle Tekrar Sınav Yap</button>
+        <button class="btn btn-primary" onclick="copyReport()">Detaylı Raporu Kopyala</button>
+        <button class="btn btn-outline" onclick="restartFullExam()">71 Kelimeyi Baştan Çöz</button>
       </div>
-
-      <div id="review-section" class="hidden">
-        <h2 style="margin-bottom:10px;">🔍 Hatalı / Süresi Dolan Soruların Çözümü</h2>
-        <div id="review-list"></div>
-      </div>
-
-      <button class="btn" style="margin-top:14px;" onclick="location.reload()">🔄 Testi Tekrar Çöz</button>
+      <div id="copyToast" class="copy-toast"></div>
     </div>
   </div>
 
-<script>
-// SVG Helpers
-function svgWrap(content, w=240, h=240) {
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${content}</svg>`;
-}
-function matrixGrid(cells) {
-  let out = `<rect x="2" y="2" width="236" height="236" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2"/>`;
-  for (let i = 1; i <= 2; i++) {
-    out += `<line x1="${i*80}" y1="2" x2="${i*80}" y2="238" stroke="#475569" stroke-width="2"/>`;
-    out += `<line x1="2" y1="${i*80}" x2="238" y2="${i*80}" stroke="#475569" stroke-width="2"/>`;
-  }
-  cells.forEach((c, idx) => {
-    const col = idx % 3, row = Math.floor(idx / 3);
-    out += `<g transform="translate(${col*80},${row*80})">${c}</g>`;
-  });
-  return svgWrap(out, 240, 240);
-}
-function qMarkCell() {
-  return `<rect x="8" y="8" width="64" height="64" rx="10" fill="rgba(250,204,21,0.12)" stroke="#facc15" stroke-dasharray="5,4" stroke-width="2"/>
-          <text x="40" y="52" text-anchor="middle" fill="#facc15" font-size="34" font-weight="900">?</text>`;
-}
-function optSvg(cellContent) {
-  return svgWrap(`<rect x="2" y="2" width="76" height="76" rx="10" fill="#0f172a" stroke="#475569" stroke-width="2"/>${cellContent}`, 80, 80);
-}
-function miniGridCell(filledArr, color="#38bdf8") {
-  // 0:TL, 1:TR, 2:BL, 3:BR
-  const boxes = [[16,16],[42,16],[16,42],[42,42]];
-  return boxes.map((b, i) =>
-    `<rect x="${b[0]}" y="${b[1]}" width="22" height="22" rx="4" fill="${filledArr.includes(i) ? color : '#1e293b'}" stroke="#475569" stroke-width="2"/>`
-  ).join('');
-}
-function symbolCell(sym, color) {
-  if (sym === 'diamond') return `<polygon points="40,14 64,40 40,66 16,40" fill="${color}"/>`;
-  if (sym === 'plus') return `<rect x="33" y="16" width="14" height="48" rx="3" fill="${color}"/><rect x="16" y="33" width="48" height="14" rx="3" fill="${color}"/>`;
-  if (sym === 'ring') return `<circle cx="40" cy="40" r="22" fill="none" stroke="${color}" stroke-width="10"/>`;
-  return '';
-}
-function clockHand(deg, color="#facc15") {
-  return `<circle cx="40" cy="40" r="26" fill="none" stroke="#475569" stroke-width="2.5"/>
-          <g transform="rotate(${deg} 40 40)">
-            <line x1="40" y1="40" x2="40" y2="18" stroke="${color}" stroke-width="6" stroke-linecap="round"/>
-          </g>
-          <circle cx="40" cy="40" r="5" fill="#f8fafc"/>`;
-}
-function ringDotsCell(rings, color, dots) {
-  let s = '';
-  if (rings >= 1) s += `<circle cx="40" cy="40" r="28" fill="none" stroke="${color}" stroke-width="3.5"/>`;
-  if (rings >= 2) s += `<circle cx="40" cy="40" r="20" fill="none" stroke="${color}" stroke-width="3.5"/>`;
-  if (rings >= 3) s += `<circle cx="40" cy="40" r="12" fill="none" stroke="${color}" stroke-width="3.5"/>`;
-  const dp = {
-    1: [[40,40]],
-    2: [[33,40],[47,40]],
-    3: [[40,34],[34,45],[46,45]]
-  }[dots];
-  s += dp.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#f8fafc"/>`).join('');
-  return s;
-}
-function lShape(deg, color="#38bdf8") {
-  return `<g transform="rotate(${deg} 40 40)">
-    <rect x="24" y="16" width="14" height="48" rx="3" fill="${color}"/>
-    <rect x="24" y="50" width="34" height="14" rx="3" fill="${color}"/>
-    <circle cx="31" cy="24" r="4" fill="#facc15"/>
-  </g>`;
-}
+  <script>
+    const STORAGE_KEY = "alp_theme3_english_exam_v1";
 
-const QUESTIONS = [
-  // --- GÖRSEL MATRİS (5 SORU) ---
-  {
-    domain: "Görsel Matris", diff: 1, time: 45,
-    text: "Her satırda boyalı kutu sayısı belirli bir kurala göre artıyor. Soru işareti (?) yerine hangisi gelmelidir?",
-    visual: matrixGrid([
-      miniGridCell([0],'#38bdf8'), miniGridCell([0,1],'#38bdf8'), miniGridCell([0,1,2],'#38bdf8'),
-      miniGridCell([0],'#facc15'), miniGridCell([0,1],'#facc15'), miniGridCell([0,1,2],'#facc15'),
-      miniGridCell([0],'#22c55e'), miniGridCell([0,1],'#22c55e'), qMarkCell()
-    ]),
-    visualOpts: true,
-    options: [
-      optSvg(miniGridCell([0,1,2],'#22c55e')),
-      optSvg(miniGridCell([0,1,2,3],'#22c55e')),
-      optSvg(miniGridCell([0,1,2],'#38bdf8')),
-      optSvg(miniGridCell([0,2],'#22c55e'))
-    ],
-    answer: 0,
-    explanation: "3. satır yeşil renkte ve 1 kutu -> 2 kutu -> 3 kutu şeklinde ilerliyor. Cevap: 3 yeşil kutu."
-  },
-  {
-    domain: "Görsel Matris", diff: 2, time: 55,
-    text: "Her satırda ve her sütunda 3 farklı şekil (baklava, artı, halka) ve 3 farklı renk (mavi, sarı, kırmızı) birer kez bulunuyor. (?) yerine hangisi gelmelidir?",
-    visual: matrixGrid([
-      symbolCell('diamond','#38bdf8'), symbolCell('plus','#facc15'), symbolCell('ring','#ef4444'),
-      symbolCell('ring','#facc15'), symbolCell('diamond','#ef4444'), symbolCell('plus','#38bdf8'),
-      symbolCell('plus','#ef4444'), symbolCell('ring','#38bdf8'), qMarkCell()
-    ]),
-    visualOpts: true,
-    options: [
-      optSvg(symbolCell('diamond','#ef4444')),
-      optSvg(symbolCell('diamond','#facc15')),
-      optSvg(symbolCell('plus','#facc15')),
-      optSvg(symbolCell('ring','#facc15'))
-    ],
-    answer: 1,
-    explanation: "Son satırda artı ve halka var, eksik şekil baklava. Kırmızı ve mavi var, eksik renk sarı. Cevap: Sarı Baklava."
-  },
-  {
-    domain: "Görsel Matris", diff: 2, time: 55,
-    text: "Saat ibresi her adımda SAAT YÖNÜNÜN TERSİNE (sola doğru) çeyrek tur (90°) dönüyor. (?) yerine hangisi gelmelidir?",
-    visual: matrixGrid([
-      clockHand(0), clockHand(270), clockHand(180),
-      clockHand(270), clockHand(180), clockHand(90),
-      clockHand(180), clockHand(90), qMarkCell()
-    ]),
-    visualOpts: true,
-    options: [optSvg(clockHand(180)), optSvg(clockHand(270)), optSvg(clockHand(0)), optSvg(clockHand(90))],
-    answer: 2,
-    explanation: "Son satırda ibre Aşağı (180°) -> Sağa (90°) -> saat yönünün tersine bir çeyrek tur daha dönünce Yukarı (0°) bakar."
-  },
-  {
-    domain: "Görsel Matris", diff: 3, time: 65,
-    text: "Her satırda ilk iki kutudaki boyalı kareler birleşerek üçüncü kutuyu oluşturuyor. (?) yerine hangisi gelmelidir?",
-    visual: matrixGrid([
-      miniGridCell([0],'#38bdf8'), miniGridCell([1],'#38bdf8'), miniGridCell([0,1],'#38bdf8'),
-      miniGridCell([2],'#facc15'), miniGridCell([3],'#facc15'), miniGridCell([2,3],'#facc15'),
-      miniGridCell([0,3],'#22c55e'), miniGridCell([1],'#22c55e'), qMarkCell()
-    ]),
-    visualOpts: true,
-    options: [
-      optSvg(miniGridCell([0,1,2],'#22c55e')),
-      optSvg(miniGridCell([0,1,2,3],'#22c55e')),
-      optSvg(miniGridCell([1,2,3],'#22c55e')),
-      optSvg(miniGridCell([0,1,3],'#22c55e'))
-    ],
-    answer: 3,
-    explanation: "Son satırda (Sol Üst + Sağ Alt) ile (Sağ Üst) birleşince sadece Sol Alt boş kalır; diğer 3 kare yeşil olur."
-  },
-  {
-    domain: "Görsel Matris", diff: 4, time: 70,
-    text: "Halka sayısı, halka rengi ve ortadaki beyaz nokta sayısı ayrı kurallara göre değişiyor. (?) yerine hangisi gelmelidir?",
-    visual: matrixGrid([
-      ringDotsCell(1,'#38bdf8',1), ringDotsCell(1,'#facc15',2), ringDotsCell(1,'#22c55e',3),
-      ringDotsCell(2,'#38bdf8',1), ringDotsCell(2,'#facc15',2), ringDotsCell(2,'#22c55e',3),
-      ringDotsCell(3,'#38bdf8',1), ringDotsCell(3,'#facc15',2), qMarkCell()
-    ]),
-    visualOpts: true,
-    options: [
-      optSvg(ringDotsCell(3,'#22c55e',3)),
-      optSvg(ringDotsCell(2,'#22c55e',3)),
-      optSvg(ringDotsCell(3,'#facc15',3)),
-      optSvg(ringDotsCell(3,'#22c55e',2))
-    ],
-    answer: 0,
-    explanation: "3. satırda 3 iç içe halka var; 3. sütunda renk yeşil ve ortadaki beyaz nokta sayısı 3 olmalıdır."
-  },
+    const CATEGORIES = [
+      "Kıyafet ve Aksesuarlar",
+      "Dış Görünüş ve Vücut",
+      "Duygular, Özellikler ve Eylemler",
+      "Hava Durumu",
+      "Günlük İfadeler ve Bağlaçlar"
+    ];
 
-  // --- SAYISAL AKIL YÜRÜTME (5 SORU) ---
-  {
-    domain: "Sayısal Akıl Yürütme", diff: 1, time: 45,
-    text: "Sayı dizisindeki kuralı bul:  6 — 12 — 18 — 24 — 30 — ?",
-    options: ["34", "36", "38", "42"],
-    answer: 1,
-    explanation: "Sayılar altışar altışar artıyor: 30 + 6 = 36."
-  },
-  {
-    domain: "Sayısal Akıl Yürütme", diff: 2, time: 50,
-    text: "Sayı dizisindeki kuralı bul:  160 — 80 — 40 — 20 — 10 — ?",
-    options: ["2", "4", "5", "8"],
-    answer: 2,
-    explanation: "Her sayı kendisinden öncekinin yarısıdır (÷2): 10 ÷ 2 = 5."
-  },
-  {
-    domain: "Sayısal Akıl Yürütme", diff: 3, time: 60,
-    text: "Bir artıp bir azalan bu dizide soru işareti yerine ne gelmelidir?  10 — 15 — 13 — 18 — 16 — 21 — ?",
-    options: ["19", "20", "23", "26"],
-    answer: 0,
-    explanation: "Kural sırasıyla +5, -2 şeklinde gidiyor. 21 - 2 = 19."
-  },
-  {
-    domain: "Sayısal Akıl Yürütme", diff: 3, time: 60,
-    text: "Hızlı büyüyen bu dizide kuralı keşfet:  1 — 3 — 7 — 15 — 31 — ?",
-    options: ["47", "55", "61", "63"],
-    answer: 3,
-    explanation: "Her sayı öncekinin 2 katının 1 fazlası (veya artışlar +2, +4, +8, +16, +32): 31 + 32 = 63."
-  },
-  {
-    domain: "Sayısal Akıl Yürütme", diff: 4, time: 70,
-    text: "İç içe geçmiş iki kural var! Soru işareti yerine hangisi gelmelidir?  3 — 40 — 6 — 35 — 9 — 30 — 12 — ?",
-    options: ["15", "20", "25", "28"],
-    answer: 2,
-    explanation: "1., 3., 5., 7. sayılar +3 artıyor (3, 6, 9, 12). 2., 4., 6., 8. sayılar -5 azalıyor (40, 35, 30, 25)."
-  },
+    // Theme 3 - 71 kelimenin tamamı
+    const QUESTIONS = [
+      // 1. KIYAFET VE AKSESUARLAR (17)
+      {
+        id: 1, cat: "Kıyafet ve Aksesuarlar", word: "bag", tr: "çanta", type: "en2tr",
+        q: "<span class='highlight-word'>bag</span> kelimesi Türkçede ne anlama gelir?",
+        options: ["çanta", "ayakkabı", "etek", "kolye"], answer: "çanta",
+        hint1: "Okula giderken kitaplarını, defterlerini ve kalem kutunu bunun içine koyup taşırsın.",
+        hint2: "Sırtımıza astığımız veya elimizde taşıdığımız eşya! 'School ...' derken de kullanırız."
+      },
+      {
+        id: 2, cat: "Kıyafet ve Aksesuarlar", word: "boots", tr: "bot", type: "tr2en",
+        q: "Yağmurlu veya karlı havalarda giydiğimiz <span class='highlight-word'>bot</span> İngilizcede nasıl yazılır?",
+        options: ["boots", "skirt", "scarf", "dress"], answer: "boots",
+        hint1: "Türkçedeki söylenişine çok benziyor! İki tane 'o' harfi yan yana geliyor.",
+        hint2: "'b' harfiyle başlıyor ve ayaklarımızı soğuktan koruyan kalın ayakkabıyı anlatıyor."
+      },
+      {
+        id: 3, cat: "Kıyafet ve Aksesuarlar", word: "coat", tr: "palto, mont", type: "en2tr",
+        q: "<span class='highlight-word'>coat</span> kelimesinin Türkçe karşılığı hangisidir?",
+        options: ["palto, mont", "çorap", "küpe", "güneş gözlüğü"], answer: "palto, mont",
+        hint1: "Kışın dışarı çıkarken üşümemek için en üstümüze bunu giyeriz.",
+        hint2: "Kalın bir kışlık dış giyim eşyası; kaban gibi düşün!"
+      },
+      {
+        id: 4, cat: "Kıyafet ve Aksesuarlar", word: "dress", tr: "elbise", type: "en2tr",
+        q: "<span class='highlight-word'>dress</span> kelimesi ne demektir?",
+        options: ["elbise", "kot pantolon", "atkı", "gardırop"], answer: "elbise",
+        hint1: "Tek parça bir kıyafettir; genellikle kızların veya kadınların bayramda ya da yazın giydiği bir giysi.",
+        hint2: "Üstü ve eteği birleşik tek parça kıyafet hangisi?"
+      },
+      {
+        id: 5, cat: "Kıyafet ve Aksesuarlar", word: "earring", tr: "küpe", type: "fill",
+        q: "Kulaklara takılan süslü aksesuara İngilizcede ne denir? (İpucu: 'ear' = kulak)",
+        options: ["earring", "necklace", "sunglasses", "uniform"], answer: "earring",
+        hint1: "Kelimenin içinde İngilizce 'kulak' (ear) ve 'halka/yüzük' (ring) kelimeleri birleşmiş!",
+        hint2: "Kulağa takılan halka gibi düşün: 'ear' + 'ring' hangi şıkta?"
+      },
+      {
+        id: 6, cat: "Kıyafet ve Aksesuarlar", word: "jacket", tr: "ceket", type: "tr2en",
+        q: "<span class='highlight-word'>ceket</span> kelimesinin İngilizcesi hangisidir?",
+        options: ["jacket", "jumper", "jeans", "wardrobe"], answer: "jacket",
+        hint1: "Türkçedeki okunuşuna çok yakın ama 'j' harfiyle başlıyor!",
+        hint2: "Okunuşu 'cekit' gibidir. Hangi şık 'j' ile başlayıp 't' ile bitiyor?"
+      },
+      {
+        id: 7, cat: "Kıyafet ve Aksesuarlar", word: "jeans", tr: "kot pantolon", type: "en2tr",
+        q: "<span class='highlight-word'>jeans</span> ne anlama gelir?",
+        options: ["kot pantolon", "üniforma", "elbise", "ayakkabı"], answer: "kot pantolon",
+        hint1: "Genellikle mavi renkli, dayanıklı kumaştan yapılan bir pantolon çeşidi.",
+        hint2: "Mağazalarda bazen Türkçede bile 'cin pantolon' diye duyabilirsin!"
+      },
+      {
+        id: 8, cat: "Kıyafet ve Aksesuarlar", word: "jumper", tr: "kazak", type: "en2tr",
+        q: "<span class='highlight-word'>jumper</span> kelimesi Türkçede ne demektir?",
+        options: ["kazak", "etek", "çanta", "bot"], answer: "kazak",
+        hint1: "Sonbahar ve kışın tişörtün üstüne giydiğimiz, bizi sıcak tutan uzun kollu yünlü kıyafet.",
+        hint2: "Üstümüze giydiğimiz sıcak tutan bir giysi; etek, çanta ve bot değil!"
+      },
+      {
+        id: 9, cat: "Kıyafet ve Aksesuarlar", word: "necklace", tr: "kolye", type: "en2tr",
+        q: "<span class='highlight-word'>necklace</span> kelimesinin anlamı nedir?",
+        options: ["kolye", "küpe", "çorap", "ceket"], answer: "kolye",
+        hint1: "Kelimenin başındaki 'neck' sözcüğü İngilizcede 'boyun' demektir.",
+        hint2: "Boyna takılan süslü takı hangisidir?"
+      },
+      {
+        id: 10, cat: "Kıyafet ve Aksesuarlar", word: "scarf", tr: "atkı", type: "fill",
+        q: "Hava çok soğuk! Boynum üşümesin diye <span class='highlight-word'>___</span> taktım. Boşluğa hangi kelime gelir?",
+        options: ["scarf", "shoe", "skirt", "bag"], answer: "scarf",
+        hint1: "Boğazımızı rüzgardan ve soğuktan korumak için boynumuza doladığımız uzun kumaş.",
+        hint2: "'sc' harfleriyle başlıyor ve sonunda 'f' harfi var."
+      },
+      {
+        id: 11, cat: "Kıyafet ve Aksesuarlar", word: "shoe", tr: "ayakkabı", type: "en2tr",
+        q: "<span class='highlight-word'>shoe</span> kelimesi ne anlama gelir?",
+        options: ["ayakkabı", "atkı", "kazak", "gardırop"], answer: "ayakkabı",
+        hint1: "Dışarı çıkarken ayağımıza giydiğimiz şey. Çift olunca sonuna 's' gelir (shoes).",
+        hint2: "Futbol oynarken krampon giyeriz, günlük hayatta ise bunu ayağımıza giyeriz!"
+      },
+      {
+        id: 12, cat: "Kıyafet ve Aksesuarlar", word: "skirt", tr: "etek", type: "tr2en",
+        q: "<span class='highlight-word'>etek</span> kelimesinin İngilizcesi hangisidir?",
+        options: ["skirt", "sock", "coat", "earring"], answer: "skirt",
+        hint1: "'s' harfiyle başlar ve 't' harfiyle biter. 'shirt' (gömlek) kelimesine çok benzer ama içinde 'k' var!",
+        hint2: "Beli saran bir kıyafettir; 'sock' çorap demek olduğuna göre 's' ile başlayan diğer şık hangisi?"
+      },
+      {
+        id: 13, cat: "Kıyafet ve Aksesuarlar", word: "sock", tr: "çorap", type: "en2tr",
+        q: "<span class='highlight-word'>sock</span> kelimesi Türkçede ne demektir?",
+        options: ["çorap", "palto, mont", "kolye", "kot pantolon"], answer: "çorap",
+        hint1: "Ayakkabıyı giymeden hemen önce ayağımıza bunu giyeriz.",
+        hint2: "Ayak parmaklarımızı sıcak tutan, kramponun içine giydiğimiz yumuşak giysi!"
+      },
+      {
+        id: 14, cat: "Kıyafet ve Aksesuarlar", word: "sunglasses", tr: "güneş gözlüğü", type: "fill",
+        q: "Yazın güneş çok parlıyor! Gözlerimi korumak için <span class='highlight-word'>___</span> takıyorum.",
+        options: ["sunglasses", "boots", "jumper", "scarf"], answer: "sunglasses",
+        hint1: "Kelimenin başında 'sun' (güneş) ve devamında 'glasses' (gözlük) var!",
+        hint2: "İki kelimenin birleşimi: güneş + gözlük. Şıklara dikkatlice bak!"
+      },
+      {
+        id: 15, cat: "Kıyafet ve Aksesuarlar", word: "sweatshirt", tr: "uzun kollu pamuklu kazak", type: "en2tr",
+        q: "<span class='highlight-word'>sweatshirt</span> kelimesinin kitaptaki anlamı hangisidir?",
+        options: ["uzun kollu pamuklu kazak", "etek", "çanta", "güneş gözlüğü"], answer: "uzun kollu pamuklu kazak",
+        hint1: "Spor yaparken veya serin günlerde giydiğimiz rahat, yumuşak pamuklu üst kıyafet.",
+        hint2: "Günlük hayatta Türkçede bile 'svitşört' diye kullandığımız rahat üst giysi!"
+      },
+      {
+        id: 16, cat: "Kıyafet ve Aksesuarlar", word: "uniform", tr: "üniforma", type: "en2tr",
+        q: "<span class='highlight-word'>uniform</span> ne anlama gelir?",
+        options: ["üniforma", "elbise", "ayakkabı", "atkı"], answer: "üniforma",
+        hint1: "Okula giderken bütün öğrencilerin giydiği aynı tip kıyafet; polislerin veya askerlerin de vardır.",
+        hint2: "Yazılışı da okunuşu da Türkçedeki kelimenin neredeyse aynısı!"
+      },
+      {
+        id: 17, cat: "Kıyafet ve Aksesuarlar", word: "wardrobe", tr: "gardırop", type: "tr2en",
+        q: "Kıyafetlerimizi astığımız <span class='highlight-word'>gardırop</span> İngilizcede hangisidir?",
+        options: ["wardrobe", "necklace", "dress", "jeans"], answer: "wardrobe",
+        hint1: "Odamızdaki büyük elbise dolabı! Türkçedeki 'gardırop' kelimesiyle çok benzer harfler taşır.",
+        hint2: "'w' harfiyle başlar ve sonu '-robe' diye biter."
+      },
 
-  // --- UZAMSAL ZEKA & DÖNDÜRME (5 SORU) ---
-  {
-    domain: "Uzamsal Zeka", diff: 1, time: 45,
-    text: "Yukarıdaki L şekli yarım tur (180°) döndürülürse nasıl görünür? (Sarı noktanın yerine dikkat et!)",
-    visual: optSvg(lShape(0)),
-    visualOpts: true,
-    options: [optSvg(lShape(90)), optSvg(lShape(180)), optSvg(lShape(270)), optSvg(lShape(0))],
-    answer: 1,
-    explanation: "180° (yarım tur) döndüğünde şekil tamamen baş aşağı olur; sarı nokta sağ alt köşeye geçer."
-  },
-  {
-    domain: "Uzamsal Zeka", diff: 2, time: 55,
-    text: "Aşağıdaki evin sağındaki dikey aynada oluşan yansıması hangisidir?",
-    visual: svgWrap(`
-      <rect x="20" y="20" width="80" height="80" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
-      <rect x="35" y="55" width="46" height="35" fill="#3b82f6"/>
-      <polygon points="30,55 58,32 86,55" fill="#ef4444"/>
-      <rect x="38" y="34" width="8" height="16" fill="#facc15"/>
-      <line x1="120" y1="15" x2="120" y2="105" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6,4"/>
-      <text x="160" y="68" fill="#94a3b8" font-size="22" font-weight="800">AYNA</text>
-    `, 220, 120),
-    visualOpts: true,
-    options: [
-      optSvg(`<rect x="20" y="38" width="40" height="28" fill="#3b82f6"/><polygon points="15,38 40,18 65,38" fill="#ef4444"/><rect x="22" y="20" width="7" height="14" fill="#facc15"/>`),
-      optSvg(`<rect x="20" y="38" width="40" height="28" fill="#3b82f6"/><polygon points="15,38 40,18 65,38" fill="#ef4444"/><rect x="51" y="20" width="7" height="14" fill="#facc15"/>`),
-      optSvg(`<rect x="20" y="14" width="40" height="28" fill="#3b82f6"/><polygon points="15,42 40,62 65,42" fill="#ef4444"/><rect x="51" y="46" width="7" height="14" fill="#facc15"/>`),
-      optSvg(`<rect x="20" y="38" width="40" height="28" fill="#3b82f6"/><polygon points="15,38 40,18 65,38" fill="#ef4444"/><rect x="36" y="14" width="7" height="14" fill="#facc15"/>`)
-    ],
-    answer: 1,
-    explanation: "Dikey aynada sağ ve sol yer değiştirir. Sol tarafta duran sarı baca, yansımada sağ tarafa geçer."
-  },
-  {
-    domain: "Uzamsal Zeka", diff: 3, time: 60,
-    text: "Kare kağıt tam ortadan ikiye katlanıyor ve kat yerinden biraz uzağa tek bir yuvarlak delik açılıyor. Kağıt açıldığında nasıl görünür?",
-    visual: svgWrap(`
-      <rect x="65" y="15" width="70" height="90" fill="#3b82f6" stroke="#93c5fd" stroke-width="2"/>
-      <line x1="65" y1="15" x2="65" y2="105" stroke="#facc15" stroke-width="3" stroke-dasharray="5,4"/>
-      <circle cx="105" cy="60" r="10" fill="#0f172a"/>
-      <text x="100" y="118" text-anchor="middle" fill="#94a3b8" font-size="11">Sarı çizgi kat yeri</text>
-    `, 200, 125),
-    visualOpts: true,
-    options: [
-      optSvg(`<rect x="14" y="14" width="52" height="52" fill="#3b82f6"/><circle cx="40" cy="40" r="8" fill="#0f172a"/>`),
-      optSvg(`<rect x="14" y="14" width="52" height="52" fill="#3b82f6"/><circle cx="40" cy="26" r="6.5" fill="#0f172a"/><circle cx="40" cy="54" r="6.5" fill="#0f172a"/>`),
-      optSvg(`<rect x="14" y="14" width="52" height="52" fill="#3b82f6"/><circle cx="26" cy="40" r="6.5" fill="#0f172a"/><circle cx="54" cy="40" r="6.5" fill="#0f172a"/>`),
-      optSvg(`<rect x="14" y="14" width="52" height="52" fill="#3b82f6"/><circle cx="26" cy="26" r="6" fill="#0f172a"/><circle cx="54" cy="54" r="6" fill="#0f172a"/>`)
-    ],
-    answer: 2,
-    explanation: "İkiye katlı kağıdın iki katı birden delindiği için açıldığında solda ve sağda yan yana simetrik 2 delik oluşur."
-  },
-  {
-    domain: "Uzamsal Zeka", diff: 3, time: 60,
-    text: "Eş küplerle 3 katlı bir piramit yapılıyor: En alt katta 3×3 (9 küp), orta katta 2×2 (4 küp), en üst katta ise 1 küp var. Bu piramitte toplam kaç küp kullanılmıştır?",
-    options: ["12 küp", "13 küp", "14 küp", "16 küp"],
-    answer: 2,
-    explanation: "Katları toplarsak: 9 + 4 + 1 = 14 küp eder."
-  },
-  {
-    domain: "Uzamsal Zeka", diff: 4, time: 70,
-    text: "Bir robot yüzü BATI'ya dönük duruyor. Sırasıyla: 1) Sağa dön (90°)  2) Sağa dön (90°)  3) Geriye dön (180°)  4) Sağa dön (90°). Robot şimdi hangi yöne bakıyor?",
-    options: ["Kuzey", "Güney", "Doğu", "Batı"],
-    answer: 0,
-    explanation: "Batı -> Sağa (Kuzey) -> Sağa (Doğu) -> Geriye 180° (Batı) -> Sağa 90° (Kuzey)."
-  },
+      // 2. DIŞ GÖRÜNÜŞ VE VÜCUT (22)
+      {
+        id: 18, cat: "Dış Görünüş ve Vücut", word: "back", tr: "arka, sırt", type: "en2tr",
+        q: "<span class='highlight-word'>back</span> kelimesi Türkçede ne demektir?",
+        options: ["arka, sırt", "çene", "ayak", "diş"], answer: "arka, sırt",
+        hint1: "Okul çantamızı vücudumuzun bu kısmına takarız; ayrıca 'ön' kelimesinin zıt anlamlısıdır.",
+        hint2: "Futbolda 'defans/bek' kelimesi de buradan gelir; geride, arkada duran!"
+      },
+      {
+        id: 19, cat: "Dış Görünüş ve Vücut", word: "beautiful", tr: "güzel", type: "en2tr",
+        q: "<span class='highlight-word'>beautiful</span> kelimesi ne anlama gelir?",
+        options: ["güzel", "çirkin", "şişman", "yaşlı"], answer: "güzel",
+        hint1: "Bir çiçeği, manzarayı ya da çok beğendiğimiz bir şeyi överken bu kelimeyi kullanırız.",
+        hint2: "'çirkin' (ugly) kelimesinin tam zıttı! Olumlu ve harika bir özellik."
+      },
+      {
+        id: 20, cat: "Dış Görünüş ve Vücut", word: "blonde", tr: "sarışın", type: "fill",
+        q: "Saçları altın sarısı renkte olan bir kişiyi anlatırken <span class='highlight-word'>___</span> kelimesini kullanırız.",
+        options: ["blonde", "curly", "straight", "old"], answer: "blonde",
+        hint1: "Saç şeklini (kıvırcık/düz) değil, sarı saç rengini anlatan kelimeyi arıyoruz!",
+        hint2: "'b' harfiyle başlıyor; sarı saçlı insanlara ne denir?"
+      },
+      {
+        id: 21, cat: "Dış Görünüş ve Vücut", word: "chin", tr: "çene", type: "en2tr",
+        q: "<span class='highlight-word'>chin</span> yüzümüzün hangi bölümüdür?",
+        options: ["çene", "kaş", "kirpik", "sırt"], answer: "çene",
+        hint1: "Ağzımızın hemen altında bulunan yüz bölümümüz.",
+        hint2: "Yüzümüzün en alt ucu; yemek yerken aşağı yukarı hareket eden kısım!"
+      },
+      {
+        id: 22, cat: "Dış Görünüş ve Vücut", word: "curly", tr: "kıvırcık", type: "tr2en",
+        q: "Bukle bukle, <span class='highlight-word'>kıvırcık</span> saç demek için hangi İngilizce kelimeyi kullanırız?",
+        options: ["curly", "straight", "strong", "young"], answer: "curly",
+        hint1: "'straight' düz demekti; biz dalgalı, kıvrımlı saç kelimesini arıyoruz.",
+        hint2: "'c' harfiyle başlar ve 'körli' gibi okunur."
+      },
+      {
+        id: 23, cat: "Dış Görünüş ve Vücut", word: "eyebrow(s)", tr: "kaş(lar)", type: "en2tr",
+        q: "<span class='highlight-word'>eyebrow(s)</span> kelimesi Türkçede ne demektir?",
+        options: ["kaş(lar)", "kirpik(ler)", "dişler", "ayaklar"], answer: "kaş(lar)",
+        hint1: "İçinde 'eye' (göz) var! Gözümüzün tam üstünde, alnımızın altında bulunan kıl şeridi.",
+        hint2: "Şaşırdığımızda bunları yukarı kaldırırız! Göz kapağının ucundaki kirpik değil, gözün üstündeki."
+      },
+      {
+        id: 24, cat: "Dış Görünüş ve Vücut", word: "eyelash(es)", tr: "kirpik(ler)", type: "en2tr",
+        q: "<span class='highlight-word'>eyelash(es)</span> kelimesi ne anlama gelir?",
+        options: ["kirpik(ler)", "kaş(lar)", "çene", "sırt"], answer: "kirpik(ler)",
+        hint1: "Yine 'eye' (göz) ile başlıyor! Gözümüzü kırptığımızda toz girmesini engelleyen ince tüyler.",
+        hint2: "'eyebrow' kaş demekti; göz kapaklarımızın ucunda bulunan hangisi?"
+      },
+      {
+        id: 25, cat: "Dış Görünüş ve Vücut", word: "fat", tr: "şişman", type: "en2tr",
+        q: "<span class='highlight-word'>fat</span> kelimesinin Türkçe anlamı nedir?",
+        options: ["şişman", "genç", "yakışıklı", "güçlü"], answer: "şişman",
+        hint1: "Kilolu, iri yapılı olmayı anlatan 3 harfli kısa bir İngilizce kelime.",
+        hint2: "İnce ve zayıf olmanın zıttı olan kelime hangisi?"
+      },
+      {
+        id: 26, cat: "Dış Görünüş ve Vücut", word: "feet", tr: "ayaklar", type: "en2tr",
+        q: "Dikkat! <span class='highlight-word'>feet</span> kelimesi tekil mi çoğul mu? Anlamı hangisi?",
+        options: ["ayaklar", "ayak", "dişler", "diş"], answer: "ayaklar",
+        hint1: "'foot' tek bir ayak demektir. İçindeki 'oo' harfleri 'ee' olunca çoğul hale gelir!",
+        hint2: "İki ayağımızdan birden bahsederken (çoğul olarak) hangisini seçmeliyiz?"
+      },
+      {
+        id: 27, cat: "Dış Görünüş ve Vücut", word: "foot", tr: "ayak", type: "tr2en",
+        q: "Tek bir <span class='highlight-word'>ayak</span> demek için hangi kelimeyi kullanırız?",
+        options: ["foot", "feet", "tooth", "teeth"], answer: "foot",
+        hint1: "'Football' (futbol) kelimesinin ilk yarısını düşün! Topla ayağımızla oynarız.",
+        hint2: "Tekil olanı arıyoruz! İçinde iki tane 'o' harfi olan şık hangisi?"
+      },
+      {
+        id: 28, cat: "Dış Görünüş ve Vücut", word: "handsome", tr: "yakışıklı", type: "en2tr",
+        q: "<span class='highlight-word'>handsome</span> kelimesi Türkçede ne demektir?",
+        options: ["yakışıklı", "zayıf", "yaşlı, eski", "çirkin"], answer: "yakışıklı",
+        hint1: "Genellikle erkekler için kullanılan, çok hoş ve bakımlı görünmeyi anlatan övgü kelimesi.",
+        hint2: "Güzel ve şık giyinmiş bir erkek çocuğa veya babana söyleyeceğin övgü sözü!"
+      },
+      {
+        id: 29, cat: "Dış Görünüş ve Vücut", word: "little", tr: "küçük, az", type: "en2tr",
+        q: "<span class='highlight-word'>little</span> kelimesinin anlamı hangisidir?",
+        options: ["küçük, az", "güçlü", "kıvırcık", "sarışın"], answer: "küçük, az",
+        hint1: "'Big' (büyük) kelimesinin zıttı gibi düşünebilirsin; minik bir kedi yavrusu için kullanılır.",
+        hint2: "'A ... sister' (küçük kız kardeş) veya 'a ... water' (az su) derken bu kelimeyi kullanırız."
+      },
+      {
+        id: 30, cat: "Dış Görünüş ve Vücut", word: "look like", tr: "-e benzemek, gibi görünmek", type: "en2tr",
+        q: "<span class='highlight-word'>look like</span> ifadesi Türkçede ne anlama gelir?",
+        options: ["-e benzemek, gibi görünmek", "dokunmak", "sevmek", "nefret etmek"], answer: "-e benzemek, gibi görünmek",
+        hint1: "'look' bakmak/görünmek demek. Birinin babasına veya annesine benzediğini söylerken kullanılır.",
+        hint2: "'You ... your father!' (Babana benziyorsun!) cümlesini düşün!"
+      },
+      {
+        id: 31, cat: "Dış Görünüş ve Vücut", word: "old", tr: "yaşlı, eski", type: "tr2en",
+        q: "<span class='highlight-word'>yaşlı, eski</span> anlamına gelen İngilizce kelime hangisidir?",
+        options: ["old", "young", "little", "ugly"], answer: "old",
+        hint1: "'How ... are you?' (Kaç yaşındasın?) sorusunda da geçen 3 harfli çok tanıdık bir kelime!",
+        hint2: "'young' (genç) kelimesinin tam zıttı; 'o' harfiyle başlıyor."
+      },
+      {
+        id: 32, cat: "Dış Görünüş ve Vücut", word: "pretty", tr: "tatlı, güzel", type: "en2tr",
+        q: "<span class='highlight-word'>pretty</span> kelimesinin kitaptaki karşılığı nedir?",
+        options: ["tatlı, güzel", "şişman", "zayıf", "düz"], answer: "tatlı, güzel",
+        hint1: "Sevimli, hoş ve tatlı bir görünüşü anlatan olumlu bir sıfat.",
+        hint2: "Şıklardaki diğer üç seçenek (şişman, zayıf, düz) bu anlama gelmiyor. Çok olumlu bir söz!"
+      },
+      {
+        id: 33, cat: "Dış Görünüş ve Vücut", word: "straight", tr: "düz", type: "en2tr",
+        q: "<span class='highlight-word'>straight</span> kelimesi (örneğin saç için) ne demektir?",
+        options: ["düz", "kıvırcık", "sarışın", "genç"], answer: "düz",
+        hint1: "'curly' (kıvırcık) kelimesinin tam zıttı! Hiç kıvrımı olmayan saç şekli.",
+        hint2: "Ayrıca yön tarif ederken 'dosdoğru, dümdüz git' anlamında da kullanılır."
+      },
+      {
+        id: 34, cat: "Dış Görünüş ve Vücut", word: "strong", tr: "güçlü", type: "fill",
+        q: "Süper kahramanlar çok ağır kayaları bile kaldırabilir çünkü onlar çok <span class='highlight-word'>___</span>!",
+        options: ["strong", "weak", "old", "little"], answer: "strong",
+        hint1: "Kuvvetli, kaslı ve dayanıklı olmayı anlatan kelime! Omuz omuza mücadelede devrilmeyen bir stoper gibi düşün!",
+        hint2: "'weak' (zayıf) kelimesinin tam zıttı; 'st' harfleriyle başlıyor."
+      },
+      {
+        id: 35, cat: "Dış Görünüş ve Vücut", word: "teeth", tr: "dişler", type: "en2tr",
+        q: "Dikkat! <span class='highlight-word'>teeth</span> kelimesi Türkçede ne demektir?",
+        options: ["dişler", "diş", "ayaklar", "ayak"], answer: "dişler",
+        hint1: "Sabah ve akşam fırçaladığımız beyaz kemikler! İçinde iki tane 'e' harfi olduğuna dikkat et.",
+        hint2: "Tıpkı 'foot → feet' gibi, 'ee' harfleri olunca çoğul (birden fazla) olur!"
+      },
+      {
+        id: 36, cat: "Dış Görünüş ve Vücut", word: "tooth", tr: "diş", type: "tr2en",
+        q: "Tek bir <span class='highlight-word'>diş</span> demek için hangi kelimeyi seçmeliyiz?",
+        options: ["tooth", "teeth", "foot", "chin"], answer: "tooth",
+        hint1: "'teeth' dişler (çoğul) demekti. Tek bir tanesini söylerken ortasında 'oo' harfleri olur!",
+        hint2: "'t' harfiyle başlar ve ortasında iki tane 'o' vardır."
+      },
+      {
+        id: 37, cat: "Dış Görünüş ve Vücut", word: "ugly", tr: "çirkin", type: "en2tr",
+        q: "<span class='highlight-word'>ugly</span> kelimesinin anlamı nedir?",
+        options: ["çirkin", "yakışıklı", "güçlü", "genç"], answer: "çirkin",
+        hint1: "'Çirkin Ördek Yavrusu' masalının İngilizcesi 'The ... Duckling' olarak geçer.",
+        hint2: "'beautiful' (güzel) kelimesinin tam zıt anlamlısıdır."
+      },
+      {
+        id: 38, cat: "Dış Görünüş ve Vücut", word: "weak", tr: "zayıf", type: "en2tr",
+        q: "<span class='highlight-word'>weak</span> kelimesi Türkçede ne anlama gelir?",
+        options: ["zayıf", "güçlü", "arka, sırt", "kıvırcık"], answer: "zayıf",
+        hint1: "Gücü azalmış, çelimsiz veya güçsüz olmayı anlatır.",
+        hint2: "'strong' (güçlü) kelimesinin tam zıt anlamlısıdır!"
+      },
+      {
+        id: 39, cat: "Dış Görünüş ve Vücut", word: "young", tr: "genç", type: "tr2en",
+        q: "<span class='highlight-word'>genç</span> kelimesinin İngilizcesi hangisidir?",
+        options: ["young", "old", "fat", "blonde"], answer: "young",
+        hint1: "'old' (yaşlı) kelimesinin tam zıt anlamlısını arıyoruz!",
+        hint2: "'y' harfiyle başlar ve 'yang' gibi okunur."
+      },
 
-  // --- SÖZEL MANTIK & ÇALIŞMA BELLEĞİ (5 SORU) ---
-  {
-    domain: "Sözel Mantık & Bellek", diff: 1, time: 45,
-    text: "Sözcükler arasındaki ilişkiyi bul:  Kuş : Uçmak  ::  Balık : ?",
-    options: ["Deniz", "Yüzmek", "Solungaç", "Zıplamak"],
-    answer: 1,
-    explanation: "Kuşun hareketi uçmaktır, balığın hareketi ise yüzmektir."
-  },
-  {
-    domain: "Sözel Mantık & Bellek", diff: 2, time: 55,
-    text: "Dengede olan iki terazi var: 1) 1 Karpuz = 3 Muz.  2) 1 Muz = 4 Çilek.  Buna göre 1 Karpuz kaç Çilek eder?",
-    options: ["7 Çilek", "9 Çilek", "12 Çilek", "15 Çilek"],
-    answer: 2,
-    explanation: "1 Karpuz = 3 Muz olduğuna göre, her muz yerine 4 çilek koyarsak 3 × 4 = 12 Çilek eder."
-  },
-  {
-    domain: "Sözel Mantık & Bellek", diff: 3, time: 65,
-    text: "Bir şifreleme oyununda: KEDİ = 4269 ve DERE = 6282 olarak yazılıyor. Buna göre KERE kelimesinin şifresi nedir?",
-    options: ["4282", "4262", "6282", "4822"],
-    answer: 0,
-    explanation: "Harfleri eşleştirirsek: K=4, E=2, D=6, İ=9, R=8. O halde K-E-R-E = 4-2-8-2 (4282) olur."
-  },
-  {
-    domain: "Sözel Mantık & Bellek", diff: 3, time: 65,
-    text: "Zeynep, Defne, Kerem ve Arda yan yana 4 koltuğa oturuyor: • Kerem en sağdadır (4. koltuk). • Zeynep, Arda'nın hemen solundadır. • Defne en solda (1. koltuk) değildir. Buna göre 3. koltukta kim oturuyor?",
-    options: ["Zeynep", "Arda", "Defne", "Kerem"],
-    answer: 2,
-    explanation: "Kerem 4. koltukta. Defne 1. olamayacağına ve Zeynep-Arda yan yana duracağına göre sıralama: 1. Zeynep, 2. Arda, 3. Defne, 4. Kerem olur."
-  },
-  {
-    domain: "Sözel Mantık & Bellek", diff: 4, time: 75,
-    text: "Zihninde tut ve adım adım çöz: Aklımdan bir sayı tuttum. Önce 3 ile çarptım, sonra 6 çıkardım ve 18 buldum. Aklımdan tuttuğum sayının 3 FAZLASI kaçtır?",
-    options: ["8", "9", "11", "12"],
-    answer: 2,
-    explanation: "Tersinden gidersek: 18 + 6 = 24. 24 ÷ 3 = 8 (tutulan sayı). Soru bu sayının 3 FAZLASINI sorduğu için 8 + 3 = 11!"
-  }
-];
+      // 3. DUYGULAR, ÖZELLİKLER VE EYLEMLER (17)
+      {
+        id: 40, cat: "Duygular, Özellikler ve Eylemler", word: "bad", tr: "kötü", type: "en2tr",
+        q: "<span class='highlight-word'>bad</span> kelimesi ne demektir?",
+        options: ["kötü", "iyi", "mutlu", "hazır"], answer: "kötü",
+        hint1: "'good' (iyi) kelimesinin tam tersi olan 3 harfli kelime.",
+        hint2: "Olumsuz bir durumu veya sevilmeyen bir sonucu anlatırken kullanılır."
+      },
+      {
+        id: 41, cat: "Duygular, Özellikler ve Eylemler", word: "cool", tr: "havalı", type: "en2tr",
+        q: "Bir arkadaşının yeni kramponunu çok beğendin ve <span class='highlight-word'>cool</span> dedin. Ne demektir?",
+        options: ["havalı", "üzgün", "tembel", "kötü"], answer: "havalı",
+        hint1: "Çok tarz, etkileyici ve süper görünen şeyler için söylediğimiz popüler bir kelime!",
+        hint2: "Olumlu bir övgü sözüdür; üzgün, tembel ve kötü olamaz!"
+      },
+      {
+        id: 42, cat: "Duygular, Özellikler ve Eylemler", word: "dislike", tr: "sevmemek", type: "en2tr",
+        q: "<span class='highlight-word'>dislike</span> kelimesi ne anlama gelir?",
+        options: ["sevmemek", "sevmek", "dokunmak", "çalışkan"], answer: "sevmemek",
+        hint1: "'like' sevmek demektir. Başına 'dis-' eki gelince anlamı tam tersine döner!",
+        hint2: "Videolardaki beğenmeme tuşunu düşün! 'like' beğenmek/sevmek ise 'dislike' nedir?"
+      },
+      {
+        id: 43, cat: "Duygular, Özellikler ve Eylemler", word: "excited", tr: "heyecanlı", type: "fill",
+        q: "Yarın çok önemli bir maçımız var, kalbim küt küt atıyor! Çok <span class='highlight-word'>___</span> hissediyorum.",
+        options: ["excited", "lazy", "sad", "bad"], answer: "excited",
+        hint1: "Güzel bir sürpriz ya da önemli bir gün öncesi içimizi kıpır kıpır eden duygu!",
+        hint2: "'e' harfiyle başlıyor; 'I'm so ...!' ifadesinde de aynı kelime geçiyor."
+      },
+      {
+        id: 44, cat: "Duygular, Özellikler ve Eylemler", word: "favourite", tr: "favori", type: "en2tr",
+        q: "<span class='highlight-word'>favourite</span> kelimesi Türkçede ne demektir?",
+        options: ["favori", "mükemmel", "hazır", "memnuniyet"], answer: "favori",
+        hint1: "En çok sevdiğimiz takım, renk veya yemekten bahsederken kullanırız ('My ... team').",
+        hint2: "Türkçedeki söylenişiyle neredeyse birebir aynı!"
+      },
+      {
+        id: 45, cat: "Duygular, Özellikler ve Eylemler", word: "good", tr: "iyi", type: "tr2en",
+        q: "<span class='highlight-word'>iyi</span> kelimesinin İngilizcesi hangisidir?",
+        options: ["good", "bad", "sad", "lazy"], answer: "good",
+        hint1: "'... morning!' (Günaydın / İyi sabahlar) derken kullandığımız çok bilindik kelime!",
+        hint2: "'g' harfiyle başlar ve içinde iki tane 'o' vardır."
+      },
+      {
+        id: 46, cat: "Duygular, Özellikler ve Eylemler", word: "happy", tr: "mutlu", type: "en2tr",
+        q: "<span class='highlight-word'>happy</span> kelimesinin anlamı nedir?",
+        options: ["mutlu", "üzgün", "heyecanlı", "tembel"], answer: "mutlu",
+        hint1: "'... Birthday!' (Doğum günün kutlu olsun!) şarkısında geçen güler yüzlü duygu.",
+        hint2: "'sad' (üzgün) kelimesinin tam zıt anlamlısıdır!"
+      },
+      {
+        id: 47, cat: "Duygular, Özellikler ve Eylemler", word: "hardworking", tr: "çalışkan", type: "en2tr",
+        q: "<span class='highlight-word'>hardworking</span> kelimesi nasıl bir öğrenciyi anlatır?",
+        options: ["çalışkan", "tembel", "üzgün", "kötü"], answer: "çalışkan",
+        hint1: "İçinde 'work' (çalışmak) kelimesi saklı! Ödevlerini zamanında yapan, çok emek veren kişi.",
+        hint2: "'hard' (sıkı/çok) + 'working' (çalışan) birleşince ne olur?"
+      },
+      {
+        id: 48, cat: "Duygular, Özellikler ve Eylemler", word: "hate", tr: "nefret etmek", type: "en2tr",
+        q: "<span class='highlight-word'>hate</span> kelimesi Türkçede ne demektir?",
+        options: ["nefret etmek", "sevmek", "dokunmak", "hazır"], answer: "nefret etmek",
+        hint1: "Bir şeyi hiç ama hiç sevmemek, ona çok kızmak anlamındaki güçlü bir fiil.",
+        hint2: "'love' ve 'like' kelimelerinin en sert zıt anlamlısıdır."
+      },
+      {
+        id: 49, cat: "Duygular, Özellikler ve Eylemler", word: "lazy", tr: "tembel", type: "tr2en",
+        q: "Hiç ödev yapmak istemeyen, sürekli yatmak isteyen <span class='highlight-word'>tembel</span> kişi için hangi kelime kullanılır?",
+        options: ["lazy", "hardworking", "ready", "perfect"], answer: "lazy",
+        hint1: "'hardworking' (çalışkan) kelimesinin tam zıt anlamlısını arıyoruz.",
+        hint2: "'l' harfiyle başlar ve 'leyzi' gibi okunur."
+      },
+      {
+        id: 50, cat: "Duygular, Özellikler ve Eylemler", word: "like", tr: "sevmek", type: "tr2en",
+        q: "<span class='highlight-word'>sevmek</span> (hoşlanmak) kelimesinin İngilizcesi hangisidir?",
+        options: ["like", "dislike", "hate", "touch"], answer: "like",
+        hint1: "'I ... football!' (Futbolu severim!) derken boşluğa ne gelir?",
+        hint2: "'dislike' sevmemekti; başındaki 'dis' atılınca geriye kalan kelime!"
+      },
+      {
+        id: 51, cat: "Duygular, Özellikler ve Eylemler", word: "nice", tr: "hoş, güzel", type: "en2tr",
+        q: "<span class='highlight-word'>nice</span> kelimesinin kitaptaki Türkçe anlamı hangisidir?",
+        options: ["hoş, güzel", "kötü", "tembel", "nefret etmek"], answer: "hoş, güzel",
+        hint1: "'... to meet you!' (Tanıştığımıza memnun oldum / güzel) derken kullandığımız kibar kelime.",
+        hint2: "Çok olumlu ve nazik bir sıfat; diğer üç şık olumsuz kelimeler!"
+      },
+      {
+        id: 52, cat: "Duygular, Özellikler ve Eylemler", word: "perfect", tr: "mükemmel", type: "en2tr",
+        q: "Bir sınavdan 100 alınca öğretmen <span class='highlight-word'>perfect</span> yazar. Ne demektir?",
+        options: ["mükemmel", "hazır", "üzgün", "sevmemek"], answer: "mükemmel",
+        hint1: "Hiç hatasız, kusursuz, harika ötesi anlamında en yüksek övgü!",
+        hint2: "100 tam puanı anlatan en güçlü kelime hangisi?"
+      },
+      {
+        id: 53, cat: "Duygular, Özellikler ve Eylemler", word: "pleasure", tr: "memnuniyet", type: "en2tr",
+        q: "<span class='highlight-word'>pleasure</span> kelimesi Türkçede ne anlama gelir?",
+        options: ["memnuniyet", "havalı", "çalışkan", "favori"], answer: "memnuniyet",
+        hint1: "Biri sana teşekkür ettiğinde 'My ...!' (Benim için zevk / memnuniyetle!) dersin.",
+        hint2: "'please' (lütfen) kelimesine çok benzer; bir şeyi sevinçle, zevkle yapmayı anlatır."
+      },
+      {
+        id: 54, cat: "Duygular, Özellikler ve Eylemler", word: "ready", tr: "hazır", type: "fill",
+        q: "Hakem düdüğü çalmadan önce oyunculara 'Are you <span class='highlight-word'>___</span>?' (Hazır mısınız?) diye sorar.",
+        options: ["ready", "sad", "lazy", "hate"], answer: "ready",
+        hint1: "Yarış başlarken '..., steady, go!' (Hazır, dikkat, başla!) deriz.",
+        hint2: "'r' harfiyle başlar ve 'redi' diye okunur."
+      },
+      {
+        id: 55, cat: "Duygular, Özellikler ve Eylemler", word: "sad", tr: "üzgün", type: "tr2en",
+        q: "<span class='highlight-word'>üzgün</span> kelimesinin İngilizcesi hangisidir?",
+        options: ["sad", "happy", "cool", "good"], answer: "sad",
+        hint1: "'happy' (mutlu) kelimesinin tam zıttı olan 3 harfli kelime.",
+        hint2: "'s' harfiyle başlar ve 'd' harfiyle biter."
+      },
+      {
+        id: 56, cat: "Duygular, Özellikler ve Eylemler", word: "touch", tr: "dokunmak", type: "en2tr",
+        q: "Müzede 'Don't <span class='highlight-word'>touch</span>!' yazar. Bu kelime ne demektir?",
+        options: ["dokunmak", "sevmek", "nefret etmek", "memnuniyet"], answer: "dokunmak",
+        hint1: "Ellerimizle bir şeye temas etmek! Örneğin 'Touch your nose!' (Burnuna ...).",
+        hint2: "Tablet veya telefonların 'dokunmatik' ekranına da İngilizcede '... screen' denir!"
+      },
 
-let currentIdx = 0;
-let timerInterval = null;
-let timeLeft = 0;
-let qStartTime = 0;
-let results = [];
+      // 4. HAVA DURUMU (5)
+      {
+        id: 57, cat: "Hava Durumu", word: "(It's) raining", tr: "yağmurlu", type: "en2tr",
+        q: "<span class='highlight-word'>(It's) raining</span> ifadesi havanın nasıl olduğunu anlatır?",
+        options: ["yağmurlu", "karlı", "güneşli", "rüzgarlı"], answer: "yağmurlu",
+        hint1: "Gökyüzünden su damlaları düşüyor, şemsiyeni açman gerek!",
+        hint2: "'rain' (yağmur) kelimesinden geliyor; ıslak hava hangisi?"
+      },
+      {
+        id: 58, cat: "Hava Durumu", word: "(It's) snowing", tr: "karlı", type: "fill",
+        q: "Dışarısı bembeyaz! Kardan adam yapabiliriz çünkü <span class='highlight-word'>___</span>.",
+        options: ["(It's) snowing", "(It's) raining", "sunny", "warm"], answer: "(It's) snowing",
+        hint1: "'Snowman' (kardan adam) kelimesinin başındaki sözcüğü hatırla!",
+        hint2: "'snow' harfleriyle başlayan ve kışın beyaz tanelerin yağdığını söyleyen şık hangisi?"
+      },
+      {
+        id: 59, cat: "Hava Durumu", word: "sunny", tr: "güneşli", type: "en2tr",
+        q: "<span class='highlight-word'>sunny</span> kelimesi Türkçede ne demektir?",
+        options: ["güneşli", "rüzgarlı", "ılık", "karlı"], answer: "güneşli",
+        hint1: "Kelimenin kökünde 'sun' (güneş) var! Gökyüzü masmavi ve parlak.",
+        hint2: "Güneş gözlüğünü (sunglasses) böyle havalarda takarsın!"
+      },
+      {
+        id: 60, cat: "Hava Durumu", word: "warm", tr: "ılık", type: "en2tr",
+        q: "<span class='highlight-word'>warm</span> kelimesi hava için ne anlama gelir?",
+        options: ["ılık", "yağmurlu", "karlı", "rüzgarlı"], answer: "ılık",
+        hint1: "Ne çok soğuk ne de çok yakıcı sıcak; ilkbahardaki o tatlı, hoş sıcaklık!",
+        hint2: "Sıcaklık derecesiyle ilgili bir kelime; yağmur, kar veya rüzgar değil!"
+      },
+      {
+        id: 61, cat: "Hava Durumu", word: "windy", tr: "rüzgarlı", type: "tr2en",
+        q: "Ağaç yaprakları uçuşuyor, şapkam kafamdan uçacak! <span class='highlight-word'>rüzgarlı</span> İngilizcede hangisidir?",
+        options: ["windy", "sunny", "warm", "(It's) snowing"], answer: "windy",
+        hint1: "'wind' (rüzgar) kelimesinin sonuna '-y' eklenerek yapılmış.",
+        hint2: "'w' harfiyle başlar ve sonu 'y' ile biter (warm değil!)."
+      },
 
-function startQuiz() {
-  document.getElementById('start-screen').classList.add('hidden');
-  document.getElementById('quiz-screen').classList.remove('hidden');
-  currentIdx = 0;
-  results = [];
-  loadQuestion();
-}
+      // 5. GÜNLÜK İFADELER VE BAĞLAÇLAR (10)
+      {
+        id: 62, cat: "Günlük İfadeler ve Bağlaçlar", word: "and", tr: "ve", type: "en2tr",
+        q: "İki kelimeyi birbirine bağlayan <span class='highlight-word'>and</span> ne demektir?",
+        options: ["ve", "veya", "her zaman", "Haydi!"], answer: "ve",
+        hint1: "'Tom ... Jerry' ya da 'apples ... bananas' derken araya koyduğumuz kısa bağlaç!",
+        hint2: "İkisini birden birleştirmek için kullandığımız 2 harfli Türkçe bağlaç hangisi?"
+      },
+      {
+        id: 63, cat: "Günlük İfadeler ve Bağlaçlar", word: "anytime", tr: "her zaman", type: "en2tr",
+        q: "Biri sana teşekkür ettiğinde <span class='highlight-word'>anytime</span> diyebilirsin. Bu kelime ne anlama gelir?",
+        options: ["her zaman", "veya", "Unutma!", "Sakin ol!"], answer: "her zaman",
+        hint1: "İçindeki 'time' kelimesi 'zaman' demektir!",
+        hint2: "'any' (herhangi) + 'time' (zaman) birleşince 'istediğin ..., rica ederim' anlamı verir."
+      },
+      {
+        id: 64, cat: "Günlük İfadeler ve Bağlaçlar", word: "Be careful!", tr: "Dikkatli ol!", type: "fill",
+        q: "Yer ıslak, arkadaşın kayıp düşebilir! Ona İngilizce nasıl uyarı verirsin?",
+        options: ["Be careful!", "Calm down!", "You look great!", "I'm so excited!"], answer: "Be careful!",
+        hint1: "Bir tehlike varken arkadaşımızı korumak için 'dikkat' anlamına gelen 'care' kelimesini kullanırız.",
+        hint2: "'Be ...!' kalıbıyla başlayan uyarı ifadesi hangisi?"
+      },
+      {
+        id: 65, cat: "Günlük İfadeler ve Bağlaçlar", word: "Calm down!", tr: "Sakin ol!", type: "en2tr",
+        q: "Çok telaşlanan veya sinirlenen birine <span class='highlight-word'>Calm down!</span> deriz. Ne demektir?",
+        options: ["Sakin ol!", "Dikkatli ol!", "Haydi!", "Devam et lütfen!"], answer: "Sakin ol!",
+        hint1: "Derin bir nefes al, heyecanını/öfkeni yatıştır demek için söylenir.",
+        hint2: "'calm' sakin demektir; bu ifade karşımızdakini rahatlatmak için kullanılır."
+      },
+      {
+        id: 66, cat: "Günlük İfadeler ve Bağlaçlar", word: "Come on!", tr: "Haydi!", type: "en2tr",
+        q: "Maçta takım arkadaşlarını ateşlemek için <span class='highlight-word'>Come on!</span> diye bağırırsın. Anlamı nedir?",
+        options: ["Haydi!", "Unutma!", "Sakin ol!", "Harika görünüyorsun!"], answer: "Haydi!",
+        hint1: "Birini harekete geçirmek, 'Hadi gel, yapabiliriz!' demek için kullanılır.",
+        hint2: "'Come' gelmek demek; heyecanla 'Hadi!' diye seslendiğimiz ifade hangisi?"
+      },
+      {
+        id: 67, cat: "Günlük İfadeler ve Bağlaçlar", word: "Don't forget!", tr: "Unutma!", type: "tr2en",
+        q: "Annen evden çıkarken atkını almanı hatırlatıyor: <span class='highlight-word'>Unutma!</span> İngilizcesi hangisidir?",
+        options: ["Don't forget!", "Go on, please!", "Be careful!", "Come on!"], answer: "Don't forget!",
+        hint1: "'Don't' (... yapma) ile başlayan olumsuz bir hatırlatma cümlesi!",
+        hint2: "'forget' unutmak demektir. 'Don't' ile başlayan tek şık hangisi?"
+      },
+      {
+        id: 68, cat: "Günlük İfadeler ve Bağlaçlar", word: "Go on, please!", tr: "Devam et lütfen!", type: "en2tr",
+        q: "Öğretmen konuşmanı beğendi ve <span class='highlight-word'>Go on, please!</span> dedi. Ne demek istiyor?",
+        options: ["Devam et lütfen!", "Dikkatli ol!", "Çok heyecanlıyım!", "Unutma!"], answer: "Devam et lütfen!",
+        hint1: "Sonunda 'please' (lütfen) var! Durma, anlatmayı sürdür anlamında kullanılıyor.",
+        hint2: "Şıklarda içinde 'lütfen' geçen hangisi? Çok yaklaştın!"
+      },
+      {
+        id: 69, cat: "Günlük İfadeler ve Bağlaçlar", word: "I'm so excited!", tr: "Çok heyecanlıyım!", type: "en2tr",
+        q: "<span class='highlight-word'>I'm so excited!</span> cümlesi Türkçede ne anlama gelir?",
+        options: ["Çok heyecanlıyım!", "Harika görünüyorsun!", "Sakin ol!", "Haydi!"], answer: "Çok heyecanlıyım!",
+        hint1: "İçinde 'excited' (heyecanlı) kelimesi geçiyor ve 'I'm' (Ben ...'ım) ile başlıyor!",
+        hint2: "Kendi duygumuzu anlattığımız cümle hangisi?"
+      },
+      {
+        id: 70, cat: "Günlük İfadeler ve Bağlaçlar", word: "or", tr: "veya", type: "fill",
+        q: "Kırmızı <span class='highlight-word'>___</span> mavi tişört mü istersin? ('veya' anlamına gelen bağlaç hangisi?)",
+        options: ["or", "and", "anytime", "Come on!"], answer: "or",
+        hint1: "İki seçenekten birini seçerken kullanırız; sadece 2 harfli çok kısa bir kelime!",
+        hint2: "'and' (ve) ikisini birden anlatır; seçenek sunan 2 harfli kelime hangisi?"
+      },
+      {
+        id: 71, cat: "Günlük İfadeler ve Bağlaçlar", word: "You look great!", tr: "Harika görünüyorsun!", type: "en2tr",
+        q: "Bayramlıklarını giymiş bir arkadaşına <span class='highlight-word'>You look great!</span> dedin. Ne demektir?",
+        options: ["Harika görünüyorsun!", "Çok heyecanlıyım!", "Devam et lütfen!", "Dikkatli ol!"], answer: "Harika görünüyorsun!",
+        hint1: "'You' (Sen), 'look' (görünmek), 'great' (harika) kelimelerini yan yana koy!",
+        hint2: "Karşındaki kişiye dış görünüşü hakkında süper bir iltifat ediyorsun!"
+      }
+    ];
 
-function loadQuestion() {
-  const q = QUESTIONS[currentIdx];
-  document.getElementById('q-counter').textContent = `Soru ${currentIdx + 1} / ${QUESTIONS.length}`;
-  document.getElementById('q-domain').textContent = q.domain;
-  document.getElementById('progress-fill').style.width = `${(currentIdx / QUESTIONS.length) * 100}%`;
-  document.getElementById('q-text').textContent = q.text;
+    // App State
+    let selectedMode = "shuffle";
+    let state = null;
+    let timerInterval = null;
 
-  const visBox = document.getElementById('q-visual');
-  if (q.visual) {
-    visBox.innerHTML = q.visual;
-    visBox.classList.remove('hidden');
-  } else {
-    visBox.classList.add('hidden');
-  }
-
-  const optGrid = document.getElementById('q-options');
-  optGrid.className = q.visualOpts ? 'options-grid visual-opts' : 'options-grid';
-  const letters = ['A', 'B', 'C', 'D'];
-  optGrid.innerHTML = q.options.map((opt, i) => `
-    <button class="option-btn" onclick="selectOption(${i})">
-      <span class="opt-letter">${letters[i]}</span>
-      <span class="${q.visualOpts ? 'opt-svg-wrap' : ''}">${opt}</span>
-    </button>
-  `).join('');
-
-  timeLeft = q.time;
-  qStartTime = Date.now();
-  updateTimerUI();
-  clearInterval(timerInterval);
-  timerInterval = setInterval(() => {
-    timeLeft--;
-    updateTimerUI();
-    if (timeLeft <= 0) {
-      clearInterval(timerInterval);
-      recordAnswer(-1, true);
+    function selectMode(mode) {
+      selectedMode = mode;
+      document.getElementById("modeShuffle").classList.toggle("selected", mode === "shuffle");
+      document.getElementById("modeCategory").classList.toggle("selected", mode === "category");
     }
-  }, 1000);
-}
 
-function updateTimerUI() {
-  const el = document.getElementById('q-timer');
-  el.textContent = `⏱️ ${timeLeft} sn`;
-  el.className = 'pill timer-pill';
-  if (timeLeft <= 10) el.classList.add('danger');
-  else if (timeLeft <= 20) el.classList.add('warn');
-}
-
-function selectOption(idx) {
-  clearInterval(timerInterval);
-  recordAnswer(idx, false);
-}
-
-function recordAnswer(selectedIdx, timedOut) {
-  const q = QUESTIONS[currentIdx];
-  const spent = Math.min(q.time, Math.max(1, Math.round((Date.now() - qStartTime) / 1000)));
-  const isCorrect = selectedIdx === q.answer;
-  results.push({ q, selectedIdx, timedOut, spent, isCorrect });
-
-  currentIdx++;
-  if (currentIdx < QUESTIONS.length) {
-    loadQuestion();
-  } else {
-    showResults();
-  }
-}
-
-function showResults() {
-  document.getElementById('quiz-screen').classList.add('hidden');
-  document.getElementById('result-screen').classList.remove('hidden');
-
-  const correctCount = results.filter(r => r.isCorrect).length;
-  const totalSec = results.reduce((a, b) => a + b.spent, 0);
-  const avgSec = Math.round(totalSec / QUESTIONS.length);
-
-  let maxWeight = 0, earnedWeight = 0, speedBonus = 0;
-  results.forEach(r => {
-    maxWeight += r.q.diff;
-    if (r.isCorrect) {
-      earnedWeight += r.q.diff;
-      if (r.spent <= r.q.time * 0.5) speedBonus += 0.12;
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
     }
-  });
-  const ratio = earnedWeight / maxWeight;
-  let estIQ = Math.round(82 + (ratio * 56) + Math.min(6, speedBonus * 2.5));
-  if (correctCount === 20 && avgSec <= 25) estIQ = 144;
-  if (correctCount === 0) estIQ = 80;
 
-  let band = "", pct = "";
-  if (estIQ >= 135) { band = "Çok Üstün / İleri Düzey Potansiyel"; pct = "Tahmini Dilim: En Üst %1"; }
-  else if (estIQ >= 125) { band = "Üstün Zeka Bandı (BİLSEM Düzeyi)"; pct = "Tahmini Dilim: En Üst %2 - %5"; }
-  else if (estIQ >= 115) { band = "Ortalamanın Üstü / Parlak Zeka"; pct = "Tahmini Dilim: En Üst %10 - %15"; }
-  else if (estIQ >= 95) { band = "Ortalama / Dengeli Bilişsel Seviye"; pct = "Tahmini Dilim: %25 - %60"; }
-  else { band = "Gelişime Açık / Dikkat Odaklı Destek"; pct = "Tahmini Dilim: %60 ve altı"; }
+    function checkSavedExam() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.queue && parsed.currentIndex < parsed.queue.length) {
+          const banner = document.getElementById("resumeBanner");
+          document.getElementById("resumeText").textContent =
+            `Yarım kalan bir sınavın var (${parsed.currentIndex + 1} / ${parsed.queue.length}. soruda kalmıştın). Kaldığın yerden devam etmek ister misin?`;
+          banner.classList.remove("hidden");
+        }
+      } catch (e) {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    }
 
-  document.getElementById('res-iq').textContent = `~${estIQ}`;
-  document.getElementById('res-band').textContent = band;
-  document.getElementById('res-percentile').textContent = pct;
-  document.getElementById('res-correct').textContent = `${correctCount} / ${QUESTIONS.length}`;
-  const mins = Math.floor(totalSec / 60), secs = totalSec % 60;
-  document.getElementById('res-time').textContent = `${mins}dk ${secs}sn`;
-  document.getElementById('res-speed').textContent = `${avgSec} sn`;
+    function saveState() {
+      if (!state) return;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
 
-  const domains = ["Görsel Matris", "Sayısal Akıl Yürütme", "Uzamsal Zeka", "Sözel Mantık & Bellek"];
-  let domainStats = [];
-  const barsHTML = domains.map(d => {
-    const items = results.filter(r => r.q.domain === d);
-    const ok = items.filter(r => r.isCorrect).length;
-    const p = Math.round((ok / items.length) * 100);
-    domainStats.push({ name: d, ok, total: items.length, p });
-    return `
-      <div class="domain-item">
-        <div class="domain-head"><span>${d}</span><span>${ok}/${items.length} (%${p})</span></div>
-        <div class="bar-bg"><div class="bar-fill" style="width:${p}%"></div></div>
-      </div>`;
-  }).join('');
-  document.getElementById('domain-bars').innerHTML = barsHTML;
+    function clearSavedAndStay() {
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("resumeBanner").classList.add("hidden");
+    }
 
-  domainStats.sort((a,b) => b.p - a.p);
-  const strongest = domainStats[0];
-  const weakest = domainStats[domainStats.length - 1];
-  const speedText = avgSec <= 22 ? "oldukça hızlı bir işlem hızına sahip" : (avgSec <= 38 ? "dengeli ve kontrollü bir hızda ilerliyor" : "sorular üzerinde derinlemesine düşünerek ilerliyor");
+    function buildQueue(sourceQuestions, mode) {
+      let ordered = mode === "shuffle" ? shuffleArray(sourceQuestions) : [...sourceQuestions];
+      return ordered.map(q => ({
+        ...q,
+        shuffledOptions: shuffleArray(q.options)
+      }));
+    }
 
-  document.getElementById('res-comment').innerHTML = `
-    <strong>📋 Detaylı Bilişsel Yorum:</strong><br/>
-    Alp, 20 soruluk süreli Test #3 simülasyonunda <strong>${correctCount} doğru</strong> yaparak 8 yaş grubuna göre <strong>${band}</strong> seviyesinde performans gösterdi. Soru başına ortalama <strong>${avgSec} saniye</strong> ile ${speedText}.<br/><br/>
-    • <strong>En Güçlü Alan:</strong> <em>${strongest.name}</em> (%${strongest.p}) alanında çok yüksek bir kavrama ve kural çözme becerisi sergiledi.<br/>
-    • <strong>Gelişim Fırsatı:</strong> ${weakest.p === 100 ? "Tüm alanlarda %100 başarı sağlayarak kusursuz bir denge yakaladı!" : `<em>${weakest.name}</em> (%${weakest.p}) alanında birkaç pratikle hız ve doğruluk daha da yukarı taşınabilir.`}
-  `;
+    function startNewExam(customQuestions = null, isReview = false) {
+      const src = customQuestions || QUESTIONS;
+      const modeToUse = isReview ? "shuffle" : selectedMode;
+      state = {
+        isReview,
+        queue: buildQueue(src, modeToUse),
+        currentIndex: 0,
+        elapsedSeconds: 0,
+        results: [], // { id, word, tr, cat, wrongCount }
+        currentWrongOptions: [],
+        currentSolved: false
+      };
+      saveState();
+      showScreen("examScreen");
+      startTimer();
+      renderQuestion();
+    }
 
-  const wrongs = results.filter(r => !r.isCorrect);
-  if (wrongs.length > 0) {
-    document.getElementById('review-section').classList.remove('hidden');
-    document.getElementById('review-list').innerHTML = wrongs.map(r => `
-      <div class="review-item">
-        <strong>${r.q.domain}</strong> ${r.timedOut ? '<span style="color:#f59e0b;">(Süre Doldu)</span>' : ''}<br/>
-        <div style="margin:6px 0; color:#cbd5e1;">${r.q.text}</div>
-        <div style="color:#4ade80;"><strong>Çözüm:</strong> ${r.q.explanation}</div>
-      </div>
-    `).join('');
-  }
-}
-</script>
+    function resumeExam() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return startNewExam();
+        state = JSON.parse(raw);
+        showScreen("examScreen");
+        startTimer();
+        renderQuestion();
+      } catch (e) {
+        startNewExam();
+      }
+    }
+
+    function showScreen(id) {
+      ["startScreen", "examScreen", "resultScreen"].forEach(s => {
+        document.getElementById(s).classList.toggle("hidden", s !== id);
+      });
+    }
+
+    function startTimer() {
+      stopTimer();
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (state && !state.finished) {
+          state.elapsedSeconds++;
+          updateTimerUI();
+          if (state.elapsedSeconds % 5 === 0) saveState();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById("timerDisplay").textContent = formatTime(state ? state.elapsedSeconds : 0);
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const clean = text.replace(/\(|\)/g, "");
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = "en-US";
+        utter.rate = 0.88;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function speakCurrentWord() {
+      if (!state) return;
+      const q = state.queue[state.currentIndex];
+      speakText(q.word);
+    }
+
+    function renderQuestion() {
+      const q = state.queue[state.currentIndex];
+      const total = state.queue.length;
+      const idx = state.currentIndex;
+
+      document.getElementById("catTag").textContent = q.cat;
+      document.getElementById("qCounter").textContent = `Soru ${idx + 1} / ${total}`;
+      document.getElementById("progressBar").style.width = `${((idx) / total) * 100}%`;
+
+      const typeMap = {
+        en2tr: "İngilizce → Türkçe",
+        tr2en: "Türkçe → İngilizce",
+        fill: "Cümlede Kullanım"
+      };
+      document.getElementById("qTypeLabel").textContent = typeMap[q.type] || "Kelime Sorusu";
+      document.getElementById("qText").innerHTML = q.q;
+
+      // Sadece İngilizce kelimenin soruda göründüğü durumlarda cevaptan önce dinle butonu açık olur
+      const speakBtn = document.getElementById("speakBtn");
+      if (q.type === "en2tr") {
+        speakBtn.classList.remove("hidden");
+      } else {
+        speakBtn.classList.add("hidden");
+      }
+
+      const optionsGrid = document.getElementById("optionsGrid");
+      optionsGrid.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      q.shuffledOptions.forEach((optText, i) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${optText}</span>`;
+
+        const isEliminated = state.currentWrongOptions.includes(optText);
+        if (isEliminated) {
+          btn.classList.add("wrong-eliminated");
+          btn.disabled = true;
+        }
+        if (state.currentSolved) {
+          btn.disabled = true;
+          if (optText === q.answer) {
+            btn.classList.add("correct-chosen");
+          }
+        }
+
+        btn.onclick = () => handleOptionClick(optText, btn);
+        optionsGrid.appendChild(btn);
+      });
+
+      const coachBox = document.getElementById("coachBox");
+      const nextBtn = document.getElementById("nextBtn");
+
+      if (state.currentSolved) {
+        showSuccessBox(q, state.currentWrongOptions.length);
+        nextBtn.classList.remove("hidden");
+        nextBtn.textContent = idx + 1 === total ? "Sonuçları Gör 🏆" : "Sonraki Soru →";
+      } else if (state.currentWrongOptions.length > 0) {
+        showHintBox(q, state.currentWrongOptions.length);
+        nextBtn.classList.add("hidden");
+      } else {
+        coachBox.className = "coach-box hidden";
+        coachBox.innerHTML = "";
+        nextBtn.classList.add("hidden");
+      }
+    }
+
+    function handleOptionClick(chosenText, btnEl) {
+      if (state.currentSolved) return;
+      const q = state.queue[state.currentIndex];
+
+      if (chosenText === q.answer) {
+        // Doğru cevap!
+        state.currentSolved = true;
+        btnEl.classList.add("correct-chosen");
+        document.querySelectorAll(".option-btn").forEach(b => (b.disabled = true));
+
+        const wrongCount = state.currentWrongOptions.length;
+        state.results.push({
+          id: q.id,
+          word: q.word,
+          tr: q.tr,
+          cat: q.cat,
+          wrongCount
+        });
+
+        showSuccessBox(q, wrongCount);
+
+        const nextBtn = document.getElementById("nextBtn");
+        nextBtn.classList.remove("hidden");
+        nextBtn.textContent = state.currentIndex + 1 === state.queue.length ? "Sonuçları Gör 🏆" : "Sonraki Soru →";
+        document.getElementById("progressBar").style.width = `${((state.currentIndex + 1) / state.queue.length) * 100}%`;
+        saveState();
+      } else {
+        // Yanlış cevap: ASLA doğru cevabı söyleme, ipucuyla yönlendir!
+        if (!state.currentWrongOptions.includes(chosenText)) {
+          state.currentWrongOptions.push(chosenText);
+        }
+        btnEl.classList.add("wrong-eliminated", "shake");
+        btnEl.disabled = true;
+        showHintBox(q, state.currentWrongOptions.length);
+        saveState();
+      }
+    }
+
+    function showHintBox(q, wrongCount) {
+      const coachBox = document.getElementById("coachBox");
+      if (wrongCount === 1) {
+        coachBox.className = "coach-box coach-hint1";
+        coachBox.innerHTML = `
+          <div class="coach-title">💡 Koç İpucu 1 — Çok yaklaştın Alp, tekrar düşünelim!</div>
+          <div>${q.hint1}</div>
+        `;
+      } else if (wrongCount === 2) {
+        coachBox.className = "coach-box coach-hint2";
+        coachBox.innerHTML = `
+          <div class="coach-title">🧭 Koç İpucu 2 — Haydi birlikte çözelim!</div>
+          <div>${q.hint2}</div>
+        `;
+      } else {
+        coachBox.className = "coach-box coach-hint2";
+        coachBox.innerHTML = `
+          <div class="coach-title">🔎 Son Adım Alp!</div>
+          <div>Harika ilerledin, yanlış seçeneklerin hepsini eledin! Şimdi kalan seçeneğe dikkatlice bak, kelimeyle eşleştir ve sen işaretle.</div>
+        `;
+      }
+    }
+
+    function showSuccessBox(q, wrongCount) {
+      const coachBox = document.getElementById("coachBox");
+      coachBox.className = "coach-box coach-success";
+
+      const praisesFirst = [
+        "Süpersin Alp! Tekte ve tertemiz bildin! ⭐",
+        "Harika bir gol gibi tekte yakaladın! ⚽",
+        "Mükemmel odaklanma Alp! İlk denemede doğru! 🌟",
+        "İşte şampiyon refleksi! Tekte doğru cevap! 🏆"
+      ];
+      const praise = wrongCount === 0
+        ? praisesFirst[q.id % praisesFirst.length]
+        : wrongCount === 1
+          ? "Harika toparladın Alp! İpucunu hemen yakalayıp doğru cevabı kendin buldun! 💪"
+          : "Pes etmedin ve doğru cevaba kendi çabanla ulaştın! Bu kelimeyi artık unutmazsın! 👏";
+
+      const safeWordAttr = q.word.replace(/'/g, "\\'");
+      coachBox.innerHTML = `
+        <div class="coach-title">✅ ${praise}</div>
+        <div class="word-recap">
+          <span>${q.word} = ${q.tr}</span>
+          <button class="speak-btn" onclick="speakText('${safeWordAttr}')">🔊 Okunuşunu Dinle</button>
+        </div>
+      `;
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex + 1 >= state.queue.length) {
+        finishExam();
+        return;
+      }
+      state.currentIndex++;
+      state.currentWrongOptions = [];
+      state.currentSolved = false;
+      saveState();
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function returnToMenu() {
+      stopTimer();
+      saveState();
+      showScreen("startScreen");
+      checkSavedExam();
+    }
+
+    function finishExam() {
+      stopTimer();
+      state.finished = true;
+      localStorage.removeItem(STORAGE_KEY);
+      renderResults();
+      showScreen("resultScreen");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function computeStats() {
+      const total = state.results.length;
+      let firstTry = 0;
+      let oneHint = 0;
+      let multiHint = 0;
+      let rawPoints = 0;
+
+      const catStats = {};
+      CATEGORIES.forEach(c => {
+        catStats[c] = { total: 0, firstTry: 0, points: 0 };
+      });
+
+      const weakWords = [];
+
+      state.results.forEach(r => {
+        let p = 0;
+        if (r.wrongCount === 0) {
+          firstTry++;
+          p = 1.0;
+        } else if (r.wrongCount === 1) {
+          oneHint++;
+          p = 0.65;
+          weakWords.push(r);
+        } else {
+          multiHint++;
+          p = 0.35;
+          weakWords.push(r);
+        }
+        rawPoints += p;
+
+        if (!catStats[r.cat]) catStats[r.cat] = { total: 0, firstTry: 0, points: 0 };
+        catStats[r.cat].total++;
+        if (r.wrongCount === 0) catStats[r.cat].firstTry++;
+        catStats[r.cat].points += p;
+      });
+
+      const score = total > 0 ? Math.round((rawPoints / total) * 100) : 0;
+      const firstTryPct = total > 0 ? Math.round((firstTry / total) * 100) : 0;
+      const avgSec = total > 0 ? Math.round(state.elapsedSeconds / total) : 0;
+
+      return { total, firstTry, oneHint, multiHint, score, firstTryPct, avgSec, catStats, weakWords };
+    }
+
+    function renderResults() {
+      const stats = computeStats();
+
+      document.getElementById("finalScore").textContent = stats.score;
+      document.getElementById("statFirstTry").textContent = stats.firstTry;
+      document.getElementById("statOneHint").textContent = stats.oneHint;
+      document.getElementById("statMultiHint").textContent = stats.multiHint;
+      document.getElementById("statTime").textContent = formatTime(state.elapsedSeconds);
+
+      let rank = "";
+      let headline = "";
+      if (stats.score >= 92) {
+        rank = "🏆 Theme 3 İngilizce Şampiyonu";
+        headline = "Muhteşem bir performans gösterdin Alp!";
+      } else if (stats.score >= 80) {
+        rank = "⭐ Süper Yıldız";
+        headline = "Çok güçlü bir sınav çıkardın Alp!";
+      } else if (stats.score >= 65) {
+        rank = "💪 Güçlü Gelişim";
+        headline = "Güzel bir emek verdin, ufak tekrarla zirvedesin!";
+      } else {
+        rank = "🌱 Harika Başlangıç";
+        headline = "Tüm kelimeleri gördün, şimdi tekrar zamanı!";
+      }
+      document.getElementById("rankBadge").textContent = rank;
+      document.getElementById("resultHeadline").textContent = headline;
+
+      // Category Bars
+      const catBarsEl = document.getElementById("categoryBars");
+      catBarsEl.innerHTML = "";
+      const activeCats = [];
+
+      Object.entries(stats.catStats).forEach(([catName, data]) => {
+        if (data.total === 0) return;
+        const pct = Math.round((data.points / data.total) * 100);
+        const firstPct = Math.round((data.firstTry / data.total) * 100);
+        activeCats.push({ catName, pct, firstPct, total: data.total, firstTry: data.firstTry });
+
+        const barColor = pct >= 85 ? "#16a34a" : pct >= 65 ? "#eab308" : "#ea580c";
+        const row = document.createElement("div");
+        row.className = "cat-row";
+        row.innerHTML = `
+          <div class="cat-row-head">
+            <span>${catName}</span>
+            <span>%${pct} (${data.firstTry}/${data.total} tekte)</span>
+          </div>
+          <div class="cat-bar-bg">
+            <div class="cat-bar-fill" style="width:${pct}%; background:${barColor};"></div>
+          </div>
+        `;
+        catBarsEl.appendChild(row);
+      });
+
+      // Detaylı Kişiselleştirilmiş Yorum
+      activeCats.sort((a, b) => b.pct - a.pct);
+      const bestCat = activeCats[0];
+      const worstCat = activeCats[activeCats.length - 1];
+
+      let p1 = `<strong>Genel Başarı Analizi:</strong> Toplam ${stats.total} soruluk Theme 3 sınavını <strong>${stats.score} puan</strong> ile tamamladın. Soruların <strong>${stats.firstTry} tanesini (%${stats.firstTryPct})</strong> hiç ipucu almadan ilk denemede bildin; <strong>${stats.oneHint} soruyu</strong> tek ipucuyla hemen yakaladın.`;
+
+      let p2 = "";
+      if (bestCat && worstCat && bestCat.catName !== worstCat.catName) {
+        p2 = `<strong>Konu Bazlı Bakış:</strong> En güçlü olduğun alan <strong>"${bestCat.catName}"</strong> (%${bestCat.pct} başarı). `;
+        if (worstCat.pct < 85) {
+          p2 += `Biraz daha tekrar yaparsan çok hızlı yükseleceğin alan ise <strong>"${worstCat.catName}"</strong> (%${worstCat.pct}).`;
+        } else {
+          p2 += `En düşük oranın bile %${worstCat.pct} ile <strong>"${worstCat.catName}"</strong> alanında — yani tüm konularda dengeli ve çok sağlam bir hakimiyetin var!`;
+        }
+      } else if (bestCat) {
+        p2 = `<strong>Konu Bazlı Bakış:</strong> Bu çalışmada <strong>"${bestCat.catName}"</strong> alanında %${bestCat.pct} başarı elde ettin.`;
+      }
+
+      let p3 = "";
+      if (stats.avgSec <= 8 && stats.firstTryPct < 75) {
+        p3 = `<strong>Hız ve Dikkat Notu:</strong> Soru başına ortalama <strong>${stats.avgSec} saniye</strong> ile oldukça hızlı ilerledin. Bazı sorularda biraz daha yavaş okuyup şıkları 2 saniye fazla incelersen tekte doğru sayın çok hızlı artar!`;
+      } else if (stats.avgSec <= 15) {
+        p3 = `<strong>Hız ve Dikkat Notu:</strong> Soru başına ortalama <strong>${stats.avgSec} saniye</strong> harcadın. Ne acele ettin ne de oyalandın; tam bir sınav temposu!`;
+      } else {
+        p3 = `<strong>Hız ve Dikkat Notu:</strong> Soru başına ortalama <strong>${stats.avgSec} saniye</strong> düşünerek ilerledin. İpuçlarını dikkatle okuyup doğruyu kendin bulman kalıcı öğrenme için harika!`;
+      }
+
+      let p4 = stats.weakWords.length === 0
+        ? `<strong>Sonraki Adım:</strong> İpucu gerektiren tek bir kelime bile yok! Theme 3 kelimeleri tamamen oturmuş, artık bu kelimeleri gün içinde kısa cümlelerde kullanabilirsin.`
+        : `<strong>Sonraki Adım:</strong> Aşağıda listelenen <strong>${stats.weakWords.length} kelimeyi</strong> sesli olarak birer kez okuyup hemen alttaki <em>"Zorlandığım Kelimelerle Tekrar Sınav Yap"</em> butonuna basarsan 100 tam puana ulaşacaksın!`;
+
+      document.getElementById("coachComment").innerHTML = `<p>${p1}</p><p>${p2}</p><p>${p3}</p><p>${p4}</p>`;
+
+      // Weak Words List
+      const reviewSection = document.getElementById("reviewSection");
+      const reviewList = document.getElementById("reviewList");
+      const retryWeakBtn = document.getElementById("retryWeakBtn");
+
+      if (stats.weakWords.length > 0) {
+        reviewSection.classList.remove("hidden");
+        retryWeakBtn.classList.remove("hidden");
+        document.getElementById("reviewCount").textContent = stats.weakWords.length;
+        reviewList.innerHTML = "";
+        stats.weakWords.forEach(w => {
+          const item = document.createElement("div");
+          item.className = "review-item";
+          const safeWord = w.word.replace(/'/g, "\\'");
+          item.innerHTML = `
+            <div class="en">${w.word} <button style="border:none;background:none;cursor:pointer;font-size:0.95rem;" onclick="speakText('${safeWord}')" title="Dinle">🔊</button></div>
+            <div class="tr">${w.tr}</div>
+            <div class="meta">${w.wrongCount} ipucu kullanıldı • ${w.cat}</div>
+          `;
+          reviewList.appendChild(item);
+        });
+      } else {
+        reviewSection.classList.add("hidden");
+        retryWeakBtn.classList.add("hidden");
+      }
+
+      window.__lastReportText = buildPlainTextReport(stats, rank, activeCats);
+    }
+
+    function buildPlainTextReport(stats, rank, activeCats) {
+      const lines = [
+        `ALP - 3. SINIF İNGİLİZCE THEME 3 SINAV RAPORU`,
+        `Derece: ${rank}`,
+        `Puan: ${stats.score} / 100`,
+        `Tekte Doğru: ${stats.firstTry} / ${stats.total} (%${stats.firstTryPct})`,
+        `1 İpucuyla Doğru: ${stats.oneHint}`,
+        `2+ İpucuyla Doğru: ${stats.multiHint}`,
+        `Toplam Süre: ${formatTime(state.elapsedSeconds)} (Soru başı ~${stats.avgSec} sn)`,
+        ``,
+        `KATEGORİ BAŞARISI:`
+      ];
+      activeCats.forEach(c => {
+        lines.push(`- ${c.catName}: %${c.pct} (${c.firstTry}/${c.total} tekte)`);
+      });
+      if (stats.weakWords.length > 0) {
+        lines.push(``, `TEKRAR GEREKTİREN KELİMELER (${stats.weakWords.length}):`);
+        stats.weakWords.forEach(w => {
+          lines.push(`- ${w.word} = ${w.tr} (${w.wrongCount} ipucu)`);
+        });
+      } else {
+        lines.push(``, `Tekrar gerektiren kelime yok, tümü tekte doğru!`);
+      }
+      return lines.join("\n");
+    }
+
+    function copyReport() {
+      const text = window.__lastReportText || "";
+      const toast = document.getElementById("copyToast");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          toast.textContent = "✅ Detaylı sınav raporu kopyalandı!";
+          setTimeout(() => (toast.textContent = ""), 3000);
+        });
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        toast.textContent = "✅ Detaylı sınav raporu kopyalandı!";
+        setTimeout(() => (toast.textContent = ""), 3000);
+      }
+    }
+
+    function startWeakReview() {
+      const weakIds = new Set(state.results.filter(r => r.wrongCount > 0).map(r => r.id));
+      const weakQs = QUESTIONS.filter(q => weakIds.has(q.id));
+      if (weakQs.length > 0) {
+        startNewExam(weakQs, true);
+      }
+    }
+
+    function restartFullExam() {
+      startNewExam(null, false);
+    }
+
+    // Init
+    checkSavedExam();
+  </script>
 </body>
 </html>
