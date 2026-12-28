@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alp Gürses | Bilişsel Yetenek ve IQ Simülasyon Testi</title>
+  <title>Alp Gürses | IQ & Akıl Yürütme Testi #3</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -77,7 +77,6 @@
     .btn:active { transform: translateY(0); }
     .btn-gold { background: linear-gradient(90deg, #eab308, #f59e0b); color: #0f172a; }
 
-    /* Quiz Top Bar */
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -176,7 +175,6 @@
     }
     .opt-svg-wrap { flex: 1; display: flex; justify-content: center; }
 
-    /* Results */
     .iq-hero {
       text-align: center;
       background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(250, 204, 21, 0.12));
@@ -259,18 +257,18 @@
   <div class="container">
     <!-- START SCREEN -->
     <div id="start-screen">
-      <div class="header-badge">🧠 8 YAŞ / 3. SINIF BİLİŞSEL DEĞERLENDİRME</div>
-      <h1>Alp Gürses — IQ & Akıl Yürütme Simülasyon Testi</h1>
-      <p>Bu test; gerçek zeka testlerinin (Raven Matrisleri ve WISC-4) temel aldığı 4 bilişsel alanda <strong>20 aşamalı sorudan</strong> oluşur.</p>
+      <div class="header-badge">🧠 TEST #3 • 8 YAŞ / 3. SINIF BİLİŞSEL DEĞERLENDİRME</div>
+      <h1>Alp Gürses — IQ & Akıl Yürütme Simülasyon Testi #3</h1>
+      <p>Yepyeni 20 soruyla 4 bilişsel alanı (Görsel Matris, Sayısal Akıl Yürütme, Uzamsal Zeka, Sözel Mantık & Bellek) yeniden ölçüyoruz!</p>
       <div class="rules-box">
         <ul>
           <li>⏱️ <strong>Gerçek Süre Kuralı:</strong> Her sorunun zorluğuna göre 45 ile 75 saniye arası süresi vardır.</li>
           <li>🚫 <strong>Geri Dönüş Yok:</strong> İşaretlediğin an veya süre dolduğunda sonraki soruya geçilir.</li>
           <li>🤫 <strong>Tek Başına Çözüm:</strong> Yaklaşık IQ verisinin doğru çıkması için Alp soruları tek başına ve sessiz ortamda çözmelidir.</li>
-          <li>📊 <strong>Detaylı Rapor:</strong> Test sonunda 4 alanın yüzdesi, işlem hızı, yaklaşık IQ seviyesi ve detaylı yorum verilir.</li>
+          <li>📊 <strong>Detaylı Rapor:</strong> Test sonunda sonuç ekranını paylaşarak gelişim grafiğimizi takip edeceğiz.</li>
         </ul>
       </div>
-      <button class="btn btn-gold" onclick="startQuiz()">🚀 Testi Başlat</button>
+      <button class="btn btn-gold" onclick="startQuiz()">🚀 Test #3'ü Başlat</button>
     </div>
 
     <!-- QUIZ SCREEN -->
@@ -288,7 +286,7 @@
 
     <!-- RESULT SCREEN -->
     <div id="result-screen" class="hidden">
-      <div class="header-badge">🏆 TEST TAMAMLANDI</div>
+      <div class="header-badge">🏆 TEST #3 TAMAMLANDI</div>
       <div class="iq-hero">
         <div style="font-size:0.9rem; color:#cbd5e1;">8 Yaş Normuna Göre Tahmini Bilişsel Seviye</div>
         <div class="iq-score" id="res-iq">~125</div>
@@ -344,8 +342,7 @@ function matrixGrid(cells) {
   }
   cells.forEach((c, idx) => {
     const col = idx % 3, row = Math.floor(idx / 3);
-    const x = col * 80, y = row * 80;
-    out += `<g transform="translate(${x},${y})">${c}</g>`;
+    out += `<g transform="translate(${col*80},${row*80})">${c}</g>`;
   });
   return svgWrap(out, 240, 240);
 }
@@ -353,275 +350,275 @@ function qMarkCell() {
   return `<rect x="8" y="8" width="64" height="64" rx="10" fill="rgba(250,204,21,0.12)" stroke="#facc15" stroke-dasharray="5,4" stroke-width="2"/>
           <text x="40" y="52" text-anchor="middle" fill="#facc15" font-size="34" font-weight="900">?</text>`;
 }
-function dotsCell(n, color="#38bdf8") {
-  const pos = {
-    1: [[40,40]],
-    2: [[26,40],[54,40]],
-    3: [[40,24],[24,52],[56,52]],
-    4: [[26,26],[54,26],[26,54],[54,54]],
-    5: [[24,24],[56,24],[40,40],[24,56],[56,56]],
-    6: [[24,22],[56,22],[24,40],[56,40],[24,58],[56,58]]
-  }[n];
-  return pos.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="7.5" fill="${color}"/>`).join('');
-}
-function shapeCell(shape, color) {
-  if (shape === 'circle') return `<circle cx="40" cy="40" r="22" fill="${color}"/>`;
-  if (shape === 'square') return `<rect x="19" y="19" width="42" height="42" rx="4" fill="${color}"/>`;
-  if (shape === 'triangle') return `<polygon points="40,16 64,60 16,60" fill="${color}"/>`;
-  return '';
-}
-function arrowCell(deg, color="#facc15") {
-  return `<g transform="rotate(${deg} 40 40)">
-    <line x1="40" y1="60" x2="40" y2="20" stroke="${color}" stroke-width="7" stroke-linecap="round"/>
-    <polyline points="26,34 40,18 54,34" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>`;
-}
-function linesCell(type) {
-  let s = `<rect x="14" y="14" width="52" height="52" rx="6" fill="none" stroke="#64748b" stroke-width="2"/>`;
-  if (type.includes('h')) s += `<line x1="20" y1="40" x2="60" y2="40" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>`;
-  if (type.includes('v')) s += `<line x1="40" y1="20" x2="40" y2="60" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>`;
-  if (type.includes('d1')) s += `<line x1="22" y1="22" x2="58" y2="58" stroke="#facc15" stroke-width="5" stroke-linecap="round"/>`;
-  if (type.includes('d2')) s += `<line x1="58" y1="22" x2="22" y2="58" stroke="#facc15" stroke-width="5" stroke-linecap="round"/>`;
-  return s;
-}
-function outerInnerCell(shape, color, dots) {
-  let out = '';
-  if (shape === 'square') out += `<rect x="12" y="12" width="56" height="56" rx="6" fill="none" stroke="${color}" stroke-width="5"/>`;
-  if (shape === 'circle') out += `<circle cx="40" cy="40" r="28" fill="none" stroke="${color}" stroke-width="5"/>`;
-  if (shape === 'triangle') out += `<polygon points="40,10 68,64 12,64" fill="none" stroke="${color}" stroke-width="5"/>`;
-  const dp = {
-    1: [[40,44]],
-    2: [[31,46],[49,46]],
-    3: [[40,34],[30,52],[50,52]],
-    4: [[32,34],[48,34],[32,50],[48,50]]
-  }[dots];
-  out += dp.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#f8fafc"/>`).join('');
-  return out;
-}
 function optSvg(cellContent) {
   return svgWrap(`<rect x="2" y="2" width="76" height="76" rx="10" fill="#0f172a" stroke="#475569" stroke-width="2"/>${cellContent}`, 80, 80);
+}
+function miniGridCell(filledArr, color="#38bdf8") {
+  // 0:TL, 1:TR, 2:BL, 3:BR
+  const boxes = [[16,16],[42,16],[16,42],[42,42]];
+  return boxes.map((b, i) =>
+    `<rect x="${b[0]}" y="${b[1]}" width="22" height="22" rx="4" fill="${filledArr.includes(i) ? color : '#1e293b'}" stroke="#475569" stroke-width="2"/>`
+  ).join('');
+}
+function symbolCell(sym, color) {
+  if (sym === 'diamond') return `<polygon points="40,14 64,40 40,66 16,40" fill="${color}"/>`;
+  if (sym === 'plus') return `<rect x="33" y="16" width="14" height="48" rx="3" fill="${color}"/><rect x="16" y="33" width="48" height="14" rx="3" fill="${color}"/>`;
+  if (sym === 'ring') return `<circle cx="40" cy="40" r="22" fill="none" stroke="${color}" stroke-width="10"/>`;
+  return '';
+}
+function clockHand(deg, color="#facc15") {
+  return `<circle cx="40" cy="40" r="26" fill="none" stroke="#475569" stroke-width="2.5"/>
+          <g transform="rotate(${deg} 40 40)">
+            <line x1="40" y1="40" x2="40" y2="18" stroke="${color}" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <circle cx="40" cy="40" r="5" fill="#f8fafc"/>`;
+}
+function ringDotsCell(rings, color, dots) {
+  let s = '';
+  if (rings >= 1) s += `<circle cx="40" cy="40" r="28" fill="none" stroke="${color}" stroke-width="3.5"/>`;
+  if (rings >= 2) s += `<circle cx="40" cy="40" r="20" fill="none" stroke="${color}" stroke-width="3.5"/>`;
+  if (rings >= 3) s += `<circle cx="40" cy="40" r="12" fill="none" stroke="${color}" stroke-width="3.5"/>`;
+  const dp = {
+    1: [[40,40]],
+    2: [[33,40],[47,40]],
+    3: [[40,34],[34,45],[46,45]]
+  }[dots];
+  s += dp.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#f8fafc"/>`).join('');
+  return s;
+}
+function lShape(deg, color="#38bdf8") {
+  return `<g transform="rotate(${deg} 40 40)">
+    <rect x="24" y="16" width="14" height="48" rx="3" fill="${color}"/>
+    <rect x="24" y="50" width="34" height="14" rx="3" fill="${color}"/>
+    <circle cx="31" cy="24" r="4" fill="#facc15"/>
+  </g>`;
 }
 
 const QUESTIONS = [
   // --- GÖRSEL MATRİS (5 SORU) ---
   {
     domain: "Görsel Matris", diff: 1, time: 45,
-    text: "Tablodaki nokta sayıları belirli bir kurala göre artıyor. Soru işareti (?) yerine hangi kutu gelmelidir?",
-    visual: matrixGrid([dotsCell(1), dotsCell(2), dotsCell(3), dotsCell(2), dotsCell(3), dotsCell(4), dotsCell(3), dotsCell(4), qMarkCell()]),
-    visualOpts: true,
-    options: [optSvg(dotsCell(4)), optSvg(dotsCell(5)), optSvg(dotsCell(6)), optSvg(dotsCell(3))],
-    answer: 1,
-    explanation: "Her satırda ve sütunda noktalar 1'er artıyor. Son satırda 3, 4 ve sıradaki 5 nokta olmalıdır."
-  },
-  {
-    domain: "Görsel Matris", diff: 2, time: 55,
-    text: "Her satırda ve her sütunda 3 farklı şekil (daire, kare, üçgen) ve 3 farklı renk (mavi, sarı, kırmızı) birer kez bulunuyor. (?) yerine ne gelmelidir?",
+    text: "Her satırda boyalı kutu sayısı belirli bir kurala göre artıyor. Soru işareti (?) yerine hangisi gelmelidir?",
     visual: matrixGrid([
-      shapeCell('circle','#38bdf8'), shapeCell('square','#facc15'), shapeCell('triangle','#ef4444'),
-      shapeCell('triangle','#facc15'), shapeCell('circle','#ef4444'), shapeCell('square','#38bdf8'),
-      shapeCell('square','#ef4444'), shapeCell('triangle','#38bdf8'), qMarkCell()
+      miniGridCell([0],'#38bdf8'), miniGridCell([0,1],'#38bdf8'), miniGridCell([0,1,2],'#38bdf8'),
+      miniGridCell([0],'#facc15'), miniGridCell([0,1],'#facc15'), miniGridCell([0,1,2],'#facc15'),
+      miniGridCell([0],'#22c55e'), miniGridCell([0,1],'#22c55e'), qMarkCell()
     ]),
     visualOpts: true,
     options: [
-      optSvg(shapeCell('circle','#facc15')),
-      optSvg(shapeCell('circle','#ef4444')),
-      optSvg(shapeCell('square','#facc15')),
-      optSvg(shapeCell('triangle','#facc15'))
+      optSvg(miniGridCell([0,1,2],'#22c55e')),
+      optSvg(miniGridCell([0,1,2,3],'#22c55e')),
+      optSvg(miniGridCell([0,1,2],'#38bdf8')),
+      optSvg(miniGridCell([0,2],'#22c55e'))
     ],
     answer: 0,
-    explanation: "Son satırda kare ve üçgen var, eksik şekil daire. Kırmızı ve mavi var, eksik renk sarı. Cevap: Sarı Daire."
+    explanation: "3. satır yeşil renkte ve 1 kutu -> 2 kutu -> 3 kutu şeklinde ilerliyor. Cevap: 3 yeşil kutu."
   },
   {
     domain: "Görsel Matris", diff: 2, time: 55,
-    text: "Oklar her adımda saat yönünde dönüyor. Kuralı bul ve (?) yerine gelecek oku seç:",
+    text: "Her satırda ve her sütunda 3 farklı şekil (baklava, artı, halka) ve 3 farklı renk (mavi, sarı, kırmızı) birer kez bulunuyor. (?) yerine hangisi gelmelidir?",
     visual: matrixGrid([
-      arrowCell(0), arrowCell(90), arrowCell(180),
-      arrowCell(90), arrowCell(180), arrowCell(270),
-      arrowCell(180), arrowCell(270), qMarkCell()
+      symbolCell('diamond','#38bdf8'), symbolCell('plus','#facc15'), symbolCell('ring','#ef4444'),
+      symbolCell('ring','#facc15'), symbolCell('diamond','#ef4444'), symbolCell('plus','#38bdf8'),
+      symbolCell('plus','#ef4444'), symbolCell('ring','#38bdf8'), qMarkCell()
     ]),
     visualOpts: true,
-    options: [optSvg(arrowCell(90)), optSvg(arrowCell(180)), optSvg(arrowCell(0)), optSvg(arrowCell(270))],
+    options: [
+      optSvg(symbolCell('diamond','#ef4444')),
+      optSvg(symbolCell('diamond','#facc15')),
+      optSvg(symbolCell('plus','#facc15')),
+      optSvg(symbolCell('ring','#facc15'))
+    ],
+    answer: 1,
+    explanation: "Son satırda artı ve halka var, eksik şekil baklava. Kırmızı ve mavi var, eksik renk sarı. Cevap: Sarı Baklava."
+  },
+  {
+    domain: "Görsel Matris", diff: 2, time: 55,
+    text: "Saat ibresi her adımda SAAT YÖNÜNÜN TERSİNE (sola doğru) çeyrek tur (90°) dönüyor. (?) yerine hangisi gelmelidir?",
+    visual: matrixGrid([
+      clockHand(0), clockHand(270), clockHand(180),
+      clockHand(270), clockHand(180), clockHand(90),
+      clockHand(180), clockHand(90), qMarkCell()
+    ]),
+    visualOpts: true,
+    options: [optSvg(clockHand(180)), optSvg(clockHand(270)), optSvg(clockHand(0)), optSvg(clockHand(90))],
     answer: 2,
-    explanation: "Her satırda ok saat yönünde 90° dönüyor. Son satırda Aşağı (180°) -> Sola (270°) -> Yukarı (0°) olmalıdır."
+    explanation: "Son satırda ibre Aşağı (180°) -> Sağa (90°) -> saat yönünün tersine bir çeyrek tur daha dönünce Yukarı (0°) bakar."
   },
   {
     domain: "Görsel Matris", diff: 3, time: 65,
-    text: "Her satırda ilk iki kutudaki çizgiler birleşerek üçüncü kutuyu oluşturuyor. Buna göre (?) yerine hangisi gelmelidir?",
+    text: "Her satırda ilk iki kutudaki boyalı kareler birleşerek üçüncü kutuyu oluşturuyor. (?) yerine hangisi gelmelidir?",
     visual: matrixGrid([
-      linesCell('h'), linesCell('v'), linesCell('hv'),
-      linesCell('d1'), linesCell('d2'), linesCell('d1d2'),
-      linesCell('hv'), linesCell('d1d2'), qMarkCell()
+      miniGridCell([0],'#38bdf8'), miniGridCell([1],'#38bdf8'), miniGridCell([0,1],'#38bdf8'),
+      miniGridCell([2],'#facc15'), miniGridCell([3],'#facc15'), miniGridCell([2,3],'#facc15'),
+      miniGridCell([0,3],'#22c55e'), miniGridCell([1],'#22c55e'), qMarkCell()
     ]),
     visualOpts: true,
     options: [
-      optSvg(linesCell('hv')),
-      optSvg(linesCell('d1d2')),
-      optSvg(linesCell('hvd1')),
-      optSvg(linesCell('hvd1d2'))
+      optSvg(miniGridCell([0,1,2],'#22c55e')),
+      optSvg(miniGridCell([0,1,2,3],'#22c55e')),
+      optSvg(miniGridCell([1,2,3],'#22c55e')),
+      optSvg(miniGridCell([0,1,3],'#22c55e'))
     ],
     answer: 3,
-    explanation: "Son satırda artı (+) ile çarpı (X) birleşince 8 kollu yıldız şekli oluşur."
+    explanation: "Son satırda (Sol Üst + Sağ Alt) ile (Sağ Üst) birleşince sadece Sol Alt boş kalır; diğer 3 kare yeşil olur."
   },
   {
     domain: "Görsel Matris", diff: 4, time: 70,
-    text: "Dış şekil, dış renk ve içteki nokta sayısı ayrı kurallara göre değişiyor. (?) yerine hangisi gelmelidir?",
+    text: "Halka sayısı, halka rengi ve ortadaki beyaz nokta sayısı ayrı kurallara göre değişiyor. (?) yerine hangisi gelmelidir?",
     visual: matrixGrid([
-      outerInnerCell('square','#38bdf8',1), outerInnerCell('square','#facc15',2), outerInnerCell('square','#22c55e',3),
-      outerInnerCell('circle','#38bdf8',1), outerInnerCell('circle','#facc15',2), outerInnerCell('circle','#22c55e',3),
-      outerInnerCell('triangle','#38bdf8',1), outerInnerCell('triangle','#facc15',2), qMarkCell()
+      ringDotsCell(1,'#38bdf8',1), ringDotsCell(1,'#facc15',2), ringDotsCell(1,'#22c55e',3),
+      ringDotsCell(2,'#38bdf8',1), ringDotsCell(2,'#facc15',2), ringDotsCell(2,'#22c55e',3),
+      ringDotsCell(3,'#38bdf8',1), ringDotsCell(3,'#facc15',2), qMarkCell()
     ]),
     visualOpts: true,
     options: [
-      optSvg(outerInnerCell('triangle','#22c55e',3)),
-      optSvg(outerInnerCell('triangle','#facc15',3)),
-      optSvg(outerInnerCell('circle','#22c55e',3)),
-      optSvg(outerInnerCell('triangle','#22c55e',2))
+      optSvg(ringDotsCell(3,'#22c55e',3)),
+      optSvg(ringDotsCell(2,'#22c55e',3)),
+      optSvg(ringDotsCell(3,'#facc15',3)),
+      optSvg(ringDotsCell(3,'#22c55e',2))
     ],
     answer: 0,
-    explanation: "3. satırın şekli üçgen, 3. sütunun rengi yeşil ve nokta sayısı 3 olmalıdır."
+    explanation: "3. satırda 3 iç içe halka var; 3. sütunda renk yeşil ve ortadaki beyaz nokta sayısı 3 olmalıdır."
   },
 
   // --- SAYISAL AKIL YÜRÜTME (5 SORU) ---
   {
     domain: "Sayısal Akıl Yürütme", diff: 1, time: 45,
-    text: "Sayı dizisindeki kuralı bul:  4 — 8 — 12 — 16 — 20 — ?",
-    options: ["22", "24", "26", "28"],
+    text: "Sayı dizisindeki kuralı bul:  6 — 12 — 18 — 24 — 30 — ?",
+    options: ["34", "36", "38", "42"],
     answer: 1,
-    explanation: "Sayılar dörder dörder artıyor: 20 + 4 = 24."
+    explanation: "Sayılar altışar altışar artıyor: 30 + 6 = 36."
   },
   {
     domain: "Sayısal Akıl Yürütme", diff: 2, time: 50,
-    text: "Sayı dizisindeki kuralı bul:  2 — 4 — 8 — 16 — 32 — ?",
-    options: ["48", "54", "64", "60"],
+    text: "Sayı dizisindeki kuralı bul:  160 — 80 — 40 — 20 — 10 — ?",
+    options: ["2", "4", "5", "8"],
     answer: 2,
-    explanation: "Her sayı kendisinden öncekinin 2 katıdır: 32 × 2 = 64."
+    explanation: "Her sayı kendisinden öncekinin yarısıdır (÷2): 10 ÷ 2 = 5."
   },
   {
     domain: "Sayısal Akıl Yürütme", diff: 3, time: 60,
-    text: "Artış miktarına dikkat et! Soru işareti yerine hangi sayı gelmelidir?  3 — 5 — 9 — 15 — 23 — ?",
-    options: ["31", "33", "35", "29"],
-    answer: 1,
-    explanation: "Artışlar sırasıyla +2, +4, +6, +8 şeklinde gidiyor. Sıradaki artış +10 olur: 23 + 10 = 33."
+    text: "Bir artıp bir azalan bu dizide soru işareti yerine ne gelmelidir?  10 — 15 — 13 — 18 — 16 — 21 — ?",
+    options: ["19", "20", "23", "26"],
+    answer: 0,
+    explanation: "Kural sırasıyla +5, -2 şeklinde gidiyor. 21 - 2 = 19."
   },
   {
     domain: "Sayısal Akıl Yürütme", diff: 3, time: 60,
-    text: "Bu özel dizide soru işareti yerine ne gelmelidir?  1 — 1 — 2 — 3 — 5 — 8 — 13 — ?",
-    options: ["18", "20", "21", "23"],
-    answer: 2,
-    explanation: "Her sayı kendisinden önceki iki sayının toplamıdır (Fibonacci): 8 + 13 = 21."
+    text: "Hızlı büyüyen bu dizide kuralı keşfet:  1 — 3 — 7 — 15 — 31 — ?",
+    options: ["47", "55", "61", "63"],
+    answer: 3,
+    explanation: "Her sayı öncekinin 2 katının 1 fazlası (veya artışlar +2, +4, +8, +16, +32): 31 + 32 = 63."
   },
   {
     domain: "Sayısal Akıl Yürütme", diff: 4, time: 70,
-    text: "İç içe geçmiş iki kural var! Soru işareti yerine hangisi gelmelidir?  5 — 20 — 10 — 18 — 15 — 16 — 20 — ?",
-    options: ["14", "15", "25", "12"],
-    answer: 0,
-    explanation: "1., 3., 5., 7. sayılar +5 artıyor (5, 10, 15, 20). 2., 4., 6., 8. sayılar -2 azalıyor (20, 18, 16, 14)."
+    text: "İç içe geçmiş iki kural var! Soru işareti yerine hangisi gelmelidir?  3 — 40 — 6 — 35 — 9 — 30 — 12 — ?",
+    options: ["15", "20", "25", "28"],
+    answer: 2,
+    explanation: "1., 3., 5., 7. sayılar +3 artıyor (3, 6, 9, 12). 2., 4., 6., 8. sayılar -5 azalıyor (40, 35, 30, 25)."
   },
 
   // --- UZAMSAL ZEKA & DÖNDÜRME (5 SORU) ---
   {
     domain: "Uzamsal Zeka", diff: 1, time: 45,
-    text: "Yukarıdaki ok saat yönünde (sağa doğru) 1 çeyrek tur (90°) dönerse hangi yöne bakar?",
-    visual: optSvg(arrowCell(90, "#38bdf8")),
+    text: "Yukarıdaki L şekli yarım tur (180°) döndürülürse nasıl görünür? (Sarı noktanın yerine dikkat et!)",
+    visual: optSvg(lShape(0)),
     visualOpts: true,
-    options: [optSvg(arrowCell(0,"#38bdf8")), optSvg(arrowCell(180,"#38bdf8")), optSvg(arrowCell(270,"#38bdf8")), optSvg(arrowCell(90,"#38bdf8"))],
+    options: [optSvg(lShape(90)), optSvg(lShape(180)), optSvg(lShape(270)), optSvg(lShape(0))],
     answer: 1,
-    explanation: "Sağa bakan bir ok saat yönünde 90° dönünce aşağıya bakar."
+    explanation: "180° (yarım tur) döndüğünde şekil tamamen baş aşağı olur; sarı nokta sağ alt köşeye geçer."
   },
   {
     domain: "Uzamsal Zeka", diff: 2, time: 55,
-    text: "Aşağıdaki bayrağın sağındaki dikey aynada oluşan yansıması hangisidir?",
+    text: "Aşağıdaki evin sağındaki dikey aynada oluşan yansıması hangisidir?",
     visual: svgWrap(`
       <rect x="20" y="20" width="80" height="80" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
-      <line x1="45" y1="32" x2="45" y2="88" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
-      <polygon points="47,32 82,45 47,58" fill="#facc15"/>
+      <rect x="35" y="55" width="46" height="35" fill="#3b82f6"/>
+      <polygon points="30,55 58,32 86,55" fill="#ef4444"/>
+      <rect x="38" y="34" width="8" height="16" fill="#facc15"/>
       <line x1="120" y1="15" x2="120" y2="105" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6,4"/>
       <text x="160" y="68" fill="#94a3b8" font-size="22" font-weight="800">AYNA</text>
     `, 220, 120),
     visualOpts: true,
     options: [
-      optSvg(`<line x1="25" y1="16" x2="25" y2="64" stroke="#f8fafc" stroke-width="4"/><polygon points="27,16 60,28 27,40" fill="#facc15"/>`),
-      optSvg(`<line x1="55" y1="16" x2="55" y2="64" stroke="#f8fafc" stroke-width="4"/><polygon points="53,16 20,28 53,40" fill="#facc15"/>`),
-      optSvg(`<line x1="55" y1="16" x2="55" y2="64" stroke="#f8fafc" stroke-width="4"/><polygon points="53,64 20,52 53,40" fill="#facc15"/>`),
-      optSvg(`<line x1="25" y1="16" x2="25" y2="64" stroke="#f8fafc" stroke-width="4"/><polygon points="27,64 60,52 27,40" fill="#facc15"/>`)
+      optSvg(`<rect x="20" y="38" width="40" height="28" fill="#3b82f6"/><polygon points="15,38 40,18 65,38" fill="#ef4444"/><rect x="22" y="20" width="7" height="14" fill="#facc15"/>`),
+      optSvg(`<rect x="20" y="38" width="40" height="28" fill="#3b82f6"/><polygon points="15,38 40,18 65,38" fill="#ef4444"/><rect x="51" y="20" width="7" height="14" fill="#facc15"/>`),
+      optSvg(`<rect x="20" y="14" width="40" height="28" fill="#3b82f6"/><polygon points="15,42 40,62 65,42" fill="#ef4444"/><rect x="51" y="46" width="7" height="14" fill="#facc15"/>`),
+      optSvg(`<rect x="20" y="38" width="40" height="28" fill="#3b82f6"/><polygon points="15,38 40,18 65,38" fill="#ef4444"/><rect x="36" y="14" width="7" height="14" fill="#facc15"/>`)
     ],
     answer: 1,
-    explanation: "Dikey aynada sağ-sol yer değiştirir. Direk sağa geçer, sarı bayrak sola doğru bakar."
+    explanation: "Dikey aynada sağ ve sol yer değiştirir. Sol tarafta duran sarı baca, yansımada sağ tarafa geçer."
   },
   {
     domain: "Uzamsal Zeka", diff: 3, time: 60,
-    text: "Kare bir kağıt tam ortadan ikiye katlanıyor ve kat çizgisinin ortasından yarım daire kesilip çıkarılıyor. Kağıt açıldığında nasıl görünür?",
+    text: "Kare kağıt tam ortadan ikiye katlanıyor ve kat yerinden biraz uzağa tek bir yuvarlak delik açılıyor. Kağıt açıldığında nasıl görünür?",
     visual: svgWrap(`
       <rect x="65" y="15" width="70" height="90" fill="#3b82f6" stroke="#93c5fd" stroke-width="2"/>
       <line x1="65" y1="15" x2="65" y2="105" stroke="#facc15" stroke-width="3" stroke-dasharray="5,4"/>
-      <path d="M 65 42 A 18 18 0 0 1 65 78 Z" fill="#0f172a"/>
+      <circle cx="105" cy="60" r="10" fill="#0f172a"/>
       <text x="100" y="118" text-anchor="middle" fill="#94a3b8" font-size="11">Sarı çizgi kat yeri</text>
     `, 200, 125),
     visualOpts: true,
     options: [
-      optSvg(`<rect x="14" y="14" width="52" height="52" fill="#3b82f6"/><circle cx="40" cy="40" r="11" fill="#0f172a"/>`),
-      optSvg(`<rect x="14" y="14" width="52" height="52" fill="#3b82f6"/><circle cx="24" cy="40" r="8" fill="#0f172a"/><circle cx="56" cy="40" r="8" fill="#0f172a"/>`),
-      optSvg(`<rect x="14" y="14" width="52" height="52" fill="#3b82f6"/><circle cx="40" cy="24" r="8" fill="#0f172a"/><circle cx="40" cy="56" r="8" fill="#0f172a"/>`),
-      optSvg(`<rect x="14" y="14" width="52" height="52" fill="#3b82f6"/><rect x="31" y="31" width="18" height="18" fill="#0f172a"/>`)
+      optSvg(`<rect x="14" y="14" width="52" height="52" fill="#3b82f6"/><circle cx="40" cy="40" r="8" fill="#0f172a"/>`),
+      optSvg(`<rect x="14" y="14" width="52" height="52" fill="#3b82f6"/><circle cx="40" cy="26" r="6.5" fill="#0f172a"/><circle cx="40" cy="54" r="6.5" fill="#0f172a"/>`),
+      optSvg(`<rect x="14" y="14" width="52" height="52" fill="#3b82f6"/><circle cx="26" cy="40" r="6.5" fill="#0f172a"/><circle cx="54" cy="40" r="6.5" fill="#0f172a"/>`),
+      optSvg(`<rect x="14" y="14" width="52" height="52" fill="#3b82f6"/><circle cx="26" cy="26" r="6" fill="#0f172a"/><circle cx="54" cy="54" r="6" fill="#0f172a"/>`)
     ],
-    answer: 0,
-    explanation: "Kat çizgisinden kesilen yarım daire, kağıt açılınca tam ortada birleşerek tek bir tam daire deliği oluşturur."
+    answer: 2,
+    explanation: "İkiye katlı kağıdın iki katı birden delindiği için açıldığında solda ve sağda yan yana simetrik 2 delik oluşur."
   },
   {
     domain: "Uzamsal Zeka", diff: 3, time: 60,
-    text: "Eş küplerle yapılmış bir yapıda: Alt katta 2 sıra ve her sırada 2 küp var. Üst katta ise arka sıradaki 2 küpün üzerinde birer küp daha duruyor. Bu yapıda toplam kaç küp vardır?",
-    options: ["4 küp", "5 küp", "6 küp", "8 küp"],
+    text: "Eş küplerle 3 katlı bir piramit yapılıyor: En alt katta 3×3 (9 küp), orta katta 2×2 (4 küp), en üst katta ise 1 küp var. Bu piramitte toplam kaç küp kullanılmıştır?",
+    options: ["12 küp", "13 küp", "14 küp", "16 küp"],
     answer: 2,
-    explanation: "Alt katta 2 × 2 = 4 küp var. Üst katta 2 küp daha eklendiğinde toplam 4 + 2 = 6 küp olur."
+    explanation: "Katları toplarsak: 9 + 4 + 1 = 14 küp eder."
   },
   {
     domain: "Uzamsal Zeka", diff: 4, time: 70,
-    text: "Bir robot yüzü KUZEY'e dönük duruyor. Sırasıyla: 1) Sağa dön (90°)  2) Sağa dön (90°)  3) Sola dön (90°)  4) Geriye dön (180°). Robot şimdi hangi yöne bakıyor?",
+    text: "Bir robot yüzü BATI'ya dönük duruyor. Sırasıyla: 1) Sağa dön (90°)  2) Sağa dön (90°)  3) Geriye dön (180°)  4) Sağa dön (90°). Robot şimdi hangi yöne bakıyor?",
     options: ["Kuzey", "Güney", "Doğu", "Batı"],
-    answer: 3,
-    explanation: "Kuzey -> Sağa (Doğu) -> Sağa (Güney) -> Sola (Doğu) -> Geriye 180° (Batı)."
+    answer: 0,
+    explanation: "Batı -> Sağa (Kuzey) -> Sağa (Doğu) -> Geriye 180° (Batı) -> Sağa 90° (Kuzey)."
   },
 
   // --- SÖZEL MANTIK & ÇALIŞMA BELLEĞİ (5 SORU) ---
   {
     domain: "Sözel Mantık & Bellek", diff: 1, time: 45,
-    text: "Sözcükler arasındaki ilişkiyi bul:  Göz : Görmek  ::  Kulak : ?",
-    options: ["Konuşmak", "Duymak", "Yürümek", "Koklamak"],
+    text: "Sözcükler arasındaki ilişkiyi bul:  Kuş : Uçmak  ::  Balık : ?",
+    options: ["Deniz", "Yüzmek", "Solungaç", "Zıplamak"],
     answer: 1,
-    explanation: "Göz görme organıdır, kulak ise duyma organıdır."
+    explanation: "Kuşun hareketi uçmaktır, balığın hareketi ise yüzmektir."
   },
   {
     domain: "Sözel Mantık & Bellek", diff: 2, time: 55,
-    text: "Ali, Veli'den uzundur. Can ise Ali'den uzundur. Buna göre en kısa kişi kimdir?",
-    options: ["Ali", "Veli", "Can", "Hepsi aynı boyda"],
-    answer: 1,
-    explanation: "Boy sırası uzundan kısaya: Can > Ali > Veli. En kısa Veli'dir."
-  },
-  {
-    domain: "Sözel Mantık & Bellek", diff: 3, time: 65,
-    text: "Bir şifreleme oyununda: MASA = 4151 ve KASA = 2151 olarak yazılıyor. Buna göre KAMA kelimesinin şifresi nedir?",
-    options: ["2141", "4121", "2541", "2154"],
-    answer: 0,
-    explanation: "M=4, A=1, S=5, K=2. Harfleri yerine koyarsak K-A-M-A = 2-1-4-1 yani 2141 olur."
-  },
-  {
-    domain: "Sözel Mantık & Bellek", diff: 3, time: 65,
-    text: "Şu iki kural kesindir: 1) Bütün Zıpzıplar sarıdır. 2) Hiçbir sarı canlı yüzemez. Buna göre hangisi KESİNLİKLE doğrudur?",
-    options: [
-      "Bazı Zıpzıplar yüzebilir.",
-      "Tüm sarı canlılar Zıpzıp'tır.",
-      "Hiçbir Zıpzıp yüzemez.",
-      "Zıpzıplar uçabilir."
-    ],
+    text: "Dengede olan iki terazi var: 1) 1 Karpuz = 3 Muz.  2) 1 Muz = 4 Çilek.  Buna göre 1 Karpuz kaç Çilek eder?",
+    options: ["7 Çilek", "9 Çilek", "12 Çilek", "15 Çilek"],
     answer: 2,
-    explanation: "Tüm Zıpzıplar sarı olduğu ve hiçbir sarı canlı yüzemediği için, hiçbir Zıpzıp yüzemez."
+    explanation: "1 Karpuz = 3 Muz olduğuna göre, her muz yerine 4 çilek koyarsak 3 × 4 = 12 Çilek eder."
+  },
+  {
+    domain: "Sözel Mantık & Bellek", diff: 3, time: 65,
+    text: "Bir şifreleme oyununda: KEDİ = 4269 ve DERE = 6282 olarak yazılıyor. Buna göre KERE kelimesinin şifresi nedir?",
+    options: ["4282", "4262", "6282", "4822"],
+    answer: 0,
+    explanation: "Harfleri eşleştirirsek: K=4, E=2, D=6, İ=9, R=8. O halde K-E-R-E = 4-2-8-2 (4282) olur."
+  },
+  {
+    domain: "Sözel Mantık & Bellek", diff: 3, time: 65,
+    text: "Zeynep, Defne, Kerem ve Arda yan yana 4 koltuğa oturuyor: • Kerem en sağdadır (4. koltuk). • Zeynep, Arda'nın hemen solundadır. • Defne en solda (1. koltuk) değildir. Buna göre 3. koltukta kim oturuyor?",
+    options: ["Zeynep", "Arda", "Defne", "Kerem"],
+    answer: 2,
+    explanation: "Kerem 4. koltukta. Defne 1. olamayacağına ve Zeynep-Arda yan yana duracağına göre sıralama: 1. Zeynep, 2. Arda, 3. Defne, 4. Kerem olur."
   },
   {
     domain: "Sözel Mantık & Bellek", diff: 4, time: 75,
-    text: "Zihninde tut ve adım adım çöz: Aklımdan bir sayı tuttum. Onu 2 ile çarptım, sonra 4 ekledim ve 20 buldum. Aklımdan tuttuğum sayının YARISI kaçtır?",
-    options: ["8", "4", "6", "10"],
-    answer: 1,
-    explanation: "Tersinden gidersek: 20 - 4 = 16. 16 ÷ 2 = 8 (tutulan sayı). Soru bu sayının YARISINI sorduğu için 8 ÷ 2 = 4!"
+    text: "Zihninde tut ve adım adım çöz: Aklımdan bir sayı tuttum. Önce 3 ile çarptım, sonra 6 çıkardım ve 18 buldum. Aklımdan tuttuğum sayının 3 FAZLASI kaçtır?",
+    options: ["8", "9", "11", "12"],
+    answer: 2,
+    explanation: "Tersinden gidersek: 18 + 6 = 24. 24 ÷ 3 = 8 (tutulan sayı). Soru bu sayının 3 FAZLASINI sorduğu için 8 + 3 = 11!"
   }
 ];
 
@@ -643,7 +640,7 @@ function loadQuestion() {
   const q = QUESTIONS[currentIdx];
   document.getElementById('q-counter').textContent = `Soru ${currentIdx + 1} / ${QUESTIONS.length}`;
   document.getElementById('q-domain').textContent = q.domain;
-  document.getElementById('progress-fill').style.width = `${((currentIdx) / QUESTIONS.length) * 100}%`;
+  document.getElementById('progress-fill').style.width = `${(currentIdx / QUESTIONS.length) * 100}%`;
   document.getElementById('q-text').textContent = q.text;
 
   const visBox = document.getElementById('q-visual');
@@ -713,7 +710,6 @@ function showResults() {
   const totalSec = results.reduce((a, b) => a + b.spent, 0);
   const avgSec = Math.round(totalSec / QUESTIONS.length);
 
-  // Weighted score (diff 1..4) + speed bonus on correct answers
   let maxWeight = 0, earnedWeight = 0, speedBonus = 0;
   results.forEach(r => {
     maxWeight += r.q.diff;
@@ -722,8 +718,7 @@ function showResults() {
       if (r.spent <= r.q.time * 0.5) speedBonus += 0.12;
     }
   });
-  const ratio = earnedWeight / maxWeight; // 0 to 1
-  // Map to realistic 8-year-old approximate IQ scale (82 to 144)
+  const ratio = earnedWeight / maxWeight;
   let estIQ = Math.round(82 + (ratio * 56) + Math.min(6, speedBonus * 2.5));
   if (correctCount === 20 && avgSec <= 25) estIQ = 144;
   if (correctCount === 0) estIQ = 80;
@@ -743,7 +738,6 @@ function showResults() {
   document.getElementById('res-time').textContent = `${mins}dk ${secs}sn`;
   document.getElementById('res-speed').textContent = `${avgSec} sn`;
 
-  // Domain breakdown
   const domains = ["Görsel Matris", "Sayısal Akıl Yürütme", "Uzamsal Zeka", "Sözel Mantık & Bellek"];
   let domainStats = [];
   const barsHTML = domains.map(d => {
@@ -759,7 +753,6 @@ function showResults() {
   }).join('');
   document.getElementById('domain-bars').innerHTML = barsHTML;
 
-  // Detailed Commentary
   domainStats.sort((a,b) => b.p - a.p);
   const strongest = domainStats[0];
   const weakest = domainStats[domainStats.length - 1];
@@ -767,16 +760,15 @@ function showResults() {
 
   document.getElementById('res-comment').innerHTML = `
     <strong>📋 Detaylı Bilişsel Yorum:</strong><br/>
-    Alp, 20 soruluk süreli simülasyonda <strong>${correctCount} doğru</strong> yaparak 8 yaş grubuna göre <strong>${band}</strong> seviyesinde performans gösterdi. Soru başına ortalama <strong>${avgSec} saniye</strong> ile ${speedText}.<br/><br/>
+    Alp, 20 soruluk süreli Test #3 simülasyonunda <strong>${correctCount} doğru</strong> yaparak 8 yaş grubuna göre <strong>${band}</strong> seviyesinde performans gösterdi. Soru başına ortalama <strong>${avgSec} saniye</strong> ile ${speedText}.<br/><br/>
     • <strong>En Güçlü Alan:</strong> <em>${strongest.name}</em> (%${strongest.p}) alanında çok yüksek bir kavrama ve kural çözme becerisi sergiledi.<br/>
     • <strong>Gelişim Fırsatı:</strong> ${weakest.p === 100 ? "Tüm alanlarda %100 başarı sağlayarak kusursuz bir denge yakaladı!" : `<em>${weakest.name}</em> (%${weakest.p}) alanında birkaç pratikle hız ve doğruluk daha da yukarı taşınabilir.`}
   `;
 
-  // Wrong answers review
   const wrongs = results.filter(r => !r.isCorrect);
   if (wrongs.length > 0) {
     document.getElementById('review-section').classList.remove('hidden');
-    document.getElementById('review-list').innerHTML = wrongs.map((r, i) => `
+    document.getElementById('review-list').innerHTML = wrongs.map(r => `
       <div class="review-item">
         <strong>${r.q.domain}</strong> ${r.timedOut ? '<span style="color:#f59e0b;">(Süre Doldu)</span>' : ''}<br/>
         <div style="margin:6px 0; color:#cbd5e1;">${r.q.text}</div>
